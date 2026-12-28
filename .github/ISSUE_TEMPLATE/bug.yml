@@ -1,0 +1,22 @@
+name: Something is broken
+description: A component looks or behaves wrong
+body:
+  - type: input
+    attributes:
+      label: Component
+      placeholder: Dialog
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What happened, and what did you expect?
+      description: Steps to see it, and a screenshot if it helps.
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Browser and framework
+      placeholder: Safari 26, Next.js 16
+  - type: input
+    attributes:
+      label: If an AI wrote the code, which tool, and what was the prompt?

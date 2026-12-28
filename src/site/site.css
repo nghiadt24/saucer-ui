@@ -1,0 +1,33 @@
+/* Four colours that go with the four places on the home page's first screen. Only for this page, not part of the kit. */
+[data-paint="moss"] { --primary: oklch(0.42 0.09 155); --primary-hover: oklch(0.49 0.09 155); --signal: oklch(0.5 0.11 155); --ring: oklch(0.5 0.11 155); }
+[data-paint="clay"] { --primary: oklch(0.47 0.13 38); --primary-hover: oklch(0.54 0.14 38); --signal: oklch(0.54 0.15 38); --ring: oklch(0.54 0.15 38); }
+[data-paint="plum"] { --primary: oklch(0.4 0.13 330); --primary-hover: oklch(0.47 0.14 330); --signal: oklch(0.5 0.17 330); --ring: oklch(0.5 0.17 330); }
+[data-paint]:not([data-paint="ink"]) { --primary-foreground: oklch(0.985 0 0); --signal-foreground: oklch(0.985 0 0); }
+.dark [data-paint="moss"] { --primary: oklch(0.52 0.11 155); --ring: oklch(0.7 0.13 155); }
+.dark [data-paint="clay"] { --primary: oklch(0.55 0.15 38); --ring: oklch(0.7 0.14 38); }
+.dark [data-paint="plum"] { --primary: oklch(0.54 0.17 330); --ring: oklch(0.72 0.15 330); }
+
+
+/* Fill colour under the scenery, visible while the photo loads so the text stays readable. */
+[data-land] { background: oklch(0.9 0.03 230); }
+[data-land="clay"] { background: oklch(0.93 0.03 75); }
+[data-land="dusk"] { background: oklch(0.89 0.035 325); }
+.dark [data-land] { background: oklch(0.24 0.06 255); }
+.dark [data-land="clay"] { background: oklch(0.24 0.03 45); }
+.dark [data-land="dusk"] { background: oklch(0.29 0.06 295); }
+/* The night photo is squarer than the day photo, so crop around the horizon. */
+/* The backdrop is a little taller than its frame, leaving room to drift on scroll. */
+.photo { top: -8%; bottom: -8%; }
+.day { object-position: 50% 100%; }
+.night { object-position: 50% 62%; }
+.dark .day, :root:not(.dark) .night { display: none; }
+
+/* Rising lines need room for the descenders of g and p. */
+.rise-line { padding-bottom: 0.16em; margin-bottom: -0.16em; }
+
+/* The wall fades at the bottom, as if there is more below. */
+.wall { max-height: 64rem; overflow: clip; overflow-clip-margin: 1rem; mask-image: linear-gradient(black 72%, transparent); }
+
+/* The HTML already holds the text. Hide what is about to rise until JavaScript runs, and show it anyway after 3 seconds. */
+.arriving [data-hero] :is(h1, [data-side]) { animation: arriving 3s step-end; }
+@keyframes arriving { from { visibility: hidden; } }

@@ -1,0 +1,90 @@
+// Reads the components, blocks and tokens and lists what each one needs to be installed.
+// release.mjs adds the code and turns this into the files the shadcn CLI downloads.
+import { basename, dirname } from "node:path"
+import { p, read, rel, walk } from "./lib.mjs"
+
+// Every shadcn theme already has these. Installed components use the colours of the project they land in.
+const SHADCN = new Set(["background", "foreground", "card", "card-foreground", "muted", "muted-foreground", "accent", "accent-foreground", "primary", "primary-foreground", "border", "input", "ring", "destructive"])
+
+function tokens() {
+  const css = read(p("src/styles/tokens.css"))
+  const vars = (selector) => {
+    const body = css.match(new RegExp(`${selector}\\s*\\{([\\s\\S]*?)\\n\\}`))[1].replace(/\/\*[\s\S]*?\*\//g, "")
+    return [...body.matchAll(/--([\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()])
+  }
+  const pick = (selector, own) => Object.fromEntries(vars(selector).filter(([k]) => own !== SHADCN.has(k.replace(/^color-/, ""))))
+  return { pick }
+}
+
+/** The packages and registry items these files need, read from their imports. */
+function needsOf(files) {
+  const imports = [...new Set(files.flatMap((f) => [...read(f).matchAll(/from "([^"]+)"/g)].map((m) => m[1])))].sort()
+  const own = [...new Set(imports.filter((i) => i.startsWith("@/components/")).map((i) => `@saucer/${basename(dirname(i))}`))]
+  const shared = imports.filter((i) => i.startsWith("@/lib/") && i !== "@/lib/utils").map((i) => `@saucer/${basename(i)}`)
+  return {
+    dependencies: [...new Set(imports.filter((i) => !/^[@.]\/|^\.|^react$/.test(i)).map((i) => i.split("/").slice(0, i.startsWith("@") ? 2 : 1).join("/")))],
+    registryDependencies: ["utils", "@saucer/foundation", ...own, ...shared],
+  }
+}
+
+/** Finished screens built from the components. */
+const BLOCKS = [{
+  name: "projects-screen",
+  title: "Projects screen",
+  description: "A projects page with search, filters, sorting, tabs, trash with undo, and loading, empty and error states.",
+  docs: "Render <ProjectsPage /> from components/projects-screen/projects-page to see it running on sample data. Then replace useDemoProjects with your own data and API calls.",
+}]
+
+export function build({ catalog, pages }) {
+  const { pick } = tokens()
+  const { "font-sans": font, ...theme } = pick("@theme inline", true)
+  // Hover colours are mixed from the primary of the receiving project, so ours never come along.
+  const raw = (selector) => ({
+    ...Object.fromEntries(Object.entries(pick(selector, true)).map(([k, v]) => [`--${k}`, v])),
+    "--primary-hover": "color-mix(in oklab, var(--primary) 86%, var(--background))",
+    "--destructive-hover": "color-mix(in oklab, var(--destructive) 86%, var(--foreground))",
+  })
+  const items = [
+    {
+      name: "foundation",
+      type: "registry:item",
+      title: "Saucer foundation",
+      description: "The extra variables every Saucer component needs. Your own colours are not touched.",
+      cssVars: { theme },
+      // Goes through css, not cssVars.light: shadcn would add `--x: var(--x)` to @theme and the variable would point at itself.
+      css: { ":root": raw(":root"), ".dark": raw("\\.dark"), "@layer base": { "@supports (corner-shape: superellipse(1.3))": { "*": { "corner-shape": "superellipse(1.3)" }, ".rounded-full": { "corner-shape": "round" } } } },
+    },
+    {
+      name: "theme",
+      type: "registry:theme",
+      title: "Saucer theme",
+      description: "The greys, the blue and the typeface from the Saucer site, in light and dark.",
+      dependencies: ["@fontsource-variable/hanken-grotesk"],
+      cssVars: { theme: { "font-sans": font }, light: pick(":root", false), dark: pick("\\.dark", false) },
+      css: { '@import "@fontsource-variable/hanken-grotesk"': {} },
+    },
+  ]
+  // Shared files in src/lib, except utils, which every shadcn project already has.
+  const libs = walk(p("src/lib"), (f) => /\.tsx?$/.test(f) && basename(f) !== "utils.ts").sort()
+  for (const f of libs) {
+    const name = basename(f).replace(/\.tsx?$/, "")
+    items.push({ name, type: "registry:lib", title: `Saucer ${name}`, description: "Shared by Saucer components. Installed with them.", files: [{ path: rel(f), type: "registry:lib", target: `lib/${basename(f)}` }] })
+  }
+  for (const { id, name: title } of [...catalog].sort((a, b) => (a.id < b.id ? -1 : 1))) {
+    const files = walk(p("src/components", id), (f) => /\.tsx?$/.test(f) && !f.endsWith(".states.tsx")).sort()
+    const needs = needsOf(files)
+    items.push({
+      name: id,
+      type: "registry:component",
+      title,
+      description: pages[id].lead,
+      ...needs,
+      files: files.map((f) => ({ path: rel(f), type: "registry:component", target: `components/${id}/${basename(f)}` })),
+    })
+  }
+  for (const block of BLOCKS) {
+    const files = walk(p("src/blocks", block.name), (f) => /\.tsx?$/.test(f)).sort()
+    items.push({ ...block, type: "registry:block", ...needsOf(files), files: files.map((f) => ({ path: rel(f), type: "registry:component", target: `components/${block.name}/${basename(f)}` })) })
+  }
+  return items
+}

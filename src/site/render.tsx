@@ -1,0 +1,25 @@
+import { StrictMode } from "react"
+import { renderToString } from "react-dom/server"
+import { HomePage } from "./home"
+import { DocsPage } from "./docs/docs"
+import { NotFound } from "./not-found"
+import { ProjectsDemo } from "./projects"
+import type { Place } from "./seo"
+import { ThemingPage } from "./theming/theming"
+import { TryPage } from "./try/try"
+
+const trees = { "404": () => <NotFound />, home: () => <HomePage />, theming: () => <ThemingPage />, try: () => <TryPage />, projects: () => <ProjectsDemo /> }
+
+/** Build time only: render each page to HTML so search engines and AI tools can read it without running JavaScript. */
+export function render(place: Place) {
+  const page = place.file === "components" ? <DocsPage place={place.piece} /> : trees[place.file as keyof typeof trees]()
+  // React adds preload links for both the day and the night photo. Drop them, since each visitor sees only one.
+  return renderToString(<StrictMode>{page}</StrictMode>).replace(/<link rel="preload"[^>]*>/g, "")
+}
+export { catalog } from "./catalog"
+export { pages } from "./docs/pages"
+export { docs } from "./docs/markdown"
+export { questions as homeQuestions } from "./home"
+export { ask, firstAsk } from "./prompts"
+export { skill, skillAbout } from "./skill"
+export * from "./seo"
