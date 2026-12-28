@@ -1,77 +1,116 @@
+<div align="center">
+
+<a href="https://saucer-ashen.vercel.app"><img src="src/site/icon.svg" alt="" width="72" height="72" /></a>
+
 # Saucer UI
 
-React components for Tailwind CSS and shadcn that your AI coding tool can build with. Paste one prompt into Claude Code, Codex, Cursor or Antigravity. It reads the guide, adds the pieces it needs and keeps your colours.
+**React components your AI coding tool can build with.**<br />Free and open source, for Tailwind CSS and shadcn.
 
-[Website](https://saucer-ashen.vercel.app) &nbsp; [Components](https://saucer-ashen.vercel.app/components) &nbsp; [Try it](https://saucer-ashen.vercel.app/try) &nbsp; [Theming](https://saucer-ashen.vercel.app/theming)
+[Website](https://saucer-ashen.vercel.app) &nbsp;&nbsp; [Components](https://saucer-ashen.vercel.app/components) &nbsp;&nbsp; [Try it](https://saucer-ashen.vercel.app/try) &nbsp;&nbsp; [Theming](https://saucer-ashen.vercel.app/theming)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/dark.jpg" />
-  <img src=".github/light.jpg" alt="A small app made from Saucer components, on a photo of the sea" />
-</picture>
+[![Checks](https://github.com/nghiadt24/saucer-ui/actions/workflows/check.yml/badge.svg)](https://github.com/nghiadt24/saucer-ui/actions/workflows/check.yml) [![MIT license](https://img.shields.io/badge/license-MIT-222)](LICENSE) ![React 19](https://img.shields.io/badge/React-19-222) ![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-222)
 
-## Use it with your AI
+<a href="https://saucer-ashen.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/cover-dark.webp" /><img src=".github/cover-light.webp" alt="Components that sit together: a share dialog and notification switches in front of the sea" width="100%" /></picture></a>
 
-You need a project with React 19, Tailwind CSS 4 and shadcn. Paste this:
+</div>
 
-```text
-Read https://saucer-ashen.vercel.app/skill.md, then set up Saucer UI in this project and restyle one screen with it. Ask me which screen.
-```
+## Start with one prompt
 
-Already know what you want? Say so:
+Open a project with React 19, Tailwind CSS 4 and shadcn. Paste this into Claude Code, Codex, Cursor or Antigravity:
 
 ```text
-Read https://saucer-ashen.vercel.app/skill.md, then build a booking form with a name, a date and a note.
+Read https://saucer-ashen.vercel.app/skill.md, then set up Saucer UI in this project
+and restyle one screen with it. Ask me which screen.
+```
+
+Your AI reads the guide, adds the pieces it needs and keeps your colours. Already know what you want? Say so:
+
+```text
+Read https://saucer-ashen.vercel.app/skill.md, then build a booking form
+with a name, a date and a note.
 ```
 
 ```text
-Read https://saucer-ashen.vercel.app/skill.md, then make Saucer UI match our brand. The main colour is #0b5cad and corners are sharp.
+Read https://saucer-ashen.vercel.app/skill.md, then make Saucer UI match our brand.
+The main colour is #0b5cad and corners are sharp.
 ```
 
-To keep the guide in your project, so every new chat knows it, add it as a skill:
+To make every new chat in your project know the guide, add it as a skill:
 
 ```bash
 npx skills add https://saucer-ashen.vercel.app
 ```
 
-## Or add components yourself
+<details>
+<summary><b>Prefer to add components by hand?</b></summary>
+<br />
+
+Tell shadcn where Saucer lives, once per project:
 
 ```bash
 npx shadcn@latest registry add "@saucer=https://saucer-ashen.vercel.app/r/{name}.json"
 ```
 
+Then add what you need:
+
 ```bash
 npx shadcn@latest add @saucer/button
 ```
 
-The source is copied into your project. There is no Saucer package to keep up with, and every line is yours to change.
+</details>
 
-## What is in it
+## Start from a whole page
 
-33 components and four finished screens. Each screen runs on sample data and has its loading, empty and error states.
+Four pages that already work on sample data, with their loading, empty and error states. Press one to use it live.
 
-- `@saucer/projects-screen`: projects with search, filters, trash and undo. [See it live](https://saucer-ashen.vercel.app/projects)
-- `@saucer/customers-screen`: a customer table with details beside it, invoices and reminders. [See it live](https://saucer-ashen.vercel.app/customers)
-- `@saucer/chat-screen`: an AI chat app with past chats and a page for each. [See it live](https://saucer-ashen.vercel.app/chat)
-- `@saucer/image-screen`: an AI image maker with a wall of results. [See it live](https://saucer-ashen.vercel.app/images)
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://saucer-ashen.vercel.app/projects"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/projects-dark.webp" /><img src=".github/projects-light.webp" alt="A projects page with cards, search and filters" width="100%" /></picture></a>
+      <br /><b><a href="https://saucer-ashen.vercel.app/projects">Projects</a></b><br />Search, filters, trash and undo<br /><code>@saucer/projects-screen</code>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://saucer-ashen.vercel.app/customers"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/customers-dark.webp" /><img src=".github/customers-light.webp" alt="A customer table with one customer open beside it" width="100%" /></picture></a>
+      <br /><b><a href="https://saucer-ashen.vercel.app/customers">Customers</a></b><br />A table with details beside it<br /><code>@saucer/customers-screen</code>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://saucer-ashen.vercel.app/chat"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/chat-dark.webp" /><img src=".github/chat-light.webp" alt="An AI chat app with past chats in the sidebar" width="100%" /></picture></a>
+      <br /><b><a href="https://saucer-ashen.vercel.app/chat">AI chat</a></b><br />Past chats, and a page for each<br /><code>@saucer/chat-screen</code>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://saucer-ashen.vercel.app/images"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/images-dark.webp" /><img src=".github/images-light.webp" alt="An AI image maker with a wall of pictures" width="100%" /></picture></a>
+      <br /><b><a href="https://saucer-ashen.vercel.app/images">Image maker</a></b><br />Settings, prompt and a wall of results<br /><code>@saucer/image-screen</code>
+    </td>
+  </tr>
+</table>
 
-| | |
-| --- | --- |
-| Actions | [Action menu](https://saucer-ashen.vercel.app/components/action-menu), [Button](https://saucer-ashen.vercel.app/components/button), [Icon button](https://saucer-ashen.vercel.app/components/icon-button) |
-| Forms | [Checkbox](https://saucer-ashen.vercel.app/components/checkbox), [Choice group](https://saucer-ashen.vercel.app/components/choice-group), [File upload](https://saucer-ashen.vercel.app/components/file-upload), [Prompt input](https://saucer-ashen.vercel.app/components/prompt-input), [Radio group](https://saucer-ashen.vercel.app/components/radio-group), [Search and filter](https://saucer-ashen.vercel.app/components/search-filter), [Select](https://saucer-ashen.vercel.app/components/select), [Slider](https://saucer-ashen.vercel.app/components/slider), [Switch](https://saucer-ashen.vercel.app/components/switch), [Text field](https://saucer-ashen.vercel.app/components/text-field) |
-| Content | [Avatar](https://saucer-ashen.vercel.app/components/avatar), [Badge](https://saucer-ashen.vercel.app/components/badge), [Card grid](https://saucer-ashen.vercel.app/components/card-grid), [Chat](https://saucer-ashen.vercel.app/components/chat), [Data table](https://saucer-ashen.vercel.app/components/data-table), [File chip](https://saucer-ashen.vercel.app/components/file-chip), [Pagination](https://saucer-ashen.vercel.app/components/pagination), [Project card](https://saucer-ashen.vercel.app/components/project-card), [Sidebar](https://saucer-ashen.vercel.app/components/sidebar), [Table](https://saucer-ashen.vercel.app/components/table), [Tabs](https://saucer-ashen.vercel.app/components/tabs) |
-| Messages | [Banner](https://saucer-ashen.vercel.app/components/banner), [Command menu](https://saucer-ashen.vercel.app/components/command-menu), [Dialog](https://saucer-ashen.vercel.app/components/dialog), [Empty state](https://saucer-ashen.vercel.app/components/empty-state), [Loading](https://saucer-ashen.vercel.app/components/loading), [Progress](https://saucer-ashen.vercel.app/components/progress), [Sheet](https://saucer-ashen.vercel.app/components/sheet), [Toast](https://saucer-ashen.vercel.app/components/toast), [Tooltip](https://saucer-ashen.vercel.app/components/tooltip) |
+## 33 components, drawn as one set
 
-**Two layers.** Cards, menus and dialogs are a sheet of paper lying on a tray. You read on the sheet and act on the tray.
+<a href="https://saucer-ashen.vercel.app/components"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/wall-dark.webp" /><img src=".github/wall-light.webp" alt="A wall of Saucer components: cards, forms, tabs, a prompt box, messages and an empty state" width="100%" /></picture></a>
 
-**Your colours.** Components only use the variables shadcn themes already have, plus a few of their own. Change them once and everything follows, in light and dark.
+**Actions**<br />[Action menu](https://saucer-ashen.vercel.app/components/action-menu), [Button](https://saucer-ashen.vercel.app/components/button), [Icon button](https://saucer-ashen.vercel.app/components/icon-button)
 
-**Nothing jumps.** Buttons keep their width while they work, lists make room gently, and people who turn motion off get none.
+**Forms**<br />[Checkbox](https://saucer-ashen.vercel.app/components/checkbox), [Choice group](https://saucer-ashen.vercel.app/components/choice-group), [File upload](https://saucer-ashen.vercel.app/components/file-upload), [Prompt input](https://saucer-ashen.vercel.app/components/prompt-input), [Radio group](https://saucer-ashen.vercel.app/components/radio-group), [Search and filter](https://saucer-ashen.vercel.app/components/search-filter), [Select](https://saucer-ashen.vercel.app/components/select), [Slider](https://saucer-ashen.vercel.app/components/slider), [Switch](https://saucer-ashen.vercel.app/components/switch), [Text field](https://saucer-ashen.vercel.app/components/text-field)
 
-**Checked in a browser.** Most of the set has behaviour tests for the keyboard, focus, small screens and both themes.
+**Content**<br />[Avatar](https://saucer-ashen.vercel.app/components/avatar), [Badge](https://saucer-ashen.vercel.app/components/badge), [Card grid](https://saucer-ashen.vercel.app/components/card-grid), [Chat](https://saucer-ashen.vercel.app/components/chat), [Data table](https://saucer-ashen.vercel.app/components/data-table), [File chip](https://saucer-ashen.vercel.app/components/file-chip), [Pagination](https://saucer-ashen.vercel.app/components/pagination), [Project card](https://saucer-ashen.vercel.app/components/project-card), [Sidebar](https://saucer-ashen.vercel.app/components/sidebar), [Table](https://saucer-ashen.vercel.app/components/table), [Tabs](https://saucer-ashen.vercel.app/components/tabs)
+
+**Messages**<br />[Banner](https://saucer-ashen.vercel.app/components/banner), [Command menu](https://saucer-ashen.vercel.app/components/command-menu), [Dialog](https://saucer-ashen.vercel.app/components/dialog), [Empty state](https://saucer-ashen.vercel.app/components/empty-state), [Loading](https://saucer-ashen.vercel.app/components/loading), [Progress](https://saucer-ashen.vercel.app/components/progress), [Sheet](https://saucer-ashen.vercel.app/components/sheet), [Toast](https://saucer-ashen.vercel.app/components/toast), [Tooltip](https://saucer-ashen.vercel.app/components/tooltip)
+
+## Why it holds together
+
+<table>
+  <tr><td width="26%"><b>Two layers</b></td><td>Cards, menus and dialogs are a sheet of paper lying on a tray. You read on the sheet and act on the tray.</td></tr>
+  <tr><td width="26%"><b>Your colours</b></td><td>Components use the variables shadcn themes already have, plus a few of their own. Change them once and everything follows, in light and dark.</td></tr>
+  <tr><td width="26%"><b>Nothing jumps</b></td><td>Buttons keep their width while they work, lists make room gently, and people who turn motion off get none.</td></tr>
+  <tr><td width="26%"><b>Checked in a browser</b></td><td>Most of the set has behaviour tests for the keyboard, focus, small screens and both themes.</td></tr>
+  <tr><td width="26%"><b>Yours to change</b></td><td>The source is copied into your project. There is no Saucer package to keep up with.</td></tr>
+</table>
 
 ## Work on it
 
-You need Node 24 or later and pnpm.
+Bug reports, fixes and ideas are welcome. You need Node 24 or later and pnpm.
 
 ```bash
 pnpm install
@@ -81,8 +120,12 @@ pnpm install
 pnpm dev
 ```
 
-The website runs at `localhost:5199/home.html`. Every component in every state is at `localhost:5199`. [CONTRIBUTING.md](CONTRIBUTING.md) has the rest.
+The website runs at `localhost:5199/home.html`, and every component in every state at `localhost:5199`. [CONTRIBUTING.md](CONTRIBUTING.md) has the rest.
+
+If Saucer saved you some time, a star helps other people find it.
 
 ## License
 
-[MIT](LICENSE). Use it at work, in paid products, anywhere. The license does not cover the Saucer name and logo. The photos were generated with AI for the website, and the website also uses [GSAP](https://gsap.com/standard-license), which has its own free license. Neither is part of what you install.
+[MIT](LICENSE). Use it at work, in paid products, anywhere.
+
+<sub>The license does not cover the Saucer name and logo. The photos were generated with AI for the website, and the website also uses [GSAP](https://gsap.com/standard-license), which has its own free license. Neither is part of what you install.</sub>

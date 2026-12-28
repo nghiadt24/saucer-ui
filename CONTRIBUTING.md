@@ -56,6 +56,18 @@ pnpm build:site
 pnpm live
 ```
 
+## Changing how it looks
+
+The pictures on the home page and in the README are taken from the real thing. Take them again after a visible change. Both need `cwebp`.
+
+```bash
+pnpm covers
+```
+
+```bash
+pnpm readme
+```
+
 ## Changing props
 
 Update the page in `src/site/docs/pages.ts` too. The check fails when the docs and the types disagree. If a change affects how an AI should use the set, update `src/site/skill.ts`.
