@@ -10,7 +10,7 @@ export const brand = "Saucer UI"
 /** Command that registers the registry, typed once per project. */
 export const register = `npx shadcn@latest registry add "@saucer=${origin}/r/{name}.json"`
 
-/** `file` is the HTML shell used to build the page. `hidden` keeps a page out of search engines. */
+/** `file` is the page's name in shell.ts. `hidden` keeps a page out of search engines. */
 export type Place = { path: string; file: string; title: string; about: string; piece?: string; hidden?: boolean }
 
 const lead = (id: string) => (id === "start" ? "" : pages[id].lead)

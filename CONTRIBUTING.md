@@ -11,6 +11,7 @@ Bug reports, fixes and ideas are welcome. For a new component or a visible chang
 | `src/styles/tokens.css` | Every colour, corner and shadow, in light and dark |
 | `src/drafts` | Your unfinished ideas, `<id>/a.tsx` to `c.tsx` with one `states.tsx`. The preview shows them, git ignores them |
 | `src/site` | The website, the docs and the guide AI tools read (`skill.ts`) |
+| `index.html` | The one HTML file. Every website page is made from it, and `src/site/shell.ts` lists them |
 | `scripts` | Checks, tests, the registry and the site build |
 
 ## House rules
