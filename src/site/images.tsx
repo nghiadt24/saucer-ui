@@ -17,7 +17,7 @@ function App() {
     <main className="h-[calc(100dvh-4rem)]">
       <ImageScreen
         {...on} runs={runs}
-        brand={{ name: "Studio", mark: <Aperture /> }} account={{ name: "Ava Thompson", note: "Team plan", actions: [] }}
+        brand={{ name: "Studio", mark: <Aperture /> }} account={{ name: "Ava Thompson", actions: [] }}
         welcome={{ title: "What do you want to see?", ideas: ["Pottery cups on a wooden table, early sun", "The sea just before dark", "A meadow after rain, still cloudy"] }}
         prompt={{ models, modelId: model, onModelChange: setModel, placeholder: "Describe the image you want", quotaLeft: 0.7 }}
       />

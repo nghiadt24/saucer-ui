@@ -22,6 +22,7 @@ export function render(place: Place) {
 export { catalog } from "./catalog"
 export { pages } from "./docs/pages"
 export { docs } from "./docs/markdown"
+export { screenGuides, screens } from "./docs/screens"
 export { questions as homeQuestions } from "./home"
 export { ask, firstAsk } from "./prompts"
 export { skill, skillAbout } from "./skill"

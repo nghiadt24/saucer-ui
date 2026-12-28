@@ -11,6 +11,8 @@ export type RadioGroupProps = ChoiceText & {
   defaultValue?: string
   onValueChange?: (id: string) => void
   name?: string
+  id?: string
+  "data-testid"?: string
   disabled?: boolean
   className?: string
 }

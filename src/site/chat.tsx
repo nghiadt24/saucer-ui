@@ -18,7 +18,7 @@ function App() {
     <main className="h-[calc(100dvh-4rem)]">
       <ChatScreen
         {...on} threads={threads} openId={openId} onOpenChange={setOpenId}
-        brand={{ name: "Assistant", mark: <Sparkle /> }} account={{ name: "Ava Thompson", note: "Team plan", actions: [] }}
+        brand={{ name: "Assistant", mark: <Sparkle /> }} account={{ name: "Ava Thompson", actions: [] }}
         welcome={{ title: "What are we doing today?", ideas: ["Write a year-end meeting email", "Pick four photos for the shop page", "Schedule next week's posts"] }}
         prompt={{ models, modelId: model, onModelChange: setModel, placeholder: "Ask or hand over a task", quotaLeft: 0.7 }}
       />

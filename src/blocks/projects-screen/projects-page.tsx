@@ -12,6 +12,6 @@ export function ProjectsPage({ start }: { start?: Project[] }) {
 
 function Demo({ start }: { start?: Project[] }) {
   const toast = useToast()
-  const { setProjects: _, ...demo } = useDemoProjects(start)
+  const demo = useDemoProjects(start)
   return <ProjectsScreen {...demo} onOpen={(p) => toast({ title: `${p.name} opened` })} />
 }

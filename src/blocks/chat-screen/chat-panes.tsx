@@ -32,21 +32,21 @@ function Pane({ state, id }: { state: ChatState; id: string }) {
   const words = useWords()
   const thread = state.threads.find((t) => t.id === id)
   const wanted = id === openId && !!thread && !thread.messages && !thread.failed
-  useEffect(() => { if (wanted) onLoad(id) }, [wanted, id]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (wanted) onLoad?.(id) }, [wanted, id]) // eslint-disable-line react-hooks/exhaustive-deps
   const again = (onSelect: () => void) => [{ id: "again", name: words.retry, icon: <RotateCcw />, onSelect }]
   if (!thread) {
     if (status === "failed") return <Middle><EmptyState icon={<CloudOff />} title={text.loadFailed} note={text.checkConnection} actions={again(() => state.onRetry?.())} /></Middle>
     // Just deleted and heading back to the home page: leave it blank, do not report it missing.
     if (status === "ready") return id === openId && <Middle><EmptyState icon={<MessageSquareOff />} title={text.missing} note={text.missingNote} actions={[{ id: "new", name: text.create, icon: <SquarePen />, onSelect: state.create }]} /></Middle>
   }
-  if (thread?.failed) return <Middle><EmptyState icon={<CloudOff />} title={text.threadFailed} note={text.checkConnection} actions={again(() => onLoad(id))} /></Middle>
+  if (thread?.failed) return <Middle><EmptyState icon={<CloudOff />} title={text.threadFailed} note={text.checkConnection} actions={again(() => onLoad?.(id))} /></Middle>
   if (!thread?.messages) return <div className="mx-auto w-full max-w-2xl p-5"><Loading loading label={text.loading} shape="row" count={4}>{null}</Loading></div>
   const messages: ChatMessage[] = thread.messages.map((m) => (m.result ? { ...m, result: withDownload(state, m.result) } : m))
   const posting = state.sending[id]
   return (
     <Chat
       messages={messages} status={state.locked ? "disabled" : posting === "failed" ? "error" : posting === "busy" || thread.running ? "running" : "idle"}
-      onSend={(prompt) => void state.send(id, prompt)} onStop={() => state.onStop(id)} onRetry={() => state.again(id)}
+      onSend={(prompt) => void state.send(id, prompt)} onStop={() => state.stop(id)} onRetry={() => state.again(id)}
       onRate={state.onRate && ((message, rating) => state.onRate?.(id, message, rating))}
       welcome={state.welcome} banner={state.banner} prompt={promptOf(state, id)}
     />

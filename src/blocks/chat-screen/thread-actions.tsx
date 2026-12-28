@@ -13,6 +13,8 @@ export function threadActions(state: ChatState, thread: Thread): MenuAction[] {
 }
 
 /** The part of the composer shared by the home page and a chat. */
-export function promptOf(state: ChatState, id: string): Pick<PromptInputProps, "models" | "modelId" | "onModelChange" | "quotaLeft" | "placeholder" | "files" | "onFilesAdd" | "onFileRemove"> {
-  return { ...state.prompt, files: state.files[id] ?? [], onFilesAdd: (list) => state.addFiles(id, list), onFileRemove: (file) => state.dropFile(id, file) }
+export function promptOf(state: ChatState, id: string): Pick<PromptInputProps, "models" | "modelId" | "onModelChange" | "quotaLeft" | "placeholder" | "errorMessage" | "files" | "onFilesAdd" | "onFileRemove"> {
+  const { attach = true, ...rest } = state.prompt ?? {}
+  if (!attach) return rest
+  return { ...rest, files: state.files[id] ?? [], onFilesAdd: (list) => state.addFiles(id, list), onFileRemove: (file) => state.dropFile(id, file) }
 }

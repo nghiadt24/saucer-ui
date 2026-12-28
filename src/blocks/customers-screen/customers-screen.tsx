@@ -19,7 +19,7 @@ const ROOMY = 960
 export function CustomersScreen(props: CustomersScreenProps) {
   const state = useCustomers(props)
   const words = useWords()
-  const { current, text } = state
+  const { current } = state
   const root = useRef<HTMLDivElement>(null)
   const [roomy, setRoomy] = useState(true)
   useLayoutEffect(() => {
@@ -46,7 +46,7 @@ export function CustomersScreen(props: CustomersScreenProps) {
                     <div className="min-w-0 flex-1 py-1"><h2 className="truncate text-lg/6 font-semibold">{kept.name}</h2><p className="truncate text-sm text-muted-foreground">{kept.email}</p></div>
                     <IconButton aria-label={words.close} onClick={state.close} className="cursor-pointer self-start"><X aria-hidden /></IconButton>
                   </div>
-                  <div key={`${kept.id}-body`} className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-2 *:transition *:duration-350 *:ease-pop *:nth-2:delay-40 *:nth-3:delay-80 *:nth-4:delay-120 *:starting:translate-y-4 *:starting:opacity-0 motion-reduce:*:transition-none">{sections(kept, text)}</div>
+                  <div key={`${kept.id}-body`} className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-2 *:transition *:duration-350 *:ease-pop *:nth-2:delay-40 *:nth-3:delay-80 *:nth-4:delay-120 *:starting:translate-y-4 *:starting:opacity-0 motion-reduce:*:transition-none">{sections(kept, state)}</div>
                 </div>
                 <div className="shrink-0 p-1 pt-2"><Actions state={state} customer={kept} /></div>
               </div>
@@ -54,7 +54,7 @@ export function CustomersScreen(props: CustomersScreenProps) {
           )}
         </div>
       )}
-      {!roomy && kept && <Sheet title={kept.name} description={kept.email} media={<Avatar name={kept.name} src={kept.src} size="medium" />} open={!!current} onOpenChange={(open) => !open && state.close()} foot={<Actions state={state} customer={kept} />}>{sections(kept, text)}</Sheet>}
+      {!roomy && kept && <Sheet title={kept.name} description={kept.email} media={<Avatar name={kept.name} src={kept.src} size="medium" />} open={!!current} onOpenChange={(open) => !open && state.close()} foot={<Actions state={state} customer={kept} />}>{sections(kept, state)}</Sheet>}
       <CustomerForm state={state} />
     </div>
   )

@@ -19,6 +19,7 @@ export function Sidebar(props: SidebarProps) {
   const { brand, groups, primary, account, children, className } = props
   const words = useWords()
   const nav = useSidebar(props)
+  const { root } = nav
   const [looking, setLooking] = useState<string>()
   const [from, setFrom] = useState(nav.current)
   // When the page changes, the list goes back to that page's area.
@@ -38,7 +39,7 @@ export function Sidebar(props: SidebarProps) {
   }, [nav.open])
 
   return (
-    <div ref={nav.root} className={cn("@container flex min-w-0 bg-muted text-foreground", className)}>
+    <div ref={root} className={cn("@container flex min-w-0 bg-muted text-foreground", className)}>
       <div className="flex min-w-0 flex-1 flex-col @xl:flex-row">
         <Narrow {...props} nav={nav} />
         <aside className="hidden w-20 shrink-0 flex-col items-center gap-2 p-2 @xl:flex">

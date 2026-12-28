@@ -25,6 +25,8 @@ const toggle: Prop[] = [
   { name: "onCheckedChange", type: "(checked: boolean) => void", about: "Runs on every change." },
   { name: "name", type: "string", about: "Field name when the form is sent." },
   { name: "value", type: "string", about: "Value sent with the form when it is on." },
+  { name: "id", type: "string", about: "Goes on the mark, which is not a native input." },
+  { name: "data-testid", type: "string", about: "Goes on the mark." },
   { name: "disabled", type: "boolean", start: "false", about: "Dims it and blocks input." },
   { name: "className", type: "string", about: "Classes for the outer row." },
 ]
@@ -37,7 +39,7 @@ export const pages: Record<string, Page> = {
     use: ["One item has two to eight actions, such as rename, duplicate or delete.", "The actions can stay out of sight at the end of a row or the corner of a card."],
     avoid: ["You are picking a value to keep. Use Select.", "There is only one action. Place a Button or an Icon button.", "It is the main action on the page. That one should be visible."],
     good: ["Give every danger action a warning that says what is lost.", "Don't open a dialog after the menu has already asked."],
-    keys: [["Enter, Space or ↓", "Opens the menu."], ["↑ ↓", "Moves through the actions."], ["Esc", "Closes the menu and returns to the button."]],
+    keys: [["Enter, Space or ↓", "Opens the menu."], ["↑ ↓", "Moves through the actions."], ["Enter", "Runs the action. One that needs confirming asks first, with Cancel focused. Press ↓ for the other button."], ["Esc", "Closes the menu and returns to the button."]],
     props: [
       { title: "ActionMenu", from: ["action-menu:ActionMenuProps"], list: [
         { name: "label", type: "string", must, about: "Name of the item being changed. The question uses it, as in “Delete Spring launch?”" },
@@ -306,6 +308,8 @@ export const pages: Record<string, Page> = {
         { name: "hint", type: "string", about: "One line of explanation under the label." },
         { name: "error", type: "string", about: "Shown when nothing was picked." },
         { name: "name", type: "string", about: "Field name when the form is sent." },
+        { name: "id", type: "string", about: "Goes on the group, which is not a native input." },
+        { name: "data-testid", type: "string", about: "Goes on the group." },
         { name: "disabled", type: "boolean", start: "false", about: "Locks the whole group." },
         { name: "className", type: "string", about: "Classes for the outer element." },
       ] },
@@ -322,7 +326,7 @@ export const pages: Record<string, Page> = {
     examples: [{ file: "basic", title: "Basic" }, { file: "hints", title: "With hints", note: "The hint for the row you point at appears on the tray. On touch screens it sits under each name." }],
     use: ["One of roughly three to twenty options."],
     avoid: ["It is on or off. Use Switch.", "People need to type to find it, or pick several. That isn't supported.", "The rows are actions. Use Action menu."],
-    good: ["Use the hint to say why an option is locked."],
+    good: ["Use the hint to say why an option is locked.", "Picking the row that is already picked does not run onValueChange."],
     keys: [["Enter, Space or ↓", "Opens the list."], ["↑ ↓", "Moves through the options."], ["Enter", "Picks one."], ["Esc", "Closes without changing."]],
     props: [
       { title: "Select", from: ["select:SelectProps"], list: [
@@ -333,6 +337,9 @@ export const pages: Record<string, Page> = {
         { name: "onValueChange", type: "(id: string) => void", about: "Runs with the id of the new choice." },
         { name: "placeholder", type: "string", start: "\"Choose\"", about: "Shown while nothing is picked." },
         { name: "disabled", type: "boolean", start: "false", about: "Locks the field." },
+        { name: "name", type: "string", about: "Sends the choice with a form." },
+        { name: "id", type: "string", about: "Goes on the button." },
+        { name: "data-testid", type: "string", about: "Goes on the button." },
         { name: "className", type: "string", about: "Classes for the button." },
       ] },
       { title: "SelectOption", from: ["select:SelectOption"], list: [

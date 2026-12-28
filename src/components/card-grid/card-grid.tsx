@@ -57,24 +57,26 @@ export function CardGrid<T extends { id: string }>({ items, children, label, emp
   )
 }
 
+const cardsIn = (list: HTMLElement | null) => [...(list?.querySelectorAll<HTMLElement>(":scope > [data-id]") ?? [])]
+const measure = (list: HTMLElement | null) => new Map(cardsIn(list).map((el) => [el.dataset.id!, { x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight }]))
+
 /** Remembers where each card is. When the order changes, cards slide from the old spot, or from wherever they are mid-slide. */
 function useGlide(order: string) {
   const ref = useRef<HTMLUListElement>(null)
   const spots = useRef(new Map<string, { x: number; y: number; w: number; h: number }>())
-  const cards = () => [...(ref.current?.querySelectorAll<HTMLElement>(":scope > [data-id]") ?? [])]
-  const measure = () => new Map(cards().map((el) => [el.dataset.id!, { x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight }]))
 
   useLayoutEffect(() => {
+    const cards = cardsIn(ref.current)
     // A leaving card is pinned where it was and takes no cell, so the grid doesn't grow a row and drop back.
     // When every card goes, leave them in place so the grid keeps its height until the empty state shows.
-    const stay = cards().some((el) => !el.inert)
-    for (const el of cards()) {
+    const stay = cards.some((el) => !el.inert)
+    for (const el of cards) {
       const spot = spots.current.get(el.dataset.id!)
       Object.assign(el.style, el.inert && stay && spot ? { position: "absolute", left: `${spot.x}px`, top: `${spot.y}px`, width: `${spot.w}px`, height: `${spot.h}px` } : { position: "", left: "", top: "", width: "", height: "" })
     }
-    const next = measure()
+    const next = measure(ref.current)
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches
-    for (const el of cards()) {
+    for (const el of cards) {
       const old = spots.current.get(el.dataset.id!)
       const spot = next.get(el.dataset.id!)!
       if (!old || calm || (old.x === spot.x && old.y === spot.y)) continue
@@ -89,7 +91,7 @@ function useGlide(order: string) {
   const filled = order !== ""
   useLayoutEffect(() => {
     if (!ref.current) return
-    const watch = new ResizeObserver(() => { spots.current = measure() })
+    const watch = new ResizeObserver(() => { spots.current = measure(ref.current) })
     watch.observe(ref.current)
     return () => watch.disconnect()
   }, [filled])

@@ -14,7 +14,7 @@ await Promise.all([
   build({ ...base, build: { outDir: out, emptyOutDir: true, sourcemap: false } }),
   build({ ...base, ssr: { noExternal: true }, build: { ssr: "src/site/render.tsx", outDir: server, emptyOutDir: true, rollupOptions: { input: "src/site/render.tsx", output: { entryFileNames: "render.mjs" } } } }),
 ])
-const { render, places, origin, listed, brand, catalog, pages, docs, homeQuestions, register, skill, skillAbout, firstAsk } = await import(`${pathToFileURL(join(server, "render.mjs"))}?${Date.now()}`)
+const { render, places, origin, listed, brand, catalog, pages, docs, screens, screenGuides, homeQuestions, register, skill, skillAbout, firstAsk } = await import(`${pathToFileURL(join(server, "render.mjs"))}?${Date.now()}`)
 
 const save = (name, text) => { mkdirSync(dirname(join(out, name)), { recursive: true }); writeFileSync(join(out, name), text) }
 const esc = (text) => text.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;")
@@ -58,11 +58,12 @@ save("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http
 const kit = release({ catalog, pages, origin })
 for (const [name, item] of Object.entries(kit)) save(`r/${name}.json`, `${JSON.stringify(item, null, 2)}\n`)
 for (const [id, text] of Object.entries(guides)) save(`components/${id}.md`, text)
+for (const [id, text] of Object.entries(screenGuides())) save(`screens/${id}.md`, text)
 const line = (x, end = "") => `- [${x.piece ? catalog.find((c) => c.id === x.piece).name : x.title.split(" | ")[0]}](${origin}${x.path}${end}): ${x.about}`
 // The guide for coding tools, with a standard index so `npx skills add <address>` can find it.
 save("skill.md", skill())
 save(".well-known/agent-skills/index.json", `${JSON.stringify({ $schema: "https://schemas.agentskills.io/discovery/0.2.0/schema.json", skills: [{ name: "saucer-ui", type: "skill-md", description: skillAbout, url: "/skill.md", digest: `sha256:${createHash("sha256").update(skill()).digest("hex")}` }] }, null, 2)}\n`)
-save("llms.txt", `# ${brand}\n\n> ${places[0].about}\n\nWriting code with it? Start at ${origin}/skill.md. It covers setup, picking a component, layout and theming. A person can paste this to a coding assistant: "${firstAsk}"\n\n${homeQuestions.map(([q, a]) => `${q} ${a}`).join("\n\n")}\n\nEverything is free and open source under the MIT license: ${origin}/license.txt\n\n## Install\n\n${register}\nnpx shadcn@latest add @saucer/button\n\n## Pages\n\n${shown.filter((x) => !x.piece).map((x) => line(x)).join("\n")}\n\n## Components\n\n${shown.filter((x) => x.piece).map((x) => line(x, ".md")).join("\n")}\n`)
+save("llms.txt", `# ${brand}\n\n> ${places[0].about}\n\nWriting code with it? Start at ${origin}/skill.md. It covers setup, picking a component, layout and theming. A person can paste this to a coding assistant: "${firstAsk}"\n\n${homeQuestions.map(([q, a]) => `${q} ${a}`).join("\n\n")}\n\nEverything is free and open source under the MIT license: ${origin}/license.txt\n\n## Install\n\n${register}\nnpx shadcn@latest add @saucer/button\n\n## Pages\n\n${shown.filter((x) => !x.piece).map((x) => line(x)).join("\n")}\n\n## Components\n\n${shown.filter((x) => x.piece).map((x) => line(x, ".md")).join("\n")}\n\n## Finished screens\n\n${screens.map((x) => `- [${x.name}](${origin}/screens/${x.id}.md): ${x.does}.`).join("\n")}\n`)
 
 writeFileSync(`${out}/vercel.json`, `${JSON.stringify({
   cleanUrls: true,
@@ -82,7 +83,7 @@ const allowed = new Set([".html", ".js", ".css", ".webp", ".woff2", ".svg"])
 for (const file of walk(out)) {
   const name = file.slice(out.length + 1)
   if (name === "vercel.json") continue
-  const extra = ["og.jpg", "robots.txt", "sitemap.xml", "llms.txt", "license.txt", "skill.md", ".well-known/agent-skills/index.json"].includes(name) || /^components\/[\w-]+\.(md|html)$/.test(name) || (name.startsWith("r/") && !!kit[name.slice(2, -5)])
+  const extra = ["og.jpg", "robots.txt", "sitemap.xml", "llms.txt", "license.txt", "skill.md", ".well-known/agent-skills/index.json"].includes(name) || /^components\/[\w-]+\.(md|html)$|^screens\/[\w-]+\.md$/.test(name) || (name.startsWith("r/") && !!kit[name.slice(2, -5)])
   if (!extra && (!allowed.has(extname(file)) || !(name.startsWith("assets/") || /^[\w-]+\.html$/.test(name)))) wrong.push(`${name}: unexpected file`)
   if (/\.(html|js|css|md|txt|xml|json)$/.test(name)) for (const [word, why] of [[/[\w.+-]+@(?!example\.com\b)[\w-]+\.(com|vn|net|org)\b/, "an email address"], [/localhost|\/Users\//, "a local address"], [/sourceMappingURL/, "a source map"]]) {
     const found = readFileSync(file, "utf8").match(word)

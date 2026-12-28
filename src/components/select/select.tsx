@@ -24,14 +24,21 @@ export type SelectProps = {
   onValueChange?: (id: string) => void
   placeholder?: string
   disabled?: boolean
+  /** Sends the choice with a form. */
+  name?: string
+  id?: string
+  "data-testid"?: string
   className?: string
 }
 
-export function Select({ label, options, value, defaultValue, onValueChange, placeholder, disabled, className }: SelectProps) {
+export function Select({ label, options, value, defaultValue, onValueChange, placeholder, disabled, name, id, "data-testid": testId, className }: SelectProps) {
   const words = useWords()
   const [inner, setInner] = useState<string | null>(defaultValue ?? null)
   const [highlighted, setHighlighted] = useState<string>()
   const current = value === undefined ? inner : value
+  // The name only rises after a change, not when the page opens.
+  const [seen, setSeen] = useState({ current, moved: false })
+  if (seen.current !== current) setSeen({ current, moved: true })
   const shown = options.find((o) => o.id === (highlighted ?? current))
 
   const hinted = options.some((o) => o.hint)
@@ -42,16 +49,20 @@ export function Select({ label, options, value, defaultValue, onValueChange, pla
       items={options.map((o) => ({ value: o.id, label: o.name }))}
       value={current}
       onValueChange={(next) => {
-        if (!next) return
+        // Picking the row that is already picked changes nothing.
+        if (!next || next === current) return
         setInner(next)
         onValueChange?.(next)
       }}
       onItemHighlighted={(id) => setHighlighted(id ?? undefined)}
       disabled={disabled}
+      name={name}
       modal={false}
     >
       <Base.Trigger
         ref={findContainer}
+        id={id}
+        data-testid={testId}
         aria-label={label}
         className={cn(
           press,
@@ -60,7 +71,7 @@ export function Select({ label, options, value, defaultValue, onValueChange, pla
         )}
       >
         {/* After choosing, the new name rises to replace the old one. */}
-        <span key={current} className="flex min-w-0 transition duration-300 ease-pop starting:translate-y-2 starting:opacity-0 motion-reduce:transition-none">
+        <span key={current} className={cn("flex min-w-0", seen.moved && "transition duration-300 ease-pop starting:translate-y-2 starting:opacity-0 motion-reduce:transition-none")}>
           <Base.Value className="truncate" placeholder={placeholder ?? words.choose} />
         </span>
         <ChevronDown aria-hidden className="size-4 shrink-0 text-muted-foreground transition-transform duration-350 ease-spring group-data-popup-open:rotate-180 motion-reduce:transition-none" />

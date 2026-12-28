@@ -4,17 +4,39 @@ import { CommandMenu } from "@/components/command-menu/command-menu"
 import { Sidebar } from "@/components/sidebar/sidebar"
 import { Toaster } from "@/components/toast/toast"
 import { CustomersScreen } from "@/blocks/customers-screen/customers-screen"
+import type { Customer } from "@/blocks/customers-screen/customer"
 import { demoWords, makeCustomers, useDemoCustomers } from "@/blocks/customers-screen/use-demo-customers"
 
 export const title = "Customers screen"
-/** Each option is a situation the screen opens in. Offline: every action fails the first time and works on retry. */
-export const options = [{ key: "full", name: "Has customers" }, { key: "empty", name: "First visit" }, { key: "loading", name: "Loading" }, { key: "offline", name: "Offline" }]
+/** Each option is a situation the screen opens in. Offline: every action fails the first time and works on retry. Invoices on demand: a backend that lists customers without invoices, archives and cannot export. */
+export const options = [{ key: "full", name: "Has customers" }, { key: "empty", name: "First visit" }, { key: "loading", name: "Loading" }, { key: "offline", name: "Offline" }, { key: "lean", name: "Invoices on demand" }]
 const words = { ...demoWords, pro: "Plus" }
 const sample = makeCustomers(["Ava Thompson", "Chloé Martin", "Ben Carter", "Mia Alvarez", "Liam Okafor", "Zoe Lindqvist", "Ethan Park", "Isla Moreau", "Lucas Ferreira", "Nora Haddad", "Omar Rahman", "Northfield Ceramics and Interior Furnishings Company Ltd", "Theo Nakamura", "Elena Petrova", "Samir Desai", "Clara Hoffmann", "Jonah Mbeki", "Freya Olsen"], words)
 const nothing = () => {}
 
 export default function Screen({ option }: { option: string }) {
-  return <Toaster><App option={option} /></Toaster>
+  return <Toaster>{option === "lean" ? <Lean /> : <App option={option} />}</Toaster>
+}
+
+function Lean() {
+  const [customers, setCustomers] = useState<Customer[]>(() => sample.slice(0, 6).map(({ invoices: _, events: __, phone: ___, ...c }) => c))
+  const [openId, setOpenId] = useState<string | null>(null)
+  const tried = useRef(false)
+  const change = (id: string, next: Partial<Customer>) => setCustomers((all) => all.map((c) => (c.id === id ? { ...c, ...next } : c)))
+  return (
+    <div data-state="Customers screen" className="h-[calc(100dvh-4rem)]">
+      <CustomersScreen
+        customers={customers} openId={openId} onOpenChange={setOpenId} text={{ name: "Company" }} archive
+        onLoad={async (c) => {
+          change(c.id, { failed: false })
+          await new Promise((done) => setTimeout(done, 500))
+          if (!tried.current) { tried.current = true; return change(c.id, { failed: true }) }
+          change(c.id, { invoices: [{ id: "a", name: "INV-1", amount: 79.5, date: "2026-12-01", state: "late" }] })
+        }}
+        onRemove={(gone) => setCustomers((all) => all.filter((c) => !gone.includes(c)))} onRemind={nothing}
+      />
+    </div>
+  )
 }
 
 function App({ option }: { option: string }) {

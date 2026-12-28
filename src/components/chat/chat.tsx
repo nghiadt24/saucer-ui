@@ -50,7 +50,8 @@ export function Chat(chat: ChatProps) {
                 {turn.answers.map((m) => {
                   const newest = last && m === turn.answers.at(-1)
                   const live = running && newest
-                  const retry = newest && !running ? chat.onRetry : undefined
+                  // While a question has not been sent, retrying is about that question and sits by the composer.
+                  const retry = newest && !running && chat.status !== "error" ? chat.onRetry : undefined
                   return (
                     <div key={m.id} className="flex flex-col gap-2">
                       <Answer message={m} live={live} onRetry={retry} />
@@ -102,14 +103,18 @@ function QuestionSheet({ go, ...rest }: Asked) {
 function Composer({ chat, away, toEnd, className }: { chat: ChatProps; away: boolean; toEnd: (smooth?: boolean) => void; className?: string }) {
   const words = useWords()
   const [text, setText] = useState("")
-  const sent = useRef("")
+  const [sent, setSent] = useState("")
   const failed = chat.status === "error"
   const [was, setWas] = useState(failed)
-  useEffect(() => {
-    if (failed === was) return
+  if (failed !== was) {
     setWas(failed)
-    if (failed) setText((now) => now || sent.current)
-  }, [failed, was])
+    if (failed && !text) setText(sent)
+  }
+  const stop = () => {
+    // Stopped before the question was taken: it goes back into the box.
+    if (!text && chat.messages.findLast((m) => m.from === "user")?.text !== sent) setText(sent)
+    chat.onStop?.()
+  }
   return (
     <div className={cn("shrink-0", className)}>
       <span role="status" className="sr-only">{chat.status === "running" ? words.answering : chat.messages.at(-1)?.from === "ai" ? words.answered : ""}</span>
@@ -122,10 +127,10 @@ function Composer({ chat, away, toEnd, className }: { chat: ChatProps; away: boo
         value={text}
         onValueChange={setText}
         status={chat.status}
-        onStop={chat.onStop}
-        onRetry={failed && chat.onRetry ? () => { setText((now) => (now === sent.current ? "" : now)); chat.onRetry!() } : undefined}
+        onStop={stop}
+        onRetry={failed && chat.onRetry ? () => { setText((now) => (now === sent ? "" : now)); chat.onRetry!() } : undefined}
         onSubmit={(prompt) => {
-          sent.current = prompt.text
+          setSent(prompt.text)
           setText("")
           toEnd(false)
           chat.onSend(prompt)

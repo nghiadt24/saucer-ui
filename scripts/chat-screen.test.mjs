@@ -96,6 +96,17 @@ export async function test(browser, url) {
       ok(await box.isDisabled(), "can still type with no quota")
       await open("A function that strips accents"); await say("Split the accents off")
     }),
+    run("slow, text only", 1440, "slow", async ({ page, ok, box, pane, ask, say }) => {
+      ok(!(await page.getByRole("button", { name: "Attach files" }).count()), "a text only model still offers files")
+      await ask("Plan the party"); await page.getByRole("button", { name: "Stop" }).locator("visible=true").click(); await wait(2300)
+      ok((await box.inputValue()) === "Plan the party", "stopping before it was sent lost the text")
+      ok(!(await page.getByRole("alert").locator("visible=true").count()), "stopping shows an error")
+      await box.press("Enter"); await pane.getByRole("heading", { name: "Plan the party" }).waitFor(); await wait(500)
+      ok(await page.evaluate(() => document.activeElement?.tagName === "TEXTAREA"), "after sending from the home page the caret is not in the composer")
+      await say("Start with what customers ask most"); await pane.getByRole("button", { name: "Answer again" }).waitFor()
+      await wait(3000); await ask("And then?"); await page.getByRole("button", { name: "Stop" }).locator("visible=true").click()
+      ok((await box.inputValue()) === "And then?", "stopping inside a chat lost the text")
+    }),
     run("dead link", 390, "gone", async ({ page, ok, say }) => {
       await say("This chat is gone")
       ok(await page.evaluate(() => document.activeElement === document.body), "opening by link stole focus")

@@ -37,7 +37,7 @@ function App({ option }: { option: string }) {
       <ImageScreen
         {...on} runs={runs} status={status} onRetry={() => setStatus("loading")}
         brand={{ name: "Cloud Studio", mark: <Aperture /> }}
-        account={{ name: "Ava Thompson", note: "Team plan", actions: [{ id: "set", name: "Settings", icon: <Settings />, onSelect: nothing }, { id: "out", name: "Sign out", icon: <LogOut />, onSelect: nothing }] }}
+        account={{ name: "Ava Thompson", actions: [{ id: "set", name: "Settings", icon: <Settings />, onSelect: nothing }, { id: "out", name: "Sign out", icon: <LogOut />, onSelect: nothing }] }}
         welcome={{ title: "What do you want to see?", ideas: ["Pottery cups on a wooden table, early sun", "The sea just before dark", "A meadow after rain, still cloudy"] }}
         prompt={{ models, modelId: model, onModelChange: setModel, placeholder: "Describe the image you want", quotaLeft: option === "no-quota" ? 0 : 0.7 }}
         locked={option === "no-quota"} banner={option === "no-quota" ? <Banner title="No images left today, more at 7 in the morning" action={<Button>Upgrade</Button>} /> : undefined}

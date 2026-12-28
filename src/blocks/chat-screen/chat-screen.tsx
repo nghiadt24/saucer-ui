@@ -14,7 +14,7 @@ import { useChatScreen } from "./use-chat-screen"
 /** The home page is the question box and past chats, each peeking out what was made. Opening a chat makes it rise to fill the page. */
 export function ChatScreen(props: ChatScreenProps) {
   const state = useChatScreen(props)
-  const { text, threads, openId, brand } = state
+  const { text, threads, openId, brand, takeAsked } = state
   const [finding, setFinding] = useState(false)
   // On the way back the chat page is still fading, so the chat just closed must still be shown.
   const [shown, setShown] = useState(openId)
@@ -30,8 +30,10 @@ export function ChatScreen(props: ChatScreenProps) {
     if (was.current === openId) return
     const card = was.current && home.current?.querySelector<HTMLElement>(`[data-card="${CSS.escape(was.current)}"]`)
     was.current = openId
-    ;(openId === null ? card || home.current : back.current)?.focus({ preventScroll: true })
-  }, [openId])
+    // A question sent from the home page carries on in the chat, so keep the caret in the composer.
+    const box = takeAsked() === openId && page.current?.querySelector<HTMLElement>("[data-pane]:not([inert]) textarea")
+    ;(openId === null ? card || home.current : box || back.current)?.focus({ preventScroll: true })
+  }, [openId]) // eslint-disable-line react-hooks/exhaustive-deps
   const jump = (turn: string) => page.current?.querySelector(`[data-pane]:not([inert]) [data-turn="${CSS.escape(turn)}"]`)?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })
   const made = resultsOf(thread)
   // Both layers are always in the page, but only the one in view may hold the main heading.

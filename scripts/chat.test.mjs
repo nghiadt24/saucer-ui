@@ -100,6 +100,7 @@ export async function test(browser, url) {
       ok(await talk.getByRole("link", { name: /Meeting room price list/ }).isVisible(), "pressing sources shows no link")
       ok(await state("Cut off midway").getByText("The connection dropped").isVisible(), "cut off midway without a notice")
       ok(await state("Could not send").getByRole("button", { name: "Try again" }).isVisible(), "sending failed with no retry button")
+      ok(!(await state("Could not send").getByRole("button", { name: "Answer again" }).count()), "a question failed to send, and an older answer offers to answer again")
 
       const live = page.locator("[data-theme=light] [data-state$='live']")
       await live.getByRole("button", { name: "Write an email for the year-end meeting" }).click()

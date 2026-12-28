@@ -14,6 +14,7 @@ export type { FileUploadProps, UploadFile } from "./use-file-upload"
 export function FileUpload(props: FileUploadProps) {
   const words = useWords()
   const up = useFileUpload(props)
+  const { choose } = up
   const { list, drop } = usePresence(props.files)
   const { files, disabled, onRetry, maxSize } = props
   const hint = [props.hint, maxSize && words.upTo(words.fileSize(maxSize))].filter(Boolean).join(". ")
@@ -53,7 +54,7 @@ export function FileUpload(props: FileUploadProps) {
         </div>
         <div className="flex min-h-12 items-center justify-between gap-3 p-1 pt-2 pl-3">
           <span aria-hidden className="flex min-w-0 flex-wrap gap-x-3 text-sm text-muted-foreground tabular-nums">{count && <span>{count}</span>}{broken && <span className="text-destructive">{broken}</span>}</span>
-          <Button ref={up.choose} onClick={up.open} disabled={disabled}>{words.chooseFiles}</Button>
+          <Button ref={choose} onClick={up.open} disabled={disabled}>{words.chooseFiles}</Button>
         </div>
       </div>
       <Refused up={up} />

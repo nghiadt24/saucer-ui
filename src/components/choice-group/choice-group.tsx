@@ -19,6 +19,8 @@ export type ToggleProps = ChoiceText & {
   onCheckedChange?: (checked: boolean) => void
   name?: string
   value?: string
+  id?: string
+  "data-testid"?: string
   disabled?: boolean
   className?: string
 }

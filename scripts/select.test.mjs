@@ -7,12 +7,15 @@ export async function test(browser, url) {
   await Promise.all([["light", 1440], ["dark", 1440], ["light", 390]].map(async ([theme, width]) => {
     const where = `${theme} ${width}`
     const page = await browser.newPage({ viewport: { width, height: 900 } })
+    // Notes when the shown name starts to move.
+    await page.addInitScript(() => addEventListener("transitionrun", (e) => { if (e.target.matches("[role=combobox] > span")) window.moved = true }, true))
     await page.goto(url)
     const panel = page.locator(`[data-theme=${theme}]`)
     const trigger = panel.locator("[data-state]").first().getByRole("combobox", { name: "Model" })
     await trigger.waitFor()
     await page.waitForTimeout(300)
     await trigger.scrollIntoViewIfNeeded()
+    expect(!(await page.evaluate(() => window.moved)), `${where}: the chosen name moves when the page opens`)
     const before = await trigger.boundingBox()
     await trigger.click()
     await page.waitForTimeout(300)
@@ -52,6 +55,14 @@ export async function test(browser, url) {
     await locked.click({ force: true })
     expect(await kept(), `${where}: disabled option could be chosen`)
     await page.keyboard.press("Escape")
+
+    // Picking the row that is already picked is not a change.
+    const live = panel.locator("[data-picks]")
+    const pick = async (name) => { await live.getByRole("combobox").click(); await page.waitForTimeout(300); await page.getByRole("option", { name }).click(); await page.waitForTimeout(300) }
+    await pick(/Deep reasoning/); await pick(/Deep reasoning/)
+    expect((await live.getAttribute("data-picks")) === "1", `${where}: picking the same option again counts as a change`)
+
+    expect(await page.evaluate(() => window.moved), `${where}: the new name does not rise after a choice`)
 
     const long = panel.getByRole("combobox", { name: "Project" })
     await long.click()

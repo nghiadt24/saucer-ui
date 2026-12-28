@@ -9,7 +9,7 @@ import { demo } from "@/site/chat-demo"
 
 export const title = "AI chat screen"
 /** Each option is a situation the screen opens in. Offline: every action fails the first time and works on retry. */
-export const options = [{ key: "full", name: "Has chats" }, { key: "empty", name: "First visit" }, { key: "loading", name: "Loading" }, { key: "offline", name: "Offline" }, { key: "no-quota", name: "Out of quota" }, { key: "gone", name: "Dead link" }]
+export const options = [{ key: "full", name: "Has chats" }, { key: "empty", name: "First visit" }, { key: "loading", name: "Loading" }, { key: "offline", name: "Offline" }, { key: "no-quota", name: "Out of quota" }, { key: "gone", name: "Dead link" }, { key: "slow", name: "Slow, text only" }]
 const models = [{ id: "quick", name: "Quick", hint: "Questions and wording fixes" }, { id: "deep", name: "Deep thinking", hint: "Long, many-step analysis" }]
 const nothing = () => {}
 
@@ -24,7 +24,7 @@ function App({ option }: { option: string }) {
   const full = /^(full|no-quota|gone)$/.test(option)
   const tried = useRef(new Set<string>())
   const trip = async (job: string) => {
-    await new Promise((done) => setTimeout(done, 350))
+    await new Promise((done) => setTimeout(done, option === "slow" ? 2000 : 350))
     if (option === "offline" && !tried.current.has(job)) { tried.current.add(job); throw new Error("offline") }
   }
   const { threads, setThreads, on } = useDemoChats(demo, openId, full ? demo.threads : [], trip)
@@ -39,9 +39,9 @@ function App({ option }: { option: string }) {
       <ChatScreen
         {...on} threads={threads} status={status} onRetry={() => setStatus("loading")} openId={openId} onOpenChange={setOpenId}
         brand={{ name: "Cloud Assistant", mark: <Sparkle /> }}
-        account={{ name: "Ava Thompson", note: "Team plan", actions: [{ id: "set", name: "Settings", icon: <Settings />, onSelect: nothing }, { id: "out", name: "Sign out", icon: <LogOut />, onSelect: nothing }] }}
+        account={{ name: "Ava Thompson", actions: [{ id: "set", name: "Settings", icon: <Settings />, onSelect: nothing }, { id: "out", name: "Sign out", icon: <LogOut />, onSelect: nothing }] }}
         welcome={{ title: "What are we doing today?", ideas: ["Write a year-end meeting email", "Pick four photos for the shop page", "Schedule next week's posts"] }}
-        prompt={{ models, modelId: model, onModelChange: setModel, placeholder: "Ask more or hand over a task", quotaLeft: option === "no-quota" ? 0 : 0.7 }}
+        prompt={{ attach: option !== "slow", models, modelId: model, onModelChange: setModel, placeholder: "Ask more or hand over a task", quotaLeft: option === "no-quota" ? 0 : 0.7 }}
         locked={option === "no-quota"} banner={option === "no-quota" ? <Banner title="No questions left today, more at 7 in the morning" action={<Button>Upgrade</Button>} /> : undefined}
         onRate={nothing} onDownload={(result) => toast({ title: `Downloaded ${result.title}` })}
       />

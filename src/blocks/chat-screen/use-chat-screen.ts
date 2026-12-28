@@ -8,7 +8,8 @@ import type { ChatScreenProps, Done, Thread, ThreadPrompt } from "./thread"
 type Held = PromptFile & { file: File }
 
 export function useChatScreen(props: ChatScreenProps) {
-  const { threads, openId, onOpenChange, text = en } = props
+  const { threads, openId, onOpenChange } = props
+  const text = { ...en, ...props.text }
   const toast = useToast()
   const words = useWords()
   // A new chat has its id from the start, so sending the first message does not rebuild the page.
@@ -19,6 +20,9 @@ export function useChatScreen(props: ChatScreenProps) {
   if (openId === null && !sending[blank] && threads.some((t) => t.id === blank)) setBlank(crypto.randomUUID())
   const [renaming, setRenaming] = useState<Thread | null>(null)
   const last = useRef<Record<string, ThreadPrompt>>({})
+  const halted = useRef(new Set<string>())
+  /** The chat just started from the home page. */
+  const asked = useRef<string>(undefined)
   const where = useRef(openId)
   useEffect(() => { where.current = openId })
 
@@ -34,25 +38,42 @@ export function useChatScreen(props: ChatScreenProps) {
     if (sending[to] === "busy") return false
     const from = where.current
     last.current[to] = prompt
+    halted.current.delete(to)
     setSending((all) => ({ ...all, [to]: "busy" }))
     try {
       await props.onSend(to, prompt)
       setSending((all) => ({ ...all, [to]: undefined }))
       setFiles((all) => ({ ...all, [to]: [] }))
       // If they have moved to another chat, do not pull them back.
-      if (where.current === from) onOpenChange(to)
+      if (where.current === from && from !== to) {
+        asked.current = to
+        onOpenChange(to)
+      }
       return true
     } catch {
-      setSending((all) => ({ ...all, [to]: "failed" }))
+      setSending((all) => ({ ...all, [to]: halted.current.has(to) ? undefined : "failed" }))
       return false
     }
   }
   return {
     ...props, text, blank, files, sending, renaming, setRenaming,
+    takeAsked: () => {
+      const id = asked.current
+      asked.current = undefined
+      return id
+    },
     create: () => onOpenChange(null),
     open: (next: string) => onOpenChange(next),
     send: (to: string, prompt: Omit<ThreadPrompt, "uploads">) => post(to, { ...prompt, uploads: (files[to] ?? []).map((f) => f.file) }),
-    again: (to: string) => (sending[to] === "failed" ? void post(to, last.current[to]) : props.onAnswerAgain(to)),
+    stop: (to: string) => {
+      halted.current.add(to)
+      props.onStop(to)
+    },
+    again: async (to: string) => {
+      if (sending[to] === "failed") return void post(to, last.current[to])
+      const missed = await attempt(() => props.onAnswerAgain(to), { title: "" }, text.againFailed)
+      if (missed.tone === "error") toast(missed)
+    },
     addFiles: (to: string, list: File[]) => setFiles((all) => ({ ...all, [to]: [...(all[to] ?? []), ...list.map((file) => ({ id: crypto.randomUUID(), name: file.name, file }))] })),
     dropFile: (to: string, file: string) => setFiles((all) => ({ ...all, [to]: (all[to] ?? []).filter((f) => f.id !== file) })),
     remove: async (gone: Thread) => {

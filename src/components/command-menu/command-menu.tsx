@@ -87,14 +87,15 @@ function Shell({ props, className, children }: { props: CommandMenuProps; classN
 /** The typing row. The clear button keeps its space. `lead` replaces the magnifier while inside a group. */
 function Field({ state, props, lead, hint, className }: { state: CommandState; props: CommandMenuProps; lead?: ReactNode; hint?: string; className?: string }) {
   const words = useWords()
+  const { input, inputProps } = state
   return (
-    <div className={cn("flex h-14 shrink-0 items-center gap-2 pr-2 pl-4", className)} onMouseDown={(e) => { if (e.target === e.currentTarget) { e.preventDefault(); state.input.current?.focus() } }}>
+    <div className={cn("flex h-14 shrink-0 items-center gap-2 pr-2 pl-4", className)} onMouseDown={(e) => { if (e.target === e.currentTarget) { e.preventDefault(); input.current?.focus() } }}>
       {lead || <span aria-hidden className="mr-1 grid size-5 shrink-0 place-items-center text-muted-foreground *:[grid-area:1/1]">
         <Search className={cn("size-5 transition duration-300 ease-spring motion-reduce:transition-none", props.loading && "scale-0")} />
         <LoaderCircle className={cn("size-5 animate-spin transition duration-300 motion-reduce:animate-none", !props.loading && "scale-0 opacity-0")} />
       </span>}
-      <input {...state.inputProps} aria-label={state.here?.name ?? props.label} placeholder={state.here ? hint ?? state.here.name : props.placeholder ?? words.commandHint} onChange={(e) => state.type(e.target.value)} className="h-full min-w-0 flex-1 bg-transparent text-base text-foreground outline-none placeholder:text-muted-foreground" />
-      <IconButton aria-label={words.clearSearch} inert={!state.query} onClick={() => { state.type(""); state.input.current?.focus() }} className={cn("cursor-pointer transition-[scale,opacity]", !state.query && "scale-50 opacity-0")}><X aria-hidden /></IconButton>
+      <input {...inputProps} aria-label={state.here?.name ?? props.label} placeholder={state.here ? hint ?? state.here.name : props.placeholder ?? words.commandHint} onChange={(e) => state.type(e.target.value)} className="h-full min-w-0 flex-1 bg-transparent text-base text-foreground outline-none placeholder:text-muted-foreground" />
+      <IconButton aria-label={words.clearSearch} inert={!state.query} onClick={() => { state.type(""); input.current?.focus() }} className={cn("cursor-pointer transition-[scale,opacity]", !state.query && "scale-50 opacity-0")}><X aria-hidden /></IconButton>
     </div>
   )
 }
@@ -106,16 +107,16 @@ function Key({ children }: { children: ReactNode }) {
 /** The command list. A background patch slides to the selected row. */
 function Rows({ state, className }: { state: CommandState; className?: string }) {
   const words = useWords()
+  const { list } = state
   const mark = useRef<HTMLSpanElement>(null)
   const depth = state.path.length
-  const before = useRef(depth)
-  const deeper = depth >= before.current
-  useLayoutEffect(() => { before.current = depth })
+  const [{ from, deeper }, setMove] = useState({ from: depth, deeper: true })
+  if (depth !== from) setMove({ from: depth, deeper: depth > from })
   // When the list changes the patch jumps straight there. Within the same list it slides.
   const scene = `${depth}/${state.query}`
   const shown = useRef("")
   useLayoutEffect(() => {
-    const box = state.list.current
+    const box = list.current
     const place = () => {
       const row = box?.querySelector<HTMLElement>("[aria-selected=true]")
       if (!mark.current) return
@@ -132,10 +133,10 @@ function Rows({ state, className }: { state: CommandState; className?: string })
     const watch = new ResizeObserver(place)
     if (box) watch.observe(box)
     return () => watch.disconnect()
-  }, [scene, state.active?.key, state.count, state.list])
+  }, [scene, state.active?.key, state.count, list])
 
   return (
-    <div ref={state.list} id={state.listId} role="listbox" aria-label={state.here?.name ?? words.commandHint} className={cn("relative isolate overflow-y-auto overscroll-contain p-1 scroll-py-1", className)}>
+    <div ref={list} id={state.listId} role="listbox" aria-label={state.here?.name ?? words.commandHint} className={cn("relative isolate overflow-y-auto overscroll-contain p-1 scroll-py-1", className)}>
       <span ref={mark} aria-hidden className="absolute top-0 right-1 left-1 -z-1 rounded-control bg-accent transition-[translate,height] duration-150 ease-soft motion-reduce:transition-none" />
       <div key={state.path.map((p) => p.id).join("/")} role="presentation" className={cn("transition duration-300 ease-pop starting:opacity-0 motion-reduce:transition-none", deeper ? "starting:translate-x-8" : "starting:-translate-x-8")}>
         {state.sections.map((s) => (

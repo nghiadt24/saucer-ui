@@ -17,9 +17,10 @@ export const states: { name: string; props: SelectProps }[] = [
 
 export function Live({ component: Component }: { component: ComponentType<SelectProps> }) {
   const [value, setValue] = useState("balanced")
+  const [picks, setPicks] = useState(0)
   return (
-    <div className="mb-60">
-      <Component label="Model" options={options} value={value} onValueChange={setValue} />
+    <div className="mb-60" data-picks={picks}>
+      <Component label="Model" options={options} value={value} onValueChange={(id) => { setValue(id); setPicks(picks + 1) }} />
     </div>
   )
 }

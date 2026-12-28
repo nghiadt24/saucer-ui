@@ -76,8 +76,8 @@ for (const [id, page] of Object.entries(pages)) {
 }
 
 // An AI can only pick a finished screen that its guide mentions.
-const guide = read(p("src/site/skill.ts"))
-for (const i of build({ catalog, pages })) if (i.type === "registry:block" && !guide.includes(`@saucer/${i.name}`)) fail("src/site/skill.ts", `does not mention the screen ${i.name}`)
+const guide = read(p("src/site/docs/screens.ts"))
+for (const i of build({ catalog, pages })) if (i.type === "registry:block" && !guide.includes(`id: "${i.name}"`)) fail("src/site/docs/screens.ts", `does not mention the screen ${i.name}`)
 
 // The Theming page has to explain every colour name.
 const { names } = await import(p("src/site/theming/names.ts"))

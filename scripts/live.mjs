@@ -95,7 +95,7 @@ for (const [path, text] of [["/", "Components that sit together"], ["/", "What i
   if (!(await plain.getByText(text).filter({ visible: true }).first().isVisible())) wrong.push(`${path}: "${text}" is not visible without JavaScript`)
 }
 for (const path of ["/registry.json", "/src/components/prompt-input/prompt-input.tsx", "/vercel.json"]) if ((await fetch(origin + path)).status !== 404) wrong.push(`${path} is exposed`)
-for (const path of ["/robots.txt", "/skill.md", "/.well-known/agent-skills/index.json", "/llms.txt", "/og.jpg", "/components/button.md", "/license.txt", "/r/registry.json", "/r/theme.json", "/r/button.json", "/r/prompt-input.json", "/r/projects-screen.json", "/components/card-grid.md"]) if (!(await fetch(origin + path)).ok) wrong.push(`${path} is missing`)
+for (const path of ["/robots.txt", "/skill.md", "/.well-known/agent-skills/index.json", "/llms.txt", "/og.jpg", "/components/button.md", "/license.txt", "/r/registry.json", "/r/theme.json", "/r/button.json", "/r/prompt-input.json", "/r/projects-screen.json", "/components/card-grid.md", "/screens/projects-screen.md", "/screens/customers-screen.md", "/screens/chat-screen.md", "/screens/image-screen.md"]) if (!(await fetch(origin + path)).ok) wrong.push(`${path} is missing`)
 // Everything a component needs has to download, or the install breaks halfway.
 for (const item of (await (await fetch(`${origin}/r/registry.json`)).json()).items ?? [])
   for (const need of [item.name, ...(item.registryDependencies ?? []).filter((n) => n.startsWith("http")).map((n) => n.match(/\/r\/(.+)\.json/)[1])])

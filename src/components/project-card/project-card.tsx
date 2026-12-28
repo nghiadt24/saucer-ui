@@ -19,7 +19,7 @@ export type ProjectCardProps = {
 }
 
 /** Drawing for a project without images. Same family as the empty state, but paler so it doesn't outshine real covers. */
-const drawings = [<Picture className="opacity-70" />, <Page className="opacity-70" />, <Film className="opacity-70" />]
+const drawings = [Picture, Page, Film].map((Drawing, i) => <Drawing key={i} className="opacity-70" />)
 
 /** Fades in once loaded. With no image it shows a drawing, and a broken image shows an icon on a pale background. */
 function Cover({ src, drawing, className }: { src?: string; drawing?: ReactNode; className?: string }) {

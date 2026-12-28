@@ -14,7 +14,7 @@ const places = [{ id: "inbox", name: "Inbox", icon: <Inbox />, count: 12 }, { id
 export const CustomersDemo = () => <><DemoBar current="/customers" /><noscript><p className="px-4 py-2 text-center text-sm">The sample customers need JavaScript to show up.</p></noscript><Toaster><App /></Toaster></>
 
 function App() {
-  const { setCustomers: _, ...demo } = useDemoCustomers()
+  const demo = useDemoCustomers()
   // The sample dates count back from today, so rows from build time would not match. Show the loading rows until the browser takes over.
   const live = useSyncExternalStore(never, () => true, () => false)
   const [openId, setOpenId] = useState<string | null>(null)

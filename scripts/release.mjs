@@ -3,7 +3,7 @@ import { p, read } from "./lib.mjs"
 import { build } from "./registry.mjs"
 
 /** Components use hooks or Base UI, so Next.js has to know they run in the browser. */
-const client = (text) => `"use client"\n\n${text}`
+const client = (text) => (/^"use client"/.test(text) ? text : `"use client"\n\n${text}`)
 
 const schema = "https://ui.shadcn.com/schema/registry-item.json"
 const filesOf = (item) => item.files && { files: item.files.map((f) => ({ ...f, content: client(read(p(f.path))) })) }
@@ -13,7 +13,7 @@ export function release({ catalog, pages, origin }) {
   const link = (need) => (need.startsWith("@saucer/") ? `${origin}/r/${need.slice(8)}.json` : need)
   const items = build({ catalog, pages }).map((item) => {
     const { docs, ...rest } = item
-    const about = item.type === "registry:component" ? `${origin}/components/${item.name}` : docs
+    const about = item.type === "registry:component" ? `${origin}/components/${item.name}` : docs && `${docs} Guide: ${origin}/screens/${item.name}.md`
     return {
       ...rest,
       ...(about && { docs: about }),

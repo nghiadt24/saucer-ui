@@ -26,7 +26,7 @@ export function CustomerForm({ state }: { state: CustomersState }) {
       open={!!form} onOpenChange={(open) => !open && setForm(null)} returnFocus={state.createButton}
       title={who ? text.editTitle : text.create} confirmLabel={who ? text.save : text.createConfirm} confirmDisabled={!clean.name || !!wrong}
       onConfirm={async () => {
-        await (who ? state.on.onEdit(who, clean) : state.on.onCreate(clean))
+        await (who ? state.on.onEdit?.(who, clean) : state.on.onCreate?.(clean))
         toast({ title: who ? text.saved : text.created(clean.name) })
       }}
     >

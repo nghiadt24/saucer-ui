@@ -31,14 +31,14 @@ export function ChatHome({ state, onFind }: { state: ChatState; onFind: () => vo
       <header className="flex h-14 shrink-0 items-center gap-2">
         <span aria-hidden className="grid size-8 place-items-center [&_svg]:size-5">{brand.mark}</span>
         <span className="min-w-0 flex-1 truncate font-medium">{brand.name}</span>
-        <ActionMenu label={account.name} actions={account.actions} trigger={<button type="button" aria-label={account.name} className={cn(press, "cursor-pointer rounded-control outline-none focus-visible:ring-2 focus-visible:ring-ring")}><Avatar name={account.name} src={account.src} /></button>} />
+        {account && <ActionMenu label={account.name} actions={account.actions} trigger={<button type="button" aria-label={account.name} className={cn(press, "cursor-pointer rounded-control outline-none focus-visible:ring-2 focus-visible:ring-ring")}><Avatar name={account.name} src={account.src} /></button>} />}
       </header>
       <div className="mx-auto flex w-full max-w-2xl flex-col gap-5 pt-[8vh] pb-14">
         <h1 className="text-center text-2xl font-semibold text-balance">{welcome.title}</h1>
         {state.banner}
         <PromptInput
           {...promptOf(state, blank)} value={ask} onValueChange={setAsk} status={state.locked ? "disabled" : posting === "failed" ? "error" : posting === "busy" ? "running" : "idle"}
-          onSubmit={send} onRetry={() => void send({ text: ask, files: state.files[blank] ?? [], modelId: state.prompt?.modelId })}
+          onSubmit={send} onStop={() => state.stop(blank)} onRetry={() => void send({ text: ask, files: state.files[blank] ?? [], modelId: state.prompt?.modelId })}
         />
         {!!welcome.ideas?.length && !threads.length && status === "ready" && (
           <ul className="flex flex-wrap justify-center gap-2">{welcome.ideas.map((idea, i) => <li key={idea} style={{ transitionDelay: `${i * 60}ms` }} className="transition duration-420 ease-pop starting:translate-y-4 starting:opacity-0 motion-reduce:transition-none"><Button onClick={() => setAsk(idea)}>{idea}</Button></li>)}</ul>
@@ -57,6 +57,9 @@ export function ChatHome({ state, onFind }: { state: ChatState; onFind: () => vo
   )
 }
 
+/** The start of an answer without its Markdown marks. */
+const plain = (text: string) => text.slice(0, 400).replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/^\s*(#{1,6}|[-*>]|\d+\.)\s+/gm, "").replace(/\*\*|__|`+/g, "")
+
 /** A sheet peeks out of the tray: what the AI just made, or a few lines of the last answer. It rises on hover. */
 function Card({ state, thread, at }: { state: ChatState; thread: Thread; at: number }) {
   const { text } = state
@@ -64,7 +67,7 @@ function Card({ state, thread, at }: { state: ChatState; thread: Thread; at: num
     <li style={{ transitionDelay: `${Math.min(at, 8) * 35}ms` }} className="group/card relative transition duration-420 ease-pop starting:translate-y-6 starting:opacity-0 motion-reduce:transition-none">
       <div aria-hidden className="h-36 overflow-clip rounded-field border bg-muted px-6 pt-5">
         <div inert className="h-full overflow-clip rounded-t-control border border-b-0 bg-card shadow-1 transition-transform duration-380 ease-pop group-hover/card:-translate-y-2 group-has-focus-visible/card:-translate-y-2 motion-reduce:transition-none">
-          {thread.cover ? <div className="w-[200%] origin-top-left scale-50 pt-4">{thread.cover}</div> : <p className="line-clamp-4 px-4 pt-3 text-sm text-muted-foreground">{thread.snippet}</p>}
+          {thread.cover ? <div className="w-[200%] origin-top-left scale-50 pt-4">{thread.cover}</div> : <p className="line-clamp-4 px-4 pt-3 text-sm text-muted-foreground">{thread.snippet && plain(thread.snippet)}</p>}
         </div>
       </div>
       <div className="flex h-10 items-center gap-2 pt-1 pr-11 pl-1">

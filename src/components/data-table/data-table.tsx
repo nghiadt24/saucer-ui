@@ -61,7 +61,7 @@ function useColumns<T extends { id: string }>({ nameOf, bulk, actionsOf }: DataT
       cell: (r: T) => <Tick label={words.selectRow(nameOf(r))} checked={table.picked.includes(r)} disabled={busy} onChange={(yes, range) => table.pick(r.id, yes, range)} />,
     }] : []),
     ...columns,
-    ...(actionsOf ? [{ id: "_menu", name: "", width: 3.25, control: true, head: <span />, cell: (r: T) => <ActionMenu label={nameOf(r)} actions={actionsOf(r)} /> }] : []),
+    ...(actionsOf ? [{ id: "_menu", name: "", width: 3.25, control: true, head: <span />, cell: (r: T) => { const actions = actionsOf(r); return actions.length > 0 && <ActionMenu label={nameOf(r)} actions={actions} /> } }] : []),
   ]
 }
 

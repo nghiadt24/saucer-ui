@@ -17,8 +17,15 @@ export function useDemoChats(content: DemoChats, openId: string | null, start = 
   const [threads, setThreads] = useState(start)
   const timers = useRef<Record<string, ReturnType<typeof setInterval>>>({})
   const now = useRef(openId)
+  const halted = useRef(new Set<string>())
   const count = useRef(0)
-  useEffect(() => { now.current = openId; if (openId) setThreads((all) => all.map((t) => (t.id === openId && t.unread ? { ...t, unread: false } : t))) }, [openId])
+  useEffect(() => { now.current = openId }, [openId])
+  // Opening a chat marks it read.
+  const [seen, setSeen] = useState<string | null>(null)
+  if (openId !== seen) {
+    setSeen(openId)
+    if (openId) setThreads((all) => all.map((t) => (t.id === openId && t.unread ? { ...t, unread: false } : t)))
+  }
   useEffect(() => () => Object.values(timers.current).forEach(clearInterval), [])
   const change = (id: string, next: (t: Thread) => Partial<Thread>) => setThreads((all) => all.map((t) => (t.id === id ? { ...t, ...next(t) } : t)))
   const reply = (id: string, ask: string) => {
@@ -48,7 +55,9 @@ export function useDemoChats(content: DemoChats, openId: string | null, start = 
       change(id, (t) => ({ messages: t.messages ?? content.messages[id] ?? [{ id: "ask", from: "user", text: t.title }, { id: "answer", from: "ai", text: t.snippet ?? "" }] }))
     },
     onSend: async (id, { text, files }) => {
+      halted.current.delete(id)
       await trip("send")
+      if (halted.current.has(id)) throw new Error("stopped")
       const ask: ChatMessage = { id: `q-${++count.current}`, from: "user", text, files }
       setThreads((all) => {
         const old = all.find((t) => t.id === id)
@@ -56,7 +65,7 @@ export function useDemoChats(content: DemoChats, openId: string | null, start = 
       })
       reply(id, text)
     },
-    onStop: (id) => { clearInterval(timers.current[id]); change(id, (t) => ({ running: false, messages: t.messages?.map((m, i, all) => (i === all.length - 1 && m.from === "ai" ? { ...m, ended: "stopped" } : m)) })) },
+    onStop: (id) => { halted.current.add(id); clearInterval(timers.current[id]); change(id, (t) => ({ running: false, messages: t.messages?.map((m, i, all) => (i === all.length - 1 && m.from === "ai" ? { ...m, ended: "stopped" } : m)) })) },
     onAnswerAgain: (id) => {
       const messages = threads.find((t) => t.id === id)?.messages ?? []
       const at = messages.findLastIndex((m) => m.from === "user")

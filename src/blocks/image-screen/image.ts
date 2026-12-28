@@ -1,6 +1,6 @@
 import type { ReactNode } from "react"
 import type { PromptFile, PromptInputProps } from "@/components/prompt-input/prompt-input"
-import type { SidebarProps } from "@/components/sidebar/sidebar"
+import type { MenuAction } from "@/components/action-menu/action-menu"
 import type { ImageScreenText } from "./text"
 
 export type Done = void | Promise<unknown>
@@ -36,7 +36,10 @@ export type ImageRequest = {
 }
 
 /** The screen only shows `runs` and calls these functions. If a function returns a Promise the screen waits, and on failure reports it and keeps everything. */
-export type ImageScreenProps = Pick<SidebarProps, "brand" | "account"> & {
+export type ImageScreenProps = {
+  brand: { name: string; mark: ReactNode }
+  /** Leave it out when people do not sign in. */
+  account?: { name: string; src?: string; actions: MenuAction[] }
   /** Newest first. */
   runs: Run[]
   status?: "ready" | "loading" | "failed"

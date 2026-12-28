@@ -9,7 +9,7 @@ import { useDemoChats } from "./use-demo-chats"
 
 const models = [{ id: "quick", name: "Quick", hint: "Short answers" }, { id: "deep", name: "Deep", hint: "Takes its time" }]
 
-/** The page works right away with sample data. To connect real data, replace `useDemoChats`. */
+/** The page works right away with sample data. To connect real data, replace `useDemoChats`. `h-dvh` is the whole window: under your own header use `min-h-0 flex-1` in a column that has a height. */
 export function ChatPage() {
   return <Toaster><Demo /></Toaster>
 }

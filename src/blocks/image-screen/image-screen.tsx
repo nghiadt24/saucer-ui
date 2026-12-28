@@ -16,11 +16,12 @@ export type { ImageRequest, ImageScreenProps, Look, Picture, Ratio, Run } from "
 /** The left column stays put: options on top, composer at the bottom. Images hang as a wall on the right, one row per run. */
 export function ImageScreen(props: ImageScreenProps) {
   const state = useImageScreen(props)
-  const wide = useWide(state.root, 860)
+  const { root } = state
+  const wide = useWide(root, 860)
   const wall = useRef<HTMLDivElement>(null)
   const top = () => wall.current?.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })
   return (
-    <div ref={state.root} className={cn("flex h-full min-h-0", wide ? "bg-muted" : "bg-background")}>
+    <div ref={root} className={cn("flex h-full min-h-0", wide ? "bg-muted" : "bg-background")}>
       {wide && (
         <aside className="flex w-90 shrink-0 flex-col">
           <TopBar state={state} className="px-4" />
@@ -48,7 +49,7 @@ function TopBar({ state, className }: { state: ImageState; className?: string })
     <header className={cn("flex h-14 shrink-0 items-center gap-2", className)}>
       <span aria-hidden className="grid size-8 place-items-center [&_svg]:size-5">{brand.mark}</span>
       <span className="min-w-0 flex-1 truncate font-medium">{brand.name}</span>
-      <ActionMenu label={account.name} actions={account.actions} trigger={<button type="button" aria-label={account.name} className={cn(press, "cursor-pointer rounded-control outline-none focus-visible:ring-2 focus-visible:ring-ring")}><Avatar name={account.name} src={account.src} /></button>} />
+      {account && <ActionMenu label={account.name} actions={account.actions} trigger={<button type="button" aria-label={account.name} className={cn(press, "cursor-pointer rounded-control outline-none focus-visible:ring-2 focus-visible:ring-ring")}><Avatar name={account.name} src={account.src} /></button>} />}
     </header>
   )
 }

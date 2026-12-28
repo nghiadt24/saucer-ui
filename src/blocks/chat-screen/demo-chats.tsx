@@ -6,9 +6,9 @@ const letter = (id: string, short = false): ChatResult => ({
   content: (
     <div className="flex flex-col gap-3 px-4 pb-4 leading-7">
       <p>Hi everyone,</p>
-      <p className="text-pretty">We're meeting this Friday at 3 pm in the big room on the third floor.{short ? " Each team gets three minutes to share its best work of the year." : " It takes an hour and a half, with tea and cake."}</p>
+      <p className="text-pretty">The meeting is this Friday at 3 pm in the big room on the third floor.{short ? " Each team gets three minutes to share its best work of the year." : " It takes an hour and a half, with tea and cake."}</p>
       {!short && <p className="text-pretty">Each team gets three minutes: one thing that went well this year, and one thing to do differently. No slides needed.</p>}
-      {!short && <p className="text-pretty">If you can't make it, tell me by Thursday and I'll record it for you.</p>}
+      {!short && <p className="text-pretty">If that does not work for you, tell me by Thursday and I will record it.</p>}
       <p>See you there,<br />Ava</p>
     </div>
   ),
