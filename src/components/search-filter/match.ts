@@ -1,7 +1,5 @@
+import { fold } from "@/lib/fold"
 import type { FilterGroup } from "./search-filter"
-
-/** Drops accents and case, so typing "creme" also finds "Crème". */
-export const fold = (text: string) => text.normalize("NFD").replace(/\p{Diacritic}/gu, "").replace(/đ/gi, "d").toLowerCase().trim()
 
 /** Every typed word is present, and each active group matches at least one option. */
 export function matches(text: string, has: string[], query: string, selected: string[], filters: FilterGroup[]) {

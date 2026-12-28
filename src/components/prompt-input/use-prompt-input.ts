@@ -11,6 +11,7 @@ import {
   type DragEvent,
   type FormEvent,
   type KeyboardEvent,
+  type ReactNode,
 } from "react"
 
 export type PromptFile = { id: string; name: string }
@@ -34,6 +35,8 @@ export type PromptInputProps = {
   onModelChange?: (id: string) => void
   /** Share of the quota that is left, from 0 to 1. Leave it out to hide the ring. */
   quotaLeft?: number
+  /** Another option button, on the tray next to the model. */
+  tools?: ReactNode
   placeholder?: string
   label?: string
   className?: string

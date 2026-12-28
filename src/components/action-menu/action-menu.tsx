@@ -1,6 +1,6 @@
 import { Menu as Base } from "@base-ui/react/menu"
 import { Ellipsis } from "lucide-react"
-import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react"
+import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactElement, type ReactNode } from "react"
 import { Button } from "@/components/button/button"
 import { IconButton } from "@/components/icon-button/icon-button"
 import { useThemeContainer } from "@/lib/use-theme-container"
@@ -23,9 +23,11 @@ export type ActionMenuProps = {
   /** Name of the thing being changed, such as a project name. The question uses it. */
   label: string
   actions: MenuAction[]
+  /** Your own button that opens the menu. Leave it out for the three dot button. */
+  trigger?: ReactElement
 }
 
-export function ActionMenu({ label, actions }: ActionMenuProps) {
+export function ActionMenu({ label, actions, trigger }: ActionMenuProps) {
   const words = useWords()
   const [asking, setAsking] = useState<MenuAction>()
   const [container, findContainer] = useThemeContainer()
@@ -33,7 +35,7 @@ export function ActionMenu({ label, actions }: ActionMenuProps) {
     <Base.Root modal={false} onOpenChangeComplete={(open) => !open && setAsking(undefined)}>
       <Base.Trigger
         ref={findContainer}
-        render={
+        render={trigger ??
           <IconButton aria-label={words.actionsFor(label)} className="group cursor-pointer data-popup-open:bg-accent data-popup-open:text-foreground">
             <Ellipsis aria-hidden className="transition-transform duration-350 ease-spring group-data-popup-open:rotate-90 motion-reduce:transition-none" />
           </IconButton>

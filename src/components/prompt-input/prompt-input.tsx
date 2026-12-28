@@ -15,7 +15,7 @@ export type { PromptFile, PromptInputProps, PromptModel, PromptStatus } from "./
 export function PromptInput(props: PromptInputProps) {
   const words = useWords()
   const prompt = usePromptInput(props)
-  const footer = !!props.models?.length || props.quotaLeft !== undefined
+  const footer = !!props.models?.length || !!props.tools || props.quotaLeft !== undefined
   const locked = prompt.running || prompt.disabled
   return (
     <form {...prompt.formProps} className={cn("flex w-full flex-col", props.className)}>
@@ -62,11 +62,10 @@ export function PromptInput(props: PromptInputProps) {
         </div>
         {footer && (
           <div className="flex items-center justify-between gap-2 pt-1">
-            {props.models?.length ? (
-              <Select label="Model" options={props.models} value={props.modelId} defaultValue={props.models[0].id} onValueChange={props.onModelChange} disabled={locked} />
-            ) : (
-              <span />
-            )}
+            <div className="flex min-w-0 flex-wrap items-center">
+              {!!props.models?.length && <Select label="Model" options={props.models} value={props.modelId} defaultValue={props.models[0].id} onValueChange={props.onModelChange} disabled={locked} />}
+              {props.tools}
+            </div>
             {props.quotaLeft !== undefined && <Quota left={props.quotaLeft} />}
           </div>
         )}

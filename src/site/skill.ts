@@ -48,7 +48,20 @@ Open the guide of each one you use. It has working code, props and keyboard note
 | --- | --- | --- |
 ${catalog.map((c) => `| \`@saucer/${c.id}\` | ${(pages[c.id].use?.[0] ?? pages[c.id].lead).replaceAll("|", "\\|")} | ${origin}/components/${c.id}.md |`).join("\n")}
 
-A long note is \`text-field\` with \`multiline\`. A whole projects page, with search, trash, loading and errors, is \`@saucer/projects-screen\`.
+A long note is \`text-field\` with \`multiline\`.
+
+### Whole screens
+
+If the user wants one of these, start from it and change it. Each has loading, empty and error states, works on a phone and runs on sample data. Render its page file first, then replace the sample data hook with the project's own data and requests.
+
+| Screen | What it does | Render first | Replace |
+| --- | --- | --- | --- |
+| \`@saucer/projects-screen\` | Projects with search, filters, trash and undo | \`ProjectsPage\` | \`useDemoProjects\` |
+| \`@saucer/customers-screen\` | A customer table with details beside it, invoices and reminders | \`CustomersPage\` | \`useDemoCustomers\` |
+| \`@saucer/chat-screen\` | An AI chat app: past chats, a page for each, rename and delete | \`ChatPage\` | \`useDemoChats\` |
+| \`@saucer/image-screen\` | An AI image maker: settings and prompt on the left, a wall of results | \`ImagePage\` | \`useDemoImages\` |
+
+They land in \`components/<screen>/\`. The last three fill the height of their container.
 
 ## 4. Compose with two layers
 
@@ -70,7 +83,9 @@ Use \`<form>\` as the outer element when it sends something.
 
 - No buttons and no side note? Drop the tray and use one sheet: \`rounded-field border bg-card p-5 shadow-1\`.
 - One solid button per block: \`<Button tone="solid">\`. The others stay plain.
-- Dialog, Action menu, Select and Toast already have their layers. Do not wrap them again.
+- Dialog, Sheet, Banner, Table, Data table, File upload, Prompt input, Command menu, Action menu, Select and Toast already have their layers. Do not wrap them again.
+- Sidebar and Chat fill their parent, so give that parent a height such as \`h-dvh\`.
+- Keep one Command menu per page, near the root of the app.
 - Do not put a tray inside a tray. Use space or a thin line between groups.
 - Keep the layout still when something loads, fails or opens. If a Text field can show an error, give it a \`hint\`: the error then takes the place of the hint.
 - Select has no visible label of its own, \`label\` is only for screen readers. Put the name beside it: \`<div className="flex items-center justify-between gap-4"><span className="font-medium">Room</span><Select label="Room" … /></div>\`. Text field, Checkbox and Radio group do show theirs.

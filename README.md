@@ -47,14 +47,19 @@ The source is copied into your project. There is no Saucer package to keep up wi
 
 ## What is in it
 
-20 components and one finished screen, a [projects page](https://saucer-ashen.vercel.app/projects) with search, filters, trash and undo.
+33 components and four finished screens. Each screen runs on sample data and has its loading, empty and error states.
+
+- `@saucer/projects-screen`: projects with search, filters, trash and undo. [See it live](https://saucer-ashen.vercel.app/projects)
+- `@saucer/customers-screen`: a customer table with details beside it, invoices and reminders
+- `@saucer/chat-screen`: an AI chat app with past chats and a page for each
+- `@saucer/image-screen`: an AI image maker with a wall of results
 
 | | |
 | --- | --- |
 | Actions | [Action menu](https://saucer-ashen.vercel.app/components/action-menu), [Button](https://saucer-ashen.vercel.app/components/button), [Icon button](https://saucer-ashen.vercel.app/components/icon-button) |
-| Forms | [Checkbox](https://saucer-ashen.vercel.app/components/checkbox), [Choice group](https://saucer-ashen.vercel.app/components/choice-group), [Prompt input](https://saucer-ashen.vercel.app/components/prompt-input), [Radio group](https://saucer-ashen.vercel.app/components/radio-group), [Search and filter](https://saucer-ashen.vercel.app/components/search-filter), [Select](https://saucer-ashen.vercel.app/components/select), [Switch](https://saucer-ashen.vercel.app/components/switch), [Text field](https://saucer-ashen.vercel.app/components/text-field) |
-| Content | [Card grid](https://saucer-ashen.vercel.app/components/card-grid), [File chip](https://saucer-ashen.vercel.app/components/file-chip), [Project card](https://saucer-ashen.vercel.app/components/project-card), [Tabs](https://saucer-ashen.vercel.app/components/tabs) |
-| Messages | [Dialog](https://saucer-ashen.vercel.app/components/dialog), [Empty state](https://saucer-ashen.vercel.app/components/empty-state), [Loading](https://saucer-ashen.vercel.app/components/loading), [Toast](https://saucer-ashen.vercel.app/components/toast), [Tooltip](https://saucer-ashen.vercel.app/components/tooltip) |
+| Forms | [Checkbox](https://saucer-ashen.vercel.app/components/checkbox), [Choice group](https://saucer-ashen.vercel.app/components/choice-group), [File upload](https://saucer-ashen.vercel.app/components/file-upload), [Prompt input](https://saucer-ashen.vercel.app/components/prompt-input), [Radio group](https://saucer-ashen.vercel.app/components/radio-group), [Search and filter](https://saucer-ashen.vercel.app/components/search-filter), [Select](https://saucer-ashen.vercel.app/components/select), [Slider](https://saucer-ashen.vercel.app/components/slider), [Switch](https://saucer-ashen.vercel.app/components/switch), [Text field](https://saucer-ashen.vercel.app/components/text-field) |
+| Content | [Avatar](https://saucer-ashen.vercel.app/components/avatar), [Badge](https://saucer-ashen.vercel.app/components/badge), [Card grid](https://saucer-ashen.vercel.app/components/card-grid), [Chat](https://saucer-ashen.vercel.app/components/chat), [Data table](https://saucer-ashen.vercel.app/components/data-table), [File chip](https://saucer-ashen.vercel.app/components/file-chip), [Pagination](https://saucer-ashen.vercel.app/components/pagination), [Project card](https://saucer-ashen.vercel.app/components/project-card), [Sidebar](https://saucer-ashen.vercel.app/components/sidebar), [Table](https://saucer-ashen.vercel.app/components/table), [Tabs](https://saucer-ashen.vercel.app/components/tabs) |
+| Messages | [Banner](https://saucer-ashen.vercel.app/components/banner), [Command menu](https://saucer-ashen.vercel.app/components/command-menu), [Dialog](https://saucer-ashen.vercel.app/components/dialog), [Empty state](https://saucer-ashen.vercel.app/components/empty-state), [Loading](https://saucer-ashen.vercel.app/components/loading), [Progress](https://saucer-ashen.vercel.app/components/progress), [Sheet](https://saucer-ashen.vercel.app/components/sheet), [Toast](https://saucer-ashen.vercel.app/components/toast), [Tooltip](https://saucer-ashen.vercel.app/components/tooltip) |
 
 **Two layers.** Cards, menus and dialogs are a sheet of paper lying on a tray. You read on the sheet and act on the tray.
 

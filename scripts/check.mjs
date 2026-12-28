@@ -4,6 +4,7 @@ import { execFileSync } from "node:child_process"
 import { existsSync } from "node:fs"
 import { basename, dirname } from "node:path"
 import { p, read, rel, walk } from "./lib.mjs"
+import { build } from "./registry.mjs"
 
 const errors = []
 const fail = (where, what) => errors.push(`${where}: ${what}`)
@@ -74,6 +75,10 @@ for (const [id, page] of Object.entries(pages)) {
   }
 }
 
+// An AI can only pick a finished screen that its guide mentions.
+const guide = read(p("src/site/skill.ts"))
+for (const i of build({ catalog, pages })) if (i.type === "registry:block" && !guide.includes(`@saucer/${i.name}`)) fail("src/site/skill.ts", `does not mention the screen ${i.name}`)
+
 // The Theming page has to explain every colour name.
 const { names } = await import(p("src/site/theming/names.ts"))
 const told = names.flatMap((g) => g.list.map(([n]) => n))
@@ -82,7 +87,7 @@ for (const n of told) if (!(n in themes.light)) fail("src/site/theming/names.ts"
 
 // 4. The two-layer rule: frames, menus, dialogs and cards are a raised sheet on a sunken tray. Buttons and chips are exempt.
 // A tooltip holds one line, so it is the other way round: one sheet and no tray.
-const RAISED = ["action-menu", "dialog", "loading", "project-card", "prompt-input", "search-filter", "select", "tabs", "toast"]
+const RAISED = ["action-menu", "command-menu", "dialog", "file-upload", "loading", "project-card", "prompt-input", "search-filter", "select", "sheet", "sidebar", "table", "tabs", "toast"]
 const source = (dir) => walk(dir, (f) => f.endsWith(".tsx") && !f.endsWith(".states.tsx")).map(read).join("\n")
 for (const { id } of catalog) {
   const where = `src/components/${id}`, code = source(p(where)), oneLine = id === "tooltip"

@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 
 type Entry<T> = { item: T; entering: boolean; leaving: boolean }
 
@@ -7,6 +7,8 @@ export function usePresence<T extends { id: string }>(items: T[]) {
   const [list, setList] = useState<Entry<T>[]>(() => items.map((item) => ({ item, entering: false, leaving: false })))
   const wanted = items.map((i) => i.id).join("\n")
   const [seen, setSeen] = useState(wanted)
+  const last = useRef(items)
+  useEffect(() => { last.current = items })
 
   if (wanted !== seen) {
     setSeen(wanted)
@@ -17,11 +19,12 @@ export function usePresence<T extends { id: string }>(items: T[]) {
     list.forEach((old, i) => {
       if (items.some((item) => item.id === old.item.id)) return
       const before = next.findIndex((e) => e.item.id === list[i - 1]?.item.id)
-      next.splice(before + 1, 0, { ...old, leaving: true })
+      next.splice(before + 1, 0, { ...old, item: last.current.find((i) => i.id === old.item.id) ?? old.item, leaving: true })
     })
     setList(next)
   }
 
   const drop = (id: string) => setList((now) => now.filter((e) => !(e.leaving && e.item.id === id)))
-  return { list, drop }
+  // Items still in the list always use the latest version. Items on their way out keep their last one.
+  return { list: list.map((e) => ({ ...e, item: items.find((i) => i.id === e.item.id) ?? e.item })), drop }
 }

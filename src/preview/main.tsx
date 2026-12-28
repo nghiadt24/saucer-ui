@@ -47,7 +47,7 @@ function ScreenPage({ screen }: { screen: (typeof screens)[number] }) {
     <div className="flex min-h-dvh flex-col">
       <header className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b bg-background px-4 py-3 sm:px-8">
         <a href="#" className="font-semibold text-muted-foreground">All components</a>
-        <nav aria-label="Situation" className="flex gap-1">
+        <nav aria-label="Situation" className="flex flex-wrap gap-1">
           {screen.options.map((o) => <a key={o.key} href={`#${screen.id}/${o.key}/${theme.id}`} aria-current={o === option ? "true" : undefined} className={pick}>{o.name}</a>)}
         </nav>
         <nav aria-label="Theme" className="flex gap-1">

@@ -16,6 +16,8 @@ export type TooltipProps = {
   shortcut?: string
   /** Which way a single button opens. In a group, set it on `TooltipGroup`. */
   side?: Side
+  /** Mute for now, for example when the name is already shown next to the icon. */
+  off?: boolean
 }
 
 export type TooltipGroupProps = {
@@ -44,13 +46,13 @@ export function Tooltip(props: TooltipProps) {
   return shared ? <Trigger {...props} {...shared} /> : <TooltipGroup side={props.side}><Tooltip {...props} /></TooltipGroup>
 }
 
-function Trigger({ children, name = children.props["aria-label"], shortcut, handle, onPress, onLock }: TooltipProps & Group) {
+function Trigger({ children, name = children.props["aria-label"], shortcut, off, handle, onPress, onLock }: TooltipProps & Group) {
   const id = useId()
   const locked = children.props.disabled
   useEffect(() => {
     if (locked) onLock(id)
   }, [locked, onLock, id])
-  return <Base.Trigger id={id} handle={handle} payload={{ name, shortcut }} delay={DELAY} onPointerDown={onPress} {...useHold(handle, id)} render={children} />
+  return <Base.Trigger id={id} handle={handle} disabled={off} payload={{ name, shortcut }} delay={DELAY} onPointerDown={onPress} {...useHold(handle, id)} render={children} />
 }
 
 /** Wraps a bar of buttons. The whole bar shares one tooltip, which slides to the button being pointed at. */

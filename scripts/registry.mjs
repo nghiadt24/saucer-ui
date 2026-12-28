@@ -33,6 +33,21 @@ const BLOCKS = [{
   title: "Projects screen",
   description: "A projects page with search, filters, sorting, tabs, trash with undo, and loading, empty and error states.",
   docs: "Render <ProjectsPage /> from components/projects-screen/projects-page to see it running on sample data. Then replace useDemoProjects with your own data and API calls.",
+}, {
+  name: "customers-screen",
+  title: "Customers screen",
+  description: "A customers page: a sortable, filterable table with a details panel beside it, invoices, payment reminders, add and edit, and loading, empty and error states.",
+  docs: "Render <CustomersPage /> from components/customers-screen/customers-page to see it running on sample data. Then replace useDemoCustomers with your own data and API calls. The screen fills the height of its container.",
+}, {
+  name: "chat-screen",
+  title: "AI chat screen",
+  description: "An AI chat app: a home page with one big prompt and past chats as cards that show what was made, a full page for each chat, search, rename and delete, drafts that survive switching, and loading, empty, error and out-of-quota states.",
+  docs: "Render <ChatPage /> from components/chat-screen/chat-page to see it running on sample data. Then replace useDemoChats with your own data and model calls. The screen fills the height of its container.",
+}, {
+  name: "image-screen",
+  title: "Image maker screen",
+  description: "An AI image maker: one panel with shape, count and closeness controls and the prompt with a model picker, beside a wall of results, several runs at once with their own stop, retry for a single failed image, a full view with keyboard browsing, and loading, empty, error and out-of-quota states.",
+  docs: "Render <ImagePage /> from components/image-screen/image-page to see it running on sample data. Then replace useDemoImages with your own data and model calls. The screen fills the height of its container.",
 }]
 
 export function build({ catalog, pages }) {

@@ -23,7 +23,7 @@ const run = async (...args) => {
   const { stdout, stderr } = await promisify(execFile)("npx", ["-y", "shadcn@latest", ...args], { cwd: dir, maxBuffer: 1e7 })
   console.log(`$ shadcn ${args.join(" ").slice(0, 110)}\n${(stdout + stderr).trim().split("\n").slice(-12).join("\n")}`)
 }
-const names = only.length ? only : [...catalog.map((c) => c.id), "projects-screen"]
+const names = only.length ? only : [...catalog.map((c) => c.id), ...Object.values(kit).filter((i) => i.type === "registry:block").map((i) => i.name)]
 try {
   if (!flag) await run("registry", "add", `@saucer=${origin}/r/{name}.json`)
   await run("add", "-y", ...names.map((n) => (flag ? `${origin}/r/${n}.json` : `@saucer/${n}`)))

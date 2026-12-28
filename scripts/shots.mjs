@@ -11,8 +11,10 @@ const only = process.argv.slice(2).find((a) => !a.startsWith("--"))
 const dirs = (d) => readdirSync(p(d), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name)
 const targets = [
   ...dirs("src/components").map((id) => [id, id]),
-  // The assembled screen, each situation shot in both light and dark.
+  // The finished screens, one page per situation and theme.
   ...["full/light", "full/dark", "empty/light", "empty/dark", "loading/light", "loading/dark", "offline/light", "offline/dark"].map((key) => ["projects-screen", key]),
+  ...["full/light", "full/dark", "empty/light", "loading/light", "offline/dark"].flatMap((key) => [["customers-screen", key], ["chat-screen", key], ["image-screen", key]]),
+  ["image-screen", "no-quota/light"],
 ].filter(([id]) => !only || id === only).filter((_, i) => i % parts === part - 1)
 
 // When running in parts the other part writes to the same folder, so do not clear it.

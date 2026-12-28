@@ -54,7 +54,7 @@ export function SearchFilter({ label, placeholder = label, query, onQueryChange,
         <Box className="flex-1" filled={!!query} busy={!!query || on.length > 0} count={count} onClear={() => onQueryChange("")}>
           <input type="search" aria-label={label} placeholder={placeholder} value={query} onChange={(e) => onQueryChange(e.target.value)} className="w-full min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden" />
         </Box>
-        <Base.Root modal={false}>
+        {filters.length > 0 && <Base.Root modal={false}>
           <Base.Trigger ref={findContainer} aria-label={words.filterLabel(on.length)} render={
             <Button className="group/filter px-3 data-popup-open:bg-accent [&_svg]:size-4.5">
               <SlidersHorizontal aria-hidden className="transition-transform duration-350 ease-spring group-data-popup-open/filter:rotate-90 motion-reduce:transition-none" />
@@ -84,7 +84,7 @@ export function SearchFilter({ label, placeholder = label, query, onQueryChange,
               </Base.Popup>
             </Base.Positioner>
           </Base.Portal>
-        </Base.Root>
+        </Base.Root>}
       </div>
       <Reveal open={on.length > 0}>
         <div className="flex flex-wrap gap-y-1.5 pt-2"><Chips items={on} onRemove={remove} /></div>
