@@ -6,6 +6,7 @@ import { App } from "./app"
 import { Ask } from "./ask"
 import { catalog } from "./catalog"
 import { FooterCard, Header, trial } from "./chrome"
+import { Finished } from "./finished"
 import { Hero } from "./hero"
 import { Install } from "./install"
 import { tools } from "./prompts"
@@ -48,6 +49,8 @@ function Home() {
           <Wall />
         </section>
 
+        <section id="screens" className={cn(wrap, "scroll-mt-16", gap)}><Finished heading={h2} /></section>
+
         <section id="theme" className={cn(wrap, "scroll-mt-16", gap)}><Paint heading={h2} /></section>
 
         <section className={cn(wrap, gap)}><Ask heading={h2} list={questions} /></section>
@@ -67,7 +70,7 @@ function Home() {
 }
 
 export const questions = [
-  ["What is Saucer UI?", `A set of ${catalog.length} React components for Tailwind CSS 4 and shadcn, plus a finished projects screen. All of it is free and open source, under the MIT license.`],
+  ["What is Saucer UI?", `A set of ${catalog.length} React components for Tailwind CSS 4 and shadcn, plus four finished screens. All of it is free and open source, under the MIT license.`],
   ["How is it different from shadcn/ui?", "It installs the same way and reads the same colour names. What changes is the drawing: every card, menu and dialog is a sheet on a tray, so the pieces match without extra work."],
   ["What does it need?", "React 19 and Tailwind CSS 4. Base UI and Lucide are installed with the components that use them."],
   ["Does it work with Next.js?", "Yes, with the App Router too. The files are already marked as client components. Vite works the same way."],

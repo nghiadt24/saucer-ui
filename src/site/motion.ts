@@ -120,6 +120,11 @@ export function useHomeMotion(scope: RefObject<HTMLElement | null>) {
         gsap.from(column, { y: [180, 340, 90, 260, 150][i], ease: "none", scrollTrigger: { trigger: "[data-part=wall]", start: "top bottom", end: "top 12%", scrub: 0.5 } })
       })
 
+      // Each page slides up out of its tray, one after the other on a wide screen.
+      all("[data-finished]").forEach((card, i) => {
+        gsap.from(card, { y: wide && i % 2 ? 150 : 70, scale: 0.95, ease: "none", scrollTrigger: { trigger: card, start: "top bottom", end: "top 55%", scrub: 0.4 } })
+      })
+
       const undeal = deal(wide && tall)
 
       all("h2, [data-end-title]").forEach((title) => rise(title, { scrollTrigger: { trigger: title, start: "top 88%", once: true } }))

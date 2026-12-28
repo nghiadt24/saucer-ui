@@ -68,6 +68,7 @@ await pool(shoot, parts > 1 ? 4 : 6)
 await pool(targets.map(behave), 1)
 // The home page is separate, not part of the preview.
 if (part === parts && (!only || only === "home")) problems.push(...(await (await import("./home.test.mjs")).test(browser, `${origin}/home.html`)).map((m) => `home page: ${m}`))
+if (part === parts && (!only || only === "home")) problems.push(...(await (await import("./finished.test.mjs")).test(browser, `${origin}/home.html`)).map((m) => `finished screens: ${m}`))
 if (part === parts && (!only || only === "components")) problems.push(...(await (await import("./components.test.mjs")).test(browser, `${origin}/components`)).map((m) => `docs page: ${m}`))
 for (const [name, title] of [["theming", "Theming page"]])
   if (part === 1 && (!only || only === name)) problems.push(...(await (await import(`./${name}.test.mjs`)).test(browser, `${origin}/${name}`)).map((m) => `${title}: ${m}`))
