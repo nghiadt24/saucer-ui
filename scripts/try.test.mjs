@@ -7,6 +7,8 @@ export async function test(browser, origin) {
     const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: look, locale: "en-US", permissions: ["clipboard-read", "clipboard-write"] })
     const page = await context.newPage(), at = `${width} ${look}`
     page.setDefaultTimeout(6000)
+    // These pages run at once and share one system clipboard, so read back what this page itself copied.
+    await page.addInitScript(() => { const write = navigator.clipboard.writeText.bind(navigator.clipboard); navigator.clipboard.writeText = async (text) => { await write(text); window.copied = text } })
     const expect = (ok, what) => ok || wrong.push(`${at}: ${what}`)
     page.on("pageerror", (e) => wrong.push(`${at}: ${e.message}`))
     page.on("console", (m) => m.type() === "error" && wrong.push(`${at}: ${m.text()}`))
@@ -48,10 +50,10 @@ export async function test(browser, origin) {
       await page.waitForTimeout(400)
       await page.getByRole("button", { name: "Copy command" }).click()
       await page.getByText("Paste it into the terminal").first().waitFor()
-      const [first, second] = (await page.evaluate(() => navigator.clipboard.readText())).split("\n")
+      const [first, second] = (await page.evaluate(() => window.copied)).split("\n")
       expect(/registry add "@saucer=https:/.test(first) && (await listed()).every((id) => second.includes(`@saucer/${id}`)), "the copied command is wrong")
       await page.getByRole("button", { name: "Copy prompt" }).click(); await page.getByText("Prompt copied").first().waitFor()
-      expect((await page.evaluate(() => navigator.clipboard.readText())) === (await command.innerText()).trim(), "the copied prompt is wrong")
+      expect((await page.evaluate(() => window.copied)) === (await command.innerText()).trim(), "the copied prompt is wrong")
     } catch (e) { wrong.push(`${at}: ${e.message.split("\n").slice(0, 2).join(" ")}`) }
     await context.close()
   }))

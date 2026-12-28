@@ -1,8 +1,6 @@
-import { ArrowLeft } from "lucide-react"
 import { ProjectsPage } from "@/blocks/projects-screen/projects-page"
 import { demoProjects } from "@/blocks/projects-screen/use-demo-projects"
-import { cn } from "@/lib/utils"
-import { home, link, Look } from "./chrome"
+import { DemoBar } from "./demo-bar"
 import { photos as c } from "./photos"
 
 /** The installed block ships no photos, so this page adds the home page photos to the sample data. */
@@ -18,12 +16,7 @@ const start = demoProjects.map((p) => ({ ...p, covers: covers[p.id] }))
 
 export const ProjectsDemo = () => (
   <>
-    <header className="bg-background">
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-8">
-        <a href={home} className={cn(link, "flex items-center gap-2")}><ArrowLeft aria-hidden className="size-4" />Back to Saucer</a>
-        <Look />
-      </div>
-    </header>
+    <DemoBar current="/projects" />
     <main><ProjectsPage start={start} /></main>
   </>
 )

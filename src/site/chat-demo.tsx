@@ -1,10 +1,10 @@
 import type { DemoAnswer, DemoChats } from "@/blocks/chat-screen/use-demo-chats"
 import type { Thread } from "@/blocks/chat-screen/thread"
 import type { ChatMessage, ChatResult } from "@/components/chat/chat"
-import blossom from "@/site/photos/blossom.webp"
-import bottles from "@/site/photos/bottles.webp"
-import cups from "@/site/photos/cups.webp"
-import room from "@/site/photos/room.webp"
+import blossom from "./photos/blossom.webp"
+import bottles from "./photos/bottles.webp"
+import cups from "./photos/cups.webp"
+import room from "./photos/room.webp"
 
 const letter = (id: string, short = false): ChatResult => ({
   id, title: short ? "Meeting email, short version" : "Year-end meeting email", note: short ? "42 words" : "96 words",

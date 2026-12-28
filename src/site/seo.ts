@@ -1,4 +1,5 @@
 import { catalog } from "./catalog"
+import { demos } from "./demos"
 import { pages } from "./docs/pages"
 
 /** Base address of the site. Change only this line when the domain changes. */
@@ -24,8 +25,8 @@ export const places: Place[] = [
   })),
   { path: "/try", file: "try", title: `Try React components in your browser | ${brand}`, about: "Build a working screen from free React components, right in the browser. Turn pieces on and off, use them, then install the ones you like with one shadcn command." },
   { path: "/theming", file: "theming", title: `shadcn theme generator for light and dark | ${brand}`, about: "Paste a brand colour and see it on real React components in light and dark. Contrast is kept readable. Copy the CSS variables into any shadcn project." },
-  // A sample screen with almost no text to read, so search engines do not get it.
-  { path: "/projects", file: "projects", hidden: true, title: `React projects screen, live example | ${brand}`, about: `A working projects page built from ${brand} components. Try search, trash and undo on sample data, plus the loading and error states.` },
+  // Sample screens with almost no text to read, so search engines do not get them.
+  ...demos.map((d): Place => ({ path: d.path, file: d.file, hidden: true, title: `React ${d.name.replace(/^[A-Z](?=[a-z])/, (x) => x.toLowerCase())}, live example | ${brand}`, about: d.about })),
   { path: "/404", file: "404", hidden: true, title: `Page not found | ${brand}`, about: "There is no page at this address. Go to the components or back to the home page." },
 ]
 

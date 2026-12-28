@@ -21,7 +21,7 @@ const server = createServer((req, res) => {
 let origin = process.argv[2]?.replace(/\/$/, "")
 if (!origin) { await new Promise((done) => server.listen(0, done)); origin = `http://localhost:${server.address().port}` }
 
-const paths = ["/", "/try", "/theming", "/projects", "/components", ...(await (await fetch(`${origin}/sitemap.xml`)).text()).matchAll(/<loc>https:\/\/[^/]+(\/components\/[^<]+)</g).map((m) => m[1])]
+const paths = ["/", "/try", "/theming", "/projects", "/customers", "/chat", "/images", "/components", ...(await (await fetch(`${origin}/sitemap.xml`)).text()).matchAll(/<loc>https:\/\/[^/]+(\/components\/[^<]+)</g).map((m) => m[1])]
 if (paths.length < 20) wrong.push(`the sitemap has only ${paths.length} pages`)
 const browser = await chromium.launch()
 const queue = [["light", 1280], ["dark", 390]].flatMap(([look, width]) => paths.map((path) => [path, look, width]))
@@ -37,7 +37,8 @@ await Promise.all(Array.from({ length: 5 }, async () => {
     await page.goto(origin + path, { timeout: 30000 })
     await page.waitForTimeout(500)
     if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) wrong.push(`${at}: horizontal overflow`)
-    if (land.some((u) => u.includes(look === "light" ? "night" : "day"))) wrong.push(`${at}: also downloads the other theme's photo`)
+    // The image maker shows day and night photos side by side on purpose.
+    if (path !== "/images" && land.some((u) => u.includes(look === "light" ? "night" : "day"))) wrong.push(`${at}: also downloads the other theme's photo`)
     // It really clicks, it is not just a picture.
     const label = look === "dark" ? "Use light theme" : "Use dark theme"
     await page.getByRole("button", { name: label }).click({ timeout: 5000 }).catch(() => wrong.push(`${at}: the theme button is not hydrated`))
@@ -56,6 +57,29 @@ for (const width of [1280, 390]) {
   await page.getByRole("checkbox", { name: "Select" }).click()
   if (!(await page.getByRole("region", { name: "Prompt for your AI" }).innerText()).includes("@saucer/select")) wrong.push(`try ${width}: turning a piece on does not change the prompt`)
   await page.close()
+}
+// The finished screens work on sample data, and the bar above leads from one to the next.
+for (const width of [1280, 390]) {
+  const page = await browser.newPage({ viewport: { width, height: 900 } })
+  const step = (name, job) => job().catch((e) => wrong.push(`${name} ${width}: ${e.message.split("\n")[0]}`))
+  const go = (name) => page.getByRole("navigation", { name: "Finished screens" }).getByRole("link", { name }).click()
+  page.setDefaultTimeout(8000)
+  await page.goto(`${origin}/projects`)
+  await step("customers", async () => { await go("Customers"); await page.waitForURL(/\/customers$/); await page.locator("[data-opener]", { hasText: "Mia Alvarez" }).click(); await page.getByRole(width > 1000 ? "complementary" : "dialog", { name: "Mia Alvarez" }).waitFor() })
+  await page.goto(`${origin}/customers`)
+  await step("chat", async () => { await go("Chat"); await page.waitForURL(/\/chat$/); await page.getByRole("textbox").first().fill("Pick photos for the shop"); await page.keyboard.press("Enter"); await page.getByText("These four share one light source").filter({ visible: true }).first().waitFor() })
+  await page.goto(`${origin}/chat`)
+  await step("images", async () => { await go("Images"); await page.waitForURL(/\/images$/); await page.getByRole("textbox").first().fill("Pottery on a table"); await page.keyboard.press("Enter"); await page.getByText("Pottery on a table").filter({ visible: true }).last().waitFor(); await page.waitForTimeout(500) })
+  if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth || document.documentElement.scrollHeight > innerHeight + 1)) wrong.push(`images ${width}: the page scrolls around the screen`)
+  await page.close()
+}
+// Pages are built once and read for months, so nothing in the HTML may depend on the build date.
+for (const path of ["/projects", "/customers", "/chat", "/images"]) {
+  const page = await browser.newPage()
+  page.on("console", (m) => m.type() === "error" && wrong.push(`${path} read 100 days later: ${m.text().slice(0, 200)}`))
+  page.on("pageerror", (e) => wrong.push(`${path} read 100 days later: ${e.message.slice(0, 200)}`))
+  await page.clock.setFixedTime(Date.now() + 100 * 864e5)
+  await page.goto(origin + path); await page.waitForTimeout(600); await page.close()
 }
 // A mistyped address gets our own page, with a way back.
 for (const path of ["/nope", "/components/nope"]) {

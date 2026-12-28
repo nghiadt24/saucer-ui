@@ -5,7 +5,7 @@ import { Button } from "@/components/button/button"
 import { Toaster } from "@/components/toast/toast"
 import { ImageScreen } from "@/blocks/image-screen/image-screen"
 import { useDemoImages } from "@/blocks/image-screen/use-demo-images"
-import { demo } from "../image-demo"
+import { demo } from "@/site/image-demo"
 
 export const title = "Image maker screen"
 /** Each option is a situation the screen opens in. Offline: every action fails the first time and works on retry. */

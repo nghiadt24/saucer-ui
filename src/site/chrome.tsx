@@ -4,6 +4,7 @@ import { IconButton } from "@/components/icon-button/icon-button"
 import { press } from "@/lib/motion"
 import { cn } from "@/lib/utils"
 import { catalog } from "./catalog"
+import { demos } from "./demos"
 import { coffee, repo, shown } from "./support"
 
 /** Shared style for the text links in the header and footer. */
@@ -35,7 +36,7 @@ export function Header({ current }: { current?: (typeof places)[number][0] | "tr
 }
 
 const ways: { name: string; links: (readonly [string, string])[] }[] = [
-  { name: "Explore", links: [["/try", "Try it free"], ["/theming", "Theming"], ["/projects", "Example screen"]] },
+  { name: "Explore", links: [["/try", "Try it free"], ["/theming", "Theming"], ...demos.map((d) => [d.path, d.name] as const)] },
   { name: "Components", links: [...["button", "dialog", "select", "text-field"].map((id) => [`/components/${id}`, catalog.find((c) => c.id === id)!.name] as const), ["/components", "All components"]] },
   { name: "Your AI", links: [["/components#ai", "Get the prompt"], ["/skill.md", "The guide it reads"], ["/llms.txt", "llms.txt"]] },
   { name: "Open source", links: [...(shown(repo) ? [[repo.href, "GitHub"], [`${repo.href}/issues`, "Report a problem"]] as const : []), ["/license.txt", "MIT license"], ...(shown(coffee) ? [[coffee.href, "Buy me a coffee"]] as const : [])] },

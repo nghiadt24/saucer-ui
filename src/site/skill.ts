@@ -54,12 +54,12 @@ A long note is \`text-field\` with \`multiline\`.
 
 If the user wants one of these, start from it and change it. Each has loading, empty and error states, works on a phone and runs on sample data. Render its page file first, then replace the sample data hook with the project's own data and requests.
 
-| Screen | What it does | Render first | Replace |
-| --- | --- | --- | --- |
-| \`@saucer/projects-screen\` | Projects with search, filters, trash and undo | \`ProjectsPage\` | \`useDemoProjects\` |
-| \`@saucer/customers-screen\` | A customer table with details beside it, invoices and reminders | \`CustomersPage\` | \`useDemoCustomers\` |
-| \`@saucer/chat-screen\` | An AI chat app: past chats, a page for each, rename and delete | \`ChatPage\` | \`useDemoChats\` |
-| \`@saucer/image-screen\` | An AI image maker: settings and prompt on the left, a wall of results | \`ImagePage\` | \`useDemoImages\` |
+| Screen | What it does | Render first | Replace | Live |
+| --- | --- | --- | --- | --- |
+| \`@saucer/projects-screen\` | Projects with search, filters, trash and undo | \`ProjectsPage\` | \`useDemoProjects\` | ${origin}/projects |
+| \`@saucer/customers-screen\` | A customer table with details beside it, invoices and reminders | \`CustomersPage\` | \`useDemoCustomers\` | ${origin}/customers |
+| \`@saucer/chat-screen\` | An AI chat app: past chats, a page for each, rename and delete | \`ChatPage\` | \`useDemoChats\` | ${origin}/chat |
+| \`@saucer/image-screen\` | An AI image maker: settings and prompt on the left, a wall of results | \`ImagePage\` | \`useDemoImages\` | ${origin}/images |
 
 They land in \`components/<screen>/\`. The last three fill the height of their container.
 

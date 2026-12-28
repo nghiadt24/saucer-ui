@@ -5,7 +5,7 @@ import { useDemoChats } from "@/blocks/chat-screen/use-demo-chats"
 import { Banner } from "@/components/banner/banner"
 import { Button } from "@/components/button/button"
 import { Toaster, useToast } from "@/components/toast/toast"
-import { demo } from "../chat-demo"
+import { demo } from "@/site/chat-demo"
 
 export const title = "AI chat screen"
 /** Each option is a situation the screen opens in. Offline: every action fails the first time and works on retry. */

@@ -1,14 +1,17 @@
 import { StrictMode } from "react"
 import { renderToString } from "react-dom/server"
+import { ChatDemo } from "./chat"
+import { CustomersDemo } from "./customers"
 import { HomePage } from "./home"
 import { DocsPage } from "./docs/docs"
+import { ImagesDemo } from "./images"
 import { NotFound } from "./not-found"
 import { ProjectsDemo } from "./projects"
 import type { Place } from "./seo"
 import { ThemingPage } from "./theming/theming"
 import { TryPage } from "./try/try"
 
-const trees = { "404": () => <NotFound />, home: () => <HomePage />, theming: () => <ThemingPage />, try: () => <TryPage />, projects: () => <ProjectsDemo /> }
+const trees = { "404": () => <NotFound />, home: () => <HomePage />, theming: () => <ThemingPage />, try: () => <TryPage />, projects: () => <ProjectsDemo />, customers: () => <CustomersDemo />, chat: () => <ChatDemo />, images: () => <ImagesDemo /> }
 
 /** Build time only: render each page to HTML so search engines and AI tools can read it without running JavaScript. */
 export function render(place: Place) {

@@ -34,6 +34,8 @@ export function ChatScreen(props: ChatScreenProps) {
   }, [openId])
   const jump = (turn: string) => page.current?.querySelector(`[data-pane]:not([inert]) [data-turn="${CSS.escape(turn)}"]`)?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })
   const made = resultsOf(thread)
+  // Both layers are always in the page, but only the one in view may hold the main heading.
+  const Title = inside ? "h1" : "p"
   const layer = "[grid-area:1/1] min-h-0 min-w-0 transition duration-380 ease-pop motion-reduce:transition-none"
   return (
     <div className="grid h-full min-h-0 overflow-clip bg-background">
@@ -45,7 +47,7 @@ export function ChatScreen(props: ChatScreenProps) {
           <button ref={back} type="button" aria-label={text.back} onClick={state.create} className={cn(press, "group grid size-10 shrink-0 cursor-pointer place-items-center rounded-control text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring")}>
             <ArrowLeft aria-hidden className="size-5 transition-transform duration-300 ease-spring group-hover:-translate-x-0.5 motion-reduce:transition-none" />
           </button>
-          <h1 className="min-w-0 flex-1 truncate font-medium">{thread?.title ?? brand.name}</h1>
+          <Title className="min-w-0 flex-1 truncate font-medium">{thread?.title ?? brand.name}</Title>
           {made.length > 1 && <ActionMenu label={text.made} actions={made.map((m) => ({ id: m.id, name: m.title, icon: <FileText />, onSelect: () => jump(m.turn) }))} trigger={<Button><Shapes aria-hidden className="size-4.5" />{text.made}</Button>} />}
           {thread && <ActionMenu label={thread.title} actions={threadActions(state, thread)} />}
         </header>

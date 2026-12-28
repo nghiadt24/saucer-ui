@@ -50,9 +50,9 @@ The source is copied into your project. There is no Saucer package to keep up wi
 33 components and four finished screens. Each screen runs on sample data and has its loading, empty and error states.
 
 - `@saucer/projects-screen`: projects with search, filters, trash and undo. [See it live](https://saucer-ashen.vercel.app/projects)
-- `@saucer/customers-screen`: a customer table with details beside it, invoices and reminders
-- `@saucer/chat-screen`: an AI chat app with past chats and a page for each
-- `@saucer/image-screen`: an AI image maker with a wall of results
+- `@saucer/customers-screen`: a customer table with details beside it, invoices and reminders. [See it live](https://saucer-ashen.vercel.app/customers)
+- `@saucer/chat-screen`: an AI chat app with past chats and a page for each. [See it live](https://saucer-ashen.vercel.app/chat)
+- `@saucer/image-screen`: an AI image maker with a wall of results. [See it live](https://saucer-ashen.vercel.app/images)
 
 | | |
 | --- | --- |
