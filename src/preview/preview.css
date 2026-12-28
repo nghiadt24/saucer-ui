@@ -1,0 +1,3 @@
+@import "../styles/index.css";
+/* Tailwind skips files git ignores, and drafts are ignored on purpose. */
+@source "../drafts";

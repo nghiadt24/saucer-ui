@@ -2,7 +2,7 @@ import { StrictMode, useEffect, useState, type ComponentType } from "react"
 import { createRoot } from "react-dom/client"
 import { cn } from "@/lib/utils"
 import { catalog } from "@/site/catalog"
-import "@/styles/index.css"
+import "./preview.css"
 
 type Any = ComponentType<Record<string, unknown>>
 type States = { states: { name: string; props: Record<string, unknown> }[]; Live?: ComponentType<{ component: Any }> }
@@ -10,15 +10,24 @@ type States = { states: { name: string; props: Record<string, unknown> }[]; Live
 const parts = import.meta.glob<Record<string, Any>>(["../components/*/*.tsx", "!../components/*/*.states.tsx"], { eager: true })
 const stateFiles = import.meta.glob<States>("../components/*/*.states.tsx", { eager: true })
 
+/** Local drafts in src/drafts/<id>: options a.tsx, b.tsx, c.tsx with one shared states.tsx. Git ignores them. */
+const draftParts = import.meta.glob<{ default: Any }>("../drafts/*/[abc].tsx", { eager: true })
+const draftStates = import.meta.glob<States>("../drafts/*/states.tsx", { eager: true })
+
 /** Whole screens built from the components, to see that they belong together. */
 type ScreenFile = { title: string; options: { key: string; name: string }[]; default: ComponentType<{ option: string }> }
 const screens = Object.entries(import.meta.glob<ScreenFile>("./screens/*.tsx", { eager: true })).map(([path, file]) => ({ ...file, id: path.split("/").pop()!.replace(".tsx", "") }))
 
-const entries = catalog.map(({ id, name }) => {
+const drafts = Object.entries(draftParts).map(([path, file]) => {
+  const [id, option] = path.split("/").slice(-2).map((part) => part.replace(".tsx", ""))
+  return { id: `${id}-${option}`, title: `Draft: ${id} ${option.toUpperCase()}`, ...draftStates[`../drafts/${id}/states.tsx`], Component: file.default }
+})
+
+const entries = drafts.concat(catalog.map(({ id, name }) => {
   const at = `../components/${id}/${id}`
   const exported = id.replace(/(^|-)(\w)/g, (_, __, letter: string) => letter.toUpperCase())
   return { id, title: name, ...stateFiles[`${at}.states.tsx`], Component: parts[`${at}.tsx`][exported] }
-})
+}))
 
 const THEMES = [
   { id: "light", name: "Light" },

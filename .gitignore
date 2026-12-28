@@ -2,3 +2,5 @@ node_modules
 dist
 .shots
 .DS_Store
+# Unfinished ideas. The preview shows them, git leaves them out.
+src/drafts

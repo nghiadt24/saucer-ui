@@ -20,7 +20,7 @@ const BANNED = [
   [/—/, "em dash in visible text"],
   [/\p{Extended_Pictographic}/u, "emoji, use a real icon"],
 ]
-for (const file of [...walk(p("src/components")), ...walk(p("src/blocks"))].filter((f) => /\.(tsx?|json)$/.test(f))) {
+for (const file of [...walk(p("src/components")), ...walk(p("src/blocks")), ...walk(p("src/drafts"))].filter((f) => /\.(tsx?|json)$/.test(f))) {
   read(file).split("\n").forEach((text, i) => {
     for (const [pattern, what] of BANNED) if (pattern.test(text)) fail(`${rel(file)}:${i + 1}`, what)
   })

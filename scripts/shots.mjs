@@ -10,6 +10,7 @@ const [part, parts] = process.argv.find((a) => a.startsWith("--part="))?.slice(7
 const only = process.argv.slice(2).find((a) => !a.startsWith("--"))
 const dirs = (d) => readdirSync(p(d), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name)
 const targets = [
+  ...(existsSync(p("src/drafts")) ? dirs("src/drafts") : []).flatMap((id) => readdirSync(p("src/drafts", id)).filter((f) => /^[abc]\.tsx$/.test(f)).map((f) => [`${id}-${f[0]}`, f[0]])),
   ...dirs("src/components").map((id) => [id, id]),
   // The finished screens, one page per situation and theme.
   ...["full/light", "full/dark", "empty/light", "empty/dark", "loading/light", "loading/dark", "offline/light", "offline/dark"].map((key) => ["projects-screen", key]),
