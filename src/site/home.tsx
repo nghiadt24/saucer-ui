@@ -4,6 +4,7 @@ import { Toaster } from "@/components/toast/toast"
 import { cn } from "@/lib/utils"
 import { App } from "./app"
 import { Ask } from "./ask"
+import { Back } from "./back"
 import { catalog } from "./catalog"
 import { FooterCard, Header, trial } from "./chrome"
 import { Finished } from "./finished"
@@ -52,6 +53,8 @@ function Home() {
         <section id="screens" className={cn(wrap, "scroll-mt-16", gap)}><Finished heading={h2} /></section>
 
         <section id="theme" className={cn(wrap, "scroll-mt-16", gap)}><Paint heading={h2} /></section>
+
+        <section className={cn(wrap, gap)}><Back heading={h2} /></section>
 
         <section className={cn(wrap, gap)}><Ask heading={h2} list={questions} /></section>
       </main>

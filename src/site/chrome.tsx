@@ -1,11 +1,12 @@
-import { Moon, Sun } from "lucide-react"
+import { Moon, Star, Sun } from "lucide-react"
 import { useSyncExternalStore } from "react"
 import { IconButton } from "@/components/icon-button/icon-button"
 import { press } from "@/lib/motion"
 import { cn } from "@/lib/utils"
 import { catalog } from "./catalog"
 import { demos } from "./demos"
-import { coffee, repo, shown } from "./support"
+import { useStars } from "./stars"
+import { repo, shown, sponsor } from "./support"
 
 /** Shared style for the text links in the header and footer. */
 export const link = "rounded-lg text-sm font-medium text-muted-foreground outline-none transition-colors duration-150 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none"
@@ -26,7 +27,7 @@ export function Header({ current }: { current?: (typeof places)[number][0] | "tr
         <a href={`${home}#top`} className="mr-auto flex items-center gap-2 rounded-lg text-lg font-semibold tracking-tight outline-none focus-visible:ring-2 focus-visible:ring-ring"><Mark /><span className="max-sm:sr-only">Saucer</span></a>
         <nav aria-label="Site" className="flex items-center gap-4 sm:gap-6">
           {places.map(([id, href, name]) => <a key={id} href={href} aria-current={current === id ? "page" : undefined} className={cn(link, "py-2 whitespace-nowrap aria-[current=page]:text-foreground", id !== "components" && "max-sm:hidden")}>{name}</a>)}
-          {shown(repo) && <a href={repo.href} className={cn(link, "py-2 max-sm:hidden")}>GitHub</a>}
+          {shown(repo) && <Source />}
         </nav>
         <Look />
         <a href={trial.href} aria-current={current === "try" ? "page" : undefined} className={cn(press, "inline-flex h-10 shrink-0 items-center rounded-control border border-transparent bg-primary px-4 text-sm font-medium whitespace-nowrap text-primary-foreground outline-none hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background aria-[current=page]:border-border aria-[current=page]:bg-card aria-[current=page]:text-card-foreground")}>{trial.name}</a>
@@ -35,11 +36,22 @@ export function Header({ current }: { current?: (typeof places)[number][0] | "tr
   )
 }
 
+/** The way to the source, with the star count once GitHub answers. */
+function Source() {
+  const stars = useStars()
+  return (
+    <a href={repo.href} aria-label={stars && `GitHub, ${stars.said}`} className={cn(link, "flex items-center gap-2 py-2 max-sm:hidden")}>
+      GitHub
+      {stars && <span className="flex items-center gap-1 tabular-nums transition-opacity duration-300 starting:opacity-0 motion-reduce:transition-none"><Star aria-hidden className="size-4 fill-current" />{stars.text}</span>}
+    </a>
+  )
+}
+
 const ways: { name: string; links: (readonly [string, string])[] }[] = [
   { name: "Explore", links: [["/try", "Try it free"], ["/theming", "Theming"], ...demos.map((d) => [d.path, d.name] as const)] },
   { name: "Components", links: [...["button", "dialog", "select", "text-field"].map((id) => [`/components/${id}`, catalog.find((c) => c.id === id)!.name] as const), ["/components", "All components"]] },
   { name: "Your AI", links: [["/components#ai", "Get the prompt"], ["/skill.md", "The guide it reads"], ["/llms.txt", "llms.txt"]] },
-  { name: "Open source", links: [...(shown(repo) ? [[repo.href, "GitHub"], [`${repo.href}/issues`, "Report a problem"]] as const : []), ["/license.txt", "MIT license"], ...(shown(coffee) ? [[coffee.href, "Buy me a coffee"]] as const : [])] },
+  { name: "Open source", links: [...(shown(repo) ? [[repo.href, "GitHub"], [`${repo.href}/issues`, "Report a problem"]] as const : []), ["/license.txt", "MIT license"], ...(shown(sponsor) ? [[sponsor.href, "Sponsor"]] as const : [])] },
 ]
 
 /** The footer is a block from the kit: a sheet with the sections and the copyright on the tray edge. */

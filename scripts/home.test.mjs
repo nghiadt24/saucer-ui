@@ -40,6 +40,17 @@ export async function test(browser, url) {
     await page.close()
   }))
 
+  // The star count sits in the header and in the block that asks for one, and disappears when GitHub does not answer.
+  const starred = await open(1280, "light")
+  expect(await starred.getByRole("banner").getByRole("link", { name: "GitHub, 1.2K stars" }).isVisible(), "the header does not show the star count")
+  expect(await starred.getByText("1.2K stars on GitHub").isVisible(), "the star block does not show the count")
+  await starred.evaluate(() => localStorage.clear())
+  await starred.route("https://api.github.com/**", (route) => route.fulfill({ json: { stargazers_count: 0 } }))
+  await starred.reload(); await starred.waitForTimeout(700)
+  expect(await starred.getByRole("banner").getByRole("link", { name: "GitHub", exact: true }).isVisible(), "with no stars the header link should just say GitHub")
+  expect(await starred.getByText("Give it a star").isVisible(), "with no stars the block should not show a number")
+  await starred.close()
+
   const page = await open(1440, "light")
   // Ask AI: plays through when scrolled to, switching jobs does not move what is below, and the prompt always points to the guide.
   const install = page.locator("[data-part=install]"), holes = () => install.locator("[data-piece][inert]").count()

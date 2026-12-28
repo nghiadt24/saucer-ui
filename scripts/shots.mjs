@@ -4,7 +4,7 @@
 import { existsSync, mkdirSync, readdirSync, rmSync } from "node:fs"
 import { chromium } from "playwright"
 import { createServer } from "vite"
-import { p } from "./lib.mjs"
+import { p, withStars } from "./lib.mjs"
 
 const [part, parts] = process.argv.find((a) => a.startsWith("--part="))?.slice(7).split("/").map(Number) ?? [1, 1]
 const only = process.argv.slice(2).find((a) => !a.startsWith("--"))
@@ -24,7 +24,7 @@ mkdirSync(p(".shots"), { recursive: true })
 const server = await createServer({ root: p(), server: { port: 0, strictPort: false }, logLevel: "error" })
 await server.listen()
 const origin = `http://localhost:${server.httpServer.address().port}`
-const browser = await chromium.launch()
+const browser = withStars(await chromium.launch())
 const problems = []
 
 // Too many pages at once load too slowly and report false errors, so run them in turns.

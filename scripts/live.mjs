@@ -5,7 +5,7 @@ import { existsSync, readFileSync } from "node:fs"
 import { createServer } from "node:http"
 import { extname } from "node:path"
 import { chromium } from "playwright"
-import { p } from "./lib.mjs"
+import { p, withStars } from "./lib.mjs"
 
 const root = p("dist/site"), wrong = []
 const type = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".webp": "image/webp", ".jpg": "image/jpeg", ".woff2": "font/woff2", ".svg": "image/svg+xml", ".txt": "text/plain", ".xml": "application/xml", ".md": "text/markdown", ".json": "application/json" }
@@ -23,7 +23,7 @@ if (!origin) { await new Promise((done) => server.listen(0, done)); origin = `ht
 
 const paths = ["/", "/try", "/theming", "/projects", "/customers", "/chat", "/images", "/components", ...(await (await fetch(`${origin}/sitemap.xml`)).text()).matchAll(/<loc>https:\/\/[^/]+(\/components\/[^<]+)</g).map((m) => m[1])]
 if (paths.length < 20) wrong.push(`the sitemap has only ${paths.length} pages`)
-const browser = await chromium.launch()
+const browser = withStars(await chromium.launch())
 const queue = [["light", 1280], ["dark", 390]].flatMap(([look, width]) => paths.map((path) => [path, look, width]))
 await Promise.all(Array.from({ length: 5 }, async () => {
   while (queue.length) {
