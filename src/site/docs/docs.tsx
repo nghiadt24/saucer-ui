@@ -129,7 +129,7 @@ function Guide({ piece, page }: { piece: Piece; page: Page }) {
         <Prompt text={ask(`add @saucer/${piece.id} and use it on the screen I am working on.`)} />
         <p className="pt-6 pb-3 text-pretty">Or run it yourself.</p>
         <Snippet code={`npx shadcn@latest add @saucer/${piece.id}`} />
-        <p className="pt-3 text-sm text-pretty text-muted-foreground">First one in this project? <a href="/components#registry" className="rounded-lg text-foreground underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring">Add the registry</a> before you run it.</p>
+        <p className="pt-3 text-sm text-pretty text-muted-foreground">First one in this project? <a href="/components#registry" className="rounded-lg text-foreground underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring">Add the registry</a> before you run it. Added Saucer a while ago? <a href="/components#update" className="rounded-lg text-foreground underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring">Update its words</a> too.</p>
       </Part>
 
       {more.length > 0 && (
@@ -218,6 +218,11 @@ function Start() {
         <p className="max-w-prose pt-8 pb-4 text-pretty">Then add a component. Everything it depends on comes with it.</p>
         <Snippet code="npx shadcn@latest add @saucer/button" />
         <p className="max-w-prose pt-4 text-pretty text-muted-foreground">Files land in components, one folder each, next to the ui folder shadcn uses. In Next.js they are already marked as client components.</p>
+      </Part>
+      <Part title="Adding more later" id="update">
+        <p className="max-w-prose pb-4 text-pretty">All components share one file for their built-in labels, lib/words.tsx, and new components add to it. With an older copy in your project, a new component may not build. Get the latest one, and answer yes when it asks to overwrite.</p>
+        <Snippet code="npx shadcn@latest add @saucer/words" />
+        <p className="max-w-prose pt-4 text-pretty text-muted-foreground">Changed words inside that file? This replaces them, so copy yours out first. Words you set with WordsProvider, as shown under Words, stay as they are.</p>
       </Part>
       <Part title="Colours and font">
         <p className="max-w-prose pb-4 text-pretty">Components read the colour names shadcn already uses, so they take on your theme. To get the greys and the typeface from this site as well, add the theme.</p>

@@ -57,6 +57,8 @@ Then add what you need:
 npx shadcn@latest add @saucer/button
 ```
 
+Added Saucer a while ago? Run `npx shadcn@latest add @saucer/words` too and let it overwrite `lib/words.tsx`. New components need the newer labels in it. If you changed that file, copy your words out first.
+
 </details>
 
 ## Start from a whole page
