@@ -87,7 +87,7 @@ for (const n of told) if (!(n in themes.light)) fail("src/site/theming/names.ts"
 
 // 4. The two-layer rule: frames, menus, dialogs and cards are a raised sheet on a sunken tray. Buttons and chips are exempt.
 // A tooltip holds one line and an accordion has nothing to put on a tray, so both are the other way round: one sheet and no tray.
-const RAISED = ["action-menu", "command-menu", "dialog", "file-upload", "loading", "project-card", "prompt-input", "search-filter", "select", "sheet", "sidebar", "table", "tabs", "toast"]
+const RAISED = ["action-menu", "chart", "command-menu", "dialog", "file-upload", "loading", "project-card", "prompt-input", "search-filter", "select", "sheet", "sidebar", "table", "tabs", "toast"]
 const source = (dir) => walk(dir, (f) => f.endsWith(".tsx") && !f.endsWith(".states.tsx")).map(read).join("\n")
 for (const { id } of catalog) {
   const where = `src/components/${id}`, code = source(p(where)), noTray = ["tooltip", "accordion"].includes(id)

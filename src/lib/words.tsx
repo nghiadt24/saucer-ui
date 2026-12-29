@@ -97,6 +97,13 @@ export const en = {
   nextMonth: "Next month",
   previousYear: "Previous year",
   nextYear: "Next year",
+  noData: "No data",
+  noNumbers: "No numbers yet",
+  inTotal: "in total",
+  onAverage: "on average",
+  latest: "latest",
+  other: "Other",
+  shareOf: (share: string, total: string) => `${share} of ${total}`,
 }
 
 export type Words = typeof en
@@ -195,6 +202,13 @@ export const vi: Words = {
   nextMonth: "Tháng sau",
   previousYear: "Năm trước",
   nextYear: "Năm sau",
+  noData: "Không có số",
+  noNumbers: "Chưa có số liệu",
+  inTotal: "tổng cộng",
+  onAverage: "trung bình",
+  latest: "mới nhất",
+  other: "Khác",
+  shareOf: (share, total) => `${share} của ${total}`,
 }
 
 const Context = createContext(en)

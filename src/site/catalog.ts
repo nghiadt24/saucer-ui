@@ -20,6 +20,7 @@ export const catalog: Piece[] = [
   { id: "avatar", name: "Avatar", kind: "content" },
   { id: "badge", name: "Badge", kind: "content" },
   { id: "card-grid", name: "Card grid", kind: "content" },
+  { id: "chart", name: "Chart", kind: "content" },
   { id: "chat", name: "Chat", kind: "content" },
   { id: "data-table", name: "Data table", kind: "content" },
   { id: "file-chip", name: "File chip", kind: "content" },

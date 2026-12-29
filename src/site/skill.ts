@@ -88,7 +88,7 @@ Use \`<form>\` as the outer element when it sends something.
 
 - No buttons and no side note? Drop the tray and use one sheet: \`rounded-field border bg-card p-5 shadow-1\`.
 - One solid button per block: \`<Button tone="solid">\`. The others stay plain.
-- Dialog, Sheet, Banner, Table, Data table, File upload, Prompt input, Command menu, Action menu, Accordion, Select, Date picker and Toast already have their layers. Do not wrap them again.
+- Dialog, Sheet, Banner, Table, Data table, File upload, Prompt input, Command menu, Action menu, Accordion, Select, Date picker, Chart and Toast already have their layers. Do not wrap them again.
 - Sidebar and Chat fill their parent, so give that parent a height such as \`h-dvh\`.
 - If the app has global keyboard shortcuts, make them ignore inputs and \`[role=combobox]\`, \`[role=listbox]\`, \`[role=menu]\`, \`[role=checkbox]\`, \`[role=radio]\` and \`[role=switch]\`.
 - Keep one Command menu per page, near the root of the app.
@@ -96,6 +96,7 @@ Use \`<form>\` as the outer element when it sends something.
 - Keep the layout still when something loads, fails or opens. If a Text field can show an error, give it a \`hint\`: the error then takes the place of the hint. When restyling a form that has no hints, do not invent one. The error then opens below the field.
 - Select has no visible label of its own, \`label\` is only for screen readers. Put the name beside it: \`<div className="flex items-center justify-between gap-4"><label htmlFor="room" className="font-medium">Room</label><Select id="room" label="Room" className="border bg-muted" … /></div>\`. The border and \`bg-muted\` make it match a Text field. Text field, Checkbox and Radio group do show theirs. Date picker works like Select here.
 - Date picker speaks in text like \`"2027-01-05"\`, and \`DateRangePicker\` from the same file in \`{ from, to }\`. Send that text to the server as it is. \`new Date("2027-01-05")\` is midnight UTC, which is the day before in America.
+- Chart, \`DonutChart\` and \`StatChart\` come from one file, \`@/components/chart/chart\`. They need no chart library. Do not give each series a colour: one is blue, the rest are grey on purpose. From a server component, pass \`format\` as options, \`{ style: "currency", currency: "USD" }\`, because a function cannot cross to the browser.
 - An error about one field goes in that field's \`error\`. An error about the whole form is a line at the bottom of the sheet: \`<p role="alert" className="text-sm text-destructive">\`. Success is a toast. It is read out to screen readers and closes by itself after 4 seconds. If a test or a person relies on a line that stays, keep that line.
 - A Button with \`busy\` shows a spinner in place of its text and cannot be pressed twice. There is no need for a "Saving…" text.
 - Toast needs its provider once, around the app: \`<Toaster>\` from \`@/components/toast/toast\`. Then call \`const toast = useToast()\`.
