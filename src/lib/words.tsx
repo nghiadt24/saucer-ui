@@ -82,6 +82,21 @@ export const en = {
   commandInto: "Choose next",
   commandBrowse: "Browse",
   confirm: (action: string, count: number) => `${action} ${count} ${count === 1 ? "item" : "items"}?`,
+  /** How days and months are written, as a language tag. */
+  locale: "en-US",
+  /** The first column of a calendar. 0 is Sunday, 1 is Monday. */
+  weekStartsOn: 0,
+  pickDate: "Pick a date",
+  pickDates: "Pick dates",
+  clearDate: "Clear",
+  today: "Today",
+  tomorrow: "Tomorrow",
+  lastDays: (days: number) => `Last ${days} days`,
+  dateRange: (from: string, to: string) => `${from} to ${to}`,
+  previousMonth: "Previous month",
+  nextMonth: "Next month",
+  previousYear: "Previous year",
+  nextYear: "Next year",
 }
 
 export type Words = typeof en
@@ -167,6 +182,19 @@ export const vi: Words = {
   commandInto: "Chọn tiếp",
   commandBrowse: "Xem theo nhóm",
   confirm: (action, count) => `${action} ${count} mục?`,
+  locale: "vi-VN",
+  weekStartsOn: 1,
+  pickDate: "Chọn ngày",
+  pickDates: "Chọn khoảng ngày",
+  clearDate: "Xoá",
+  today: "Hôm nay",
+  tomorrow: "Ngày mai",
+  lastDays: (days) => `${days} ngày qua`,
+  dateRange: (from, to) => `${from} đến ${to}`,
+  previousMonth: "Tháng trước",
+  nextMonth: "Tháng sau",
+  previousYear: "Năm trước",
+  nextYear: "Năm sau",
 }
 
 const Context = createContext(en)

@@ -86,14 +86,14 @@ for (const n of Object.keys(themes.light)) if (!told.includes(n)) fail("src/site
 for (const n of told) if (!(n in themes.light)) fail("src/site/theming/names.ts", `--${n} is not in tokens.css`)
 
 // 4. The two-layer rule: frames, menus, dialogs and cards are a raised sheet on a sunken tray. Buttons and chips are exempt.
-// A tooltip holds one line, so it is the other way round: one sheet and no tray.
+// A tooltip holds one line and an accordion has nothing to put on a tray, so both are the other way round: one sheet and no tray.
 const RAISED = ["action-menu", "command-menu", "dialog", "file-upload", "loading", "project-card", "prompt-input", "search-filter", "select", "sheet", "sidebar", "table", "tabs", "toast"]
 const source = (dir) => walk(dir, (f) => f.endsWith(".tsx") && !f.endsWith(".states.tsx")).map(read).join("\n")
 for (const { id } of catalog) {
-  const where = `src/components/${id}`, code = source(p(where)), oneLine = id === "tooltip"
+  const where = `src/components/${id}`, code = source(p(where)), noTray = ["tooltip", "accordion"].includes(id)
   if (!RAISED.includes(id) && !/\bshadow-2\b/.test(code)) continue
-  if (oneLine && (code.match(/"[^"\n]*"/g) ?? []).some((c) => /\bbg-muted\b/.test(c) && /(?<![\w-])p-[\d.]+/.test(c))) fail(where, "a one-line block takes no tray")
-  const missing = [...(oneLine ? [] : [[/\bbg-muted\b/, "the sunken bg-muted"]]), [/\bbg-card\b/, "the raised bg-card"], [/\bshadow-[12]\b/, "shadow-1 or shadow-2"]].filter(([re]) => !re.test(code)).map(([, name]) => name)
+  if (noTray && (code.match(/"[^"\n]*"/g) ?? []).some((c) => /\bbg-muted\b/.test(c) && /(?<![\w-])p-[\d.]+/.test(c))) fail(where, "takes no tray")
+  const missing = [...(noTray ? [] : [[/\bbg-muted\b/, "the sunken bg-muted"]]), [/\bbg-card\b/, "the raised bg-card"], [/\bshadow-[12]\b/, "shadow-1 or shadow-2"]].filter(([re]) => !re.test(code)).map(([, name]) => name)
   if (missing.length) fail(where, `breaks the two-layer rule, missing ${missing.join(", ")}`)
 }
 

@@ -33,6 +33,35 @@ const toggle: Prop[] = [
 const TAB: [string, string] = ["Tab", "Moves to the next control."]
 
 export const pages: Record<string, Page> = {
+  accordion: {
+    lead: "Rows that open in place. Closed rows sit together as one block, and the open one pulls free of its neighbours.",
+    examples: [
+      { file: "questions", title: "Questions and answers" },
+      { file: "notes", title: "With a fact on each row", note: "The note stays visible while the row is closed. With multiple, several rows stay open." },
+    ],
+    use: ["Several answers or details where most people need only one or two.", "Steps or groups whose result fits in a word, shown as the note."],
+    avoid: ["People need to read all of it. Leave it open on the page.", "People switch back and forth between a few views. Use Tabs.", "There is only one row. Show the text."],
+    good: ["Write each title so people know whether to open it.", "The browser's search also finds text in closed rows, and opens the right one."],
+    keys: [["Enter or Space", "Opens or closes the row."], ["Tab", "Moves to the next row, or into the open one if it holds a link or a field."]],
+    props: [
+      { title: "Accordion", from: ["accordion:AccordionProps"], list: [
+        { name: "label", type: "string", must, about: "Name of the group, for screen readers." },
+        { name: "items", type: "AccordionItem[]", must, about: "The rows, in order." },
+        { name: "open", type: "string[]", about: "The ids of the open rows, when you keep them yourself." },
+        { name: "defaultOpen", type: "string[]", about: "The rows that start open, when it keeps its own." },
+        { name: "onOpenChange", type: "(ids: string[]) => void", about: "Runs with the ids that are open now." },
+        { name: "multiple", type: "boolean", start: "false", about: "Lets several rows stay open at once." },
+        { name: "className", type: "string", about: "Classes for the outer frame." },
+      ] },
+      { title: "AccordionItem", from: ["accordion:AccordionItem"], list: [
+        { name: "id", type: "string", must, about: "Unique within the list." },
+        { name: "title", type: "string", must, about: "Text of the row. It is a level 3 heading." },
+        { name: "content", type: "ReactNode", must, about: "What the row opens to." },
+        { name: "note", type: "string", about: "A short fact at the end of the row, such as a price." },
+        { name: "disabled", type: "boolean", start: "false", about: "Still listed, but it doesn't open." },
+      ] },
+    ],
+  },
   "action-menu": {
     lead: "A three-dot menu for the things you can do to one item. Anything that loses data asks again inside the menu.",
     examples: [{ file: "on-a-row", title: "On a row" }],
@@ -169,6 +198,52 @@ export const pages: Record<string, Page> = {
       { name: "action", type: "ReactNode", about: "One or two buttons." },
       { name: "onClose", type: "() => void", about: "Shows the close button. The banner folds away by itself." },
     ] }],
+  },
+  "date-picker": {
+    lead: "Pick a day, or a first and a last day. One press picks and closes, and pressing the month name jumps to any month.",
+    examples: [
+      { file: "basic", title: "One day" },
+      { file: "range", title: "A range", note: "Press the two ends in either order. Esc before the second press keeps the old range." },
+      { file: "form", title: "In a form", note: "The border and the grey fill make it match a Text field. Days outside the limits can't be picked." },
+    ],
+    use: ["Pick a day people find by looking at a calendar: a due date, a booking, a start.", "Filter a list or a report by a range of days."],
+    avoid: ["The day is far back and known by heart, like a birthday. Use Text field.", "People also need the time. That isn't supported."],
+    good: ["Days go in and out as text like “2027-01-05”, so no time zone can shift them. Send that text to your server.", "Give two shortcuts that fit the job, like Next Monday.", "The language, the first day of the week and the words come from WordsProvider."],
+    keys: [["Enter or Space", "Opens the calendar, or picks the day."], ["← → ↑ ↓", "Moves by a day or a week."], ["Home or End", "Jumps to the start or the end of the week."], ["Page Up or Page Down", "Moves by a month. With Shift, by a year."], ["Esc", "Closes without changing."]],
+    props: [
+      { title: "DatePicker", from: ["date-picker:DatePickerProps"], list: [
+        { name: "label", type: "string", must, about: "Name of the field, for screen readers." },
+        { name: "value", type: "string | null", about: "Pass it to keep the day yourself. Null means nothing picked." },
+        { name: "defaultValue", type: "string", about: "Starting day when the component keeps it." },
+        { name: "onValueChange", type: "(day: string | null) => void", about: "Runs with the new day, or null after Clear." },
+        { name: "min", type: "string", about: "The first day that can be picked." },
+        { name: "max", type: "string", about: "The last day that can be picked." },
+        { name: "presets", type: "{ name: string; day: (today: string) => string }[]", start: "Today, Tomorrow", about: "Shortcuts under the calendar. Pass an empty list for none." },
+        { name: "required", type: "boolean", start: "false", about: "Leaves out the Clear button. It does not check the form for you." },
+        { name: "placeholder", type: "string", start: "\"Pick a date\"", about: "Shown while nothing is picked." },
+        { name: "disabled", type: "boolean", start: "false", about: "Locks the field." },
+        { name: "name", type: "string", about: "Sends the day with a form." },
+        { name: "id", type: "string", about: "Goes on the button." },
+        { name: "data-testid", type: "string", about: "Goes on the button." },
+        { name: "className", type: "string", about: "Classes for the button." },
+      ] },
+      { title: "DateRangePicker", from: ["date-picker:DateRangePickerProps"], note: "A range is { from: string; to: string }, both days included.", list: [
+        { name: "label", type: "string", must, about: "Name of the field, for screen readers." },
+        { name: "value", type: "DateRange | null", about: "Pass it to keep the range yourself. Null means nothing picked." },
+        { name: "defaultValue", type: "DateRange", about: "Starting range when the component keeps it." },
+        { name: "onValueChange", type: "(range: DateRange | null) => void", about: "Runs once both ends are picked, or with null after Clear." },
+        { name: "min", type: "string", about: "The first day that can be picked." },
+        { name: "max", type: "string", about: "The last day that can be picked." },
+        { name: "presets", type: "{ name: string; range: (today: string) => DateRange }[]", start: "Last 7 days, Last 30 days", about: "Shortcuts under the calendar. Pass an empty list for none." },
+        { name: "required", type: "boolean", start: "false", about: "Leaves out the Clear button. It does not check the form for you." },
+        { name: "placeholder", type: "string", start: "\"Pick dates\"", about: "Shown while nothing is picked." },
+        { name: "disabled", type: "boolean", start: "false", about: "Locks the field." },
+        { name: "name", type: "string", about: "Sends two fields with a form, the name followed by -from and -to." },
+        { name: "id", type: "string", about: "Goes on the button." },
+        { name: "data-testid", type: "string", about: "Goes on the button." },
+        { name: "className", type: "string", about: "Classes for the button." },
+      ] },
+    ],
   },
   dialog: {
     lead: "A question that has to be answered before going on. The text sits on the sheet and the buttons sit on the tray.",
