@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { useInBrowser } from "@/lib/use-in-browser"
 import type { Customer, CustomerState } from "./customer"
 
 const DAY = 864e5
@@ -32,9 +33,16 @@ const people = ["Ava Thompson", "Noah Bennett", "Mia Alvarez", "Liam Okafor", "Z
 
 /** Keeps customers in memory so the screen works right away. Replace each function with your API call. */
 export function useDemoCustomers(start?: Customer[], words = demoWords) {
-  const [customers, setCustomers] = useState(() => start ?? makeCustomers(people))
+  const live = useInBrowser()
+  const [customers, setCustomers] = useState(start ?? [])
+  const [ready, setReady] = useState(!!start)
+  // The sample dates count back from today, so they are made in the browser and not at build time.
+  if (live && !ready) {
+    setReady(true)
+    setCustomers(makeCustomers(people))
+  }
   return {
-    customers, setCustomers,
+    customers, setCustomers, status: ready ? "ready" as const : "loading" as const,
     onCreate: async (fields: { name: string; email: string }) => {
       await wait(600)
       setCustomers((now) => [{ ...fields, id: crypto.randomUUID(), plan: words.free, state: "active", since: Date.now(), invoices: [] }, ...now])

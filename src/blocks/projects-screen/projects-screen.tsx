@@ -14,6 +14,7 @@ import { Tabs } from "@/components/tabs/tabs"
 import { TextField } from "@/components/text-field/text-field"
 import { useToast, type ToastMessage } from "@/components/toast/toast"
 import { Reveal } from "@/lib/reveal"
+import { useInBrowser } from "@/lib/use-in-browser"
 import { cn } from "@/lib/utils"
 import { useWords } from "@/lib/words"
 import type { Place, Project } from "./project"
@@ -49,6 +50,7 @@ const has = (p: Project) => [p.kind ?? "", age(p) < 7 * DAY ? "week" : "", age(p
 export function ProjectsScreen({ projects, status = "ready", text = en, ...on }: ProjectsScreenProps) {
   const toast = useToast()
   const words = useWords()
+  const live = useInBrowser()
   const [tab, setTab] = useState<string>("mine")
   const [sort, setSort] = useState("edited")
   const [query, setQuery] = useState("")
@@ -65,7 +67,7 @@ export function ProjectsScreen({ projects, status = "ready", text = en, ...on }:
     { id: "edited", name: text.edited, options: [{ id: "week", name: text.week }, { id: "month", name: text.month }] },
   ]
   const of = (place: Place) => projects.filter((p) => p.place === place).sort((a, b) => (sort === "name" ? a.name.localeCompare(b.name) : time(b) - time(a)))
-  const found = (place: Place) => of(place).filter((p) => matches(p.name, has(p), query, selected, filters))
+  const found = (place: Place) => of(place).filter((p) => matches(p.name, selected.length ? has(p) : [], query, selected, filters))
   const here = of(tab as Place).length
   const searching = !!query.trim() || selected.length > 0
   const loading = status === "loading"
@@ -130,6 +132,7 @@ export function ProjectsScreen({ projects, status = "ready", text = en, ...on }:
     ],
   }
 
+  // "Edited yesterday" depends on the day it is read, so a page made earlier leaves that line empty.
   const list = (place: Place, label: string, empty: EmptyStateProps) => {
     const blank = failed
       ? <EmptyState key="failed" title={text.loadFailed} note={text.loadFailedNote} icon={<CloudOff />} actions={on.onRetry && [{ id: "retry", name: words.retry, icon: <RotateCcw />, onSelect: on.onRetry }]} />
@@ -142,7 +145,7 @@ export function ProjectsScreen({ projects, status = "ready", text = en, ...on }:
           {(p) => (
             <ProjectCard
               name={p.name}
-              note={p.place === "shared" && p.sharedBy ? text.sharedBy(p.sharedBy) : text.editedAt(new Date(p.editedAt))}
+              note={p.place === "shared" && p.sharedBy ? text.sharedBy(p.sharedBy) : live ? text.editedAt(new Date(p.editedAt)) : "\u00a0"}
               covers={p.covers}
               href={p.href}
               onOpen={() => on.onOpen?.(p)}

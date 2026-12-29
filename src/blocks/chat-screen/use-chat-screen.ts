@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 import type { PromptFile } from "@/components/prompt-input/prompt-input"
 import { useToast, type ToastMessage } from "@/components/toast/toast"
+import { useInBrowser } from "@/lib/use-in-browser"
 import { useWords } from "@/lib/words"
 import { en } from "./text"
 import type { ChatScreenProps, Done, Thread, ThreadPrompt } from "./thread"
@@ -12,12 +13,13 @@ export function useChatScreen(props: ChatScreenProps) {
   const text = { ...en, ...props.text }
   const toast = useToast()
   const words = useWords()
-  // A new chat has its id from the start, so sending the first message does not rebuild the page.
-  const [blank, setBlank] = useState(() => crypto.randomUUID() as string)
+  const live = useInBrowser()
+  // A new chat has its id before anything is typed, so sending the first message does not rebuild the page.
+  const [blank, setBlank] = useState("")
   const [files, setFiles] = useState<Record<string, Held[]>>({})
   const [sending, setSending] = useState<Record<string, "busy" | "failed" | undefined>>({})
   // While sending, keep the old id so it cannot be sent twice.
-  if (openId === null && !sending[blank] && threads.some((t) => t.id === blank)) setBlank(crypto.randomUUID())
+  if (live && (!blank || (openId === null && !sending[blank] && threads.some((t) => t.id === blank)))) setBlank(crypto.randomUUID())
   const [renaming, setRenaming] = useState<Thread | null>(null)
   const last = useRef<Record<string, ThreadPrompt>>({})
   const halted = useRef(new Set<string>())
