@@ -31,8 +31,9 @@ function Pane({ state, id }: { state: ChatState; id: string }) {
   const { text, status = "ready", openId, onLoad } = state
   const words = useWords()
   const thread = state.threads.find((t) => t.id === id)
-  const wanted = id === openId && !!thread && !thread.messages && !thread.failed
-  useEffect(() => { if (wanted) onLoad?.(id) }, [wanted, id]) // eslint-disable-line react-hooks/exhaustive-deps
+  const bare = id === openId && !!thread && !thread.messages
+  // Not when `failed` clears: the retry button has already called `onLoad`.
+  useEffect(() => { if (bare && !thread?.failed) onLoad?.(id) }, [bare, id]) // eslint-disable-line react-hooks/exhaustive-deps
   const again = (onSelect: () => void) => [{ id: "again", name: words.retry, icon: <RotateCcw />, onSelect }]
   if (!thread) {
     if (status === "failed") return <Middle><EmptyState icon={<CloudOff />} title={text.loadFailed} note={text.checkConnection} actions={again(() => state.onRetry?.())} /></Middle>

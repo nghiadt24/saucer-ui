@@ -48,8 +48,9 @@ export function useCustomers({ customers, status = "ready", text: own, openId, o
     }
   }
   const current = customers.find((c) => c.id === openId)
-  const wanted = !!current && !current.invoices && !current.failed
-  useEffect(() => { if (wanted && current) on.onLoad?.(current) }, [wanted, openId]) // eslint-disable-line react-hooks/exhaustive-deps
+  const bare = !!current && !current.invoices
+  // Not when `failed` clears: the retry button has already called `onLoad`.
+  useEffect(() => { if (bare && !current?.failed) on.onLoad?.(current) }, [bare, openId]) // eslint-disable-line react-hooks/exhaustive-deps
   const opener = (id: string) => list.current?.querySelector<HTMLElement>(`[data-row="${id}"] [data-opener]`)
   return {
     customers, status, text, on, form, setForm, list, createButton, reminding, missed,

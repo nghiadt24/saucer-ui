@@ -24,8 +24,10 @@ function App({ option }: { option: string }) {
   const full = /^(full|no-quota|gone)$/.test(option)
   const tried = useRef(new Set<string>())
   const trip = async (job: string) => {
+    document.body.dataset.trips = `${document.body.dataset.trips ?? ""} ${job}`
+    const fails = option === "offline" && !tried.current.has(job)
     await new Promise((done) => setTimeout(done, option === "slow" ? 2000 : 350))
-    if (option === "offline" && !tried.current.has(job)) { tried.current.add(job); throw new Error("offline") }
+    if (fails) { tried.current.add(job); throw new Error("offline") }
   }
   const { threads, setThreads, on } = useDemoChats(demo, openId, full ? demo.threads : [], trip)
   const toast = useToast()

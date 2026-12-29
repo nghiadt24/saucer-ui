@@ -74,7 +74,8 @@ export async function test(browser, url) {
   await Promise.all([1440, 390].map((width) => run("invoices on demand", width, "lean", async ({ page, ok, opener, say, detail }) => {
     await opener("Chloé Martin").click()
     await page.getByRole("status", { name: "Loading invoices" }).waitFor(); await say("Invoices didn't load")
-    await page.getByRole("button", { name: "Try again" }).click(); await say("INV-1")
+    await page.getByRole("button", { name: "Try again" }).click(); await say("INV-2")
+    await wait(700); ok(!(await page.getByText("INV-3").count()), "trying again fetches the invoices twice")
     await say("Dec 1, 2026"); await say("$79.50")
     ok(!(await detail.count()) && !(await page.getByText("Phone", { exact: true }).count()), "empty groups still show")
     ok(!(await page.getByRole("button", { name: "Edit", exact: true }).count()), "an edit button with no onEdit")

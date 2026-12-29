@@ -21,17 +21,18 @@ export default function Screen({ option }: { option: string }) {
 function Lean() {
   const [customers, setCustomers] = useState<Customer[]>(() => sample.slice(0, 6).map(({ invoices: _, events: __, phone: ___, ...c }) => c))
   const [openId, setOpenId] = useState<string | null>(null)
-  const tried = useRef(false)
+  const loads = useRef(0)
   const change = (id: string, next: Partial<Customer>) => setCustomers((all) => all.map((c) => (c.id === id ? { ...c, ...next } : c)))
   return (
     <div data-state="Customers screen" className="h-[calc(100dvh-4rem)]">
       <CustomersScreen
         customers={customers} openId={openId} onOpenChange={setOpenId} text={{ name: "Company" }} archive
         onLoad={async (c) => {
+          const time = ++loads.current
           change(c.id, { failed: false })
           await new Promise((done) => setTimeout(done, 500))
-          if (!tried.current) { tried.current = true; return change(c.id, { failed: true }) }
-          change(c.id, { invoices: [{ id: "a", name: "INV-1", amount: 79.5, date: "2026-12-01", state: "late" }] })
+          if (time === 1) return change(c.id, { failed: true })
+          change(c.id, { invoices: [{ id: "a", name: `INV-${time}`, amount: 79.5, date: "2026-12-01", state: "late" }] })
         }}
         onRemove={(gone) => setCustomers((all) => all.filter((c) => !gone.includes(c)))} onRemind={nothing}
       />

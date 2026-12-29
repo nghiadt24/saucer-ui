@@ -90,7 +90,9 @@ export async function test(browser, url) {
       ok((await box.inputValue()) === "", "the text stays in the box after resending")
       await say("Chats didn't load"); await page.getByRole("button", { name: "Try again" }).click()
       await open("Explain taxes for a small café"); await say("This chat didn't load")
+      await page.evaluate(() => { document.body.dataset.trips = "" })
       await pane.getByRole("button", { name: "Try again" }).click(); await say("There are two main charges")
+      ok((await page.evaluate(() => document.body.dataset.trips.match(/load-/g).length)) === 1, "trying again fetches the chat twice")
     }),
     run("out of quota", 1440, "no-quota", async ({ ok, box, say, open }) => {
       ok(await box.isDisabled(), "can still type with no quota")
