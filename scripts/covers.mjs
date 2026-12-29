@@ -12,7 +12,8 @@ const poses = {
   customers: [1360, async (page) => { await page.locator("[data-opener]", { hasText: "Noah Bennett" }).click(); await page.getByRole("complementary", { name: "Noah Bennett" }).waitFor() }],
   chat: [1040],
   images: [1200],
-  settings: [1440, async (page) => { await page.getByRole("radio", { name: /Studio/ }).click(); await page.getByRole("button", { name: "Confirm change" }).waitFor() }, 2160],
+  settings: [1440, async (page) => { await page.getByRole("radio", { name: /Studio/ }).click(); await page.getByRole("button", { name: "Confirm change" }).waitFor() }],
+  dashboard: [1440, async (page) => { await page.getByRole("slider").first().waitFor() }],
 }
 const bar = 64
 const server = await createServer({ root: p(), logLevel: "error", server: { port: 0, strictPort: false } })
@@ -20,8 +21,8 @@ await server.listen()
 const origin = `http://localhost:${server.httpServer.address().port}`
 const browser = await chromium.launch()
 const only = process.argv[2]
-for (const [name, [width, pose, wide = 1440]] of Object.entries(poses).filter(([name]) => !only || name === only)) for (const [time, look] of [["day", "light"], ["night", "dark"]]) {
-  const page = await browser.newPage({ viewport: { width, height: width * 0.625 + bar }, deviceScaleFactor: wide / width, colorScheme: look, reducedMotion: "reduce", locale: "en-US" })
+for (const [name, [width, pose]] of Object.entries(poses).filter(([name]) => !only || name === only)) for (const [time, look] of [["day", "light"], ["night", "dark"]]) {
+  const page = await browser.newPage({ viewport: { width, height: width * 0.625 + bar }, deviceScaleFactor: 1440 / width, colorScheme: look, reducedMotion: "reduce", locale: "en-US" })
   await page.goto(`${origin}/${name}`, { waitUntil: "networkidle", timeout: 60000 })
   await pose?.(page)
   await page.mouse.move(0, 0); await page.evaluate(() => document.activeElement?.blur()); await page.waitForTimeout(800)

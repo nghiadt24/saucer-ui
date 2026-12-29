@@ -42,14 +42,16 @@ export const states: { name: string; props: ChartProps }[] = [
 
 export function Live({ component: Chart }: { component: ComponentType<ChartProps> }) {
   const [later, setLater] = useState(false)
+  const [loading, setLoading] = useState(true)
   return (
     <div className="flex flex-col gap-4">
       <div className="grid gap-4 sm:grid-cols-2">
-        <StatChart title="Revenue" labels={days} values={wave(30, 820, 90, 21, 2)} format={money} change={{ text: "12% on last month", up: true, good: true }} />
+        <StatChart title="Revenue" whole="sum" labels={days} values={wave(30, 820, 90, 21, 2)} format={money} change={{ text: "12% on last month", up: true, good: true }} />
         <StatChart title="Cost per run" labels={days} values={wave(30, 38, 4, 0.5, 6).map((v) => v / 1000)} format={(n) => `$${n.toFixed(3)}`} change={{ text: "8% on last month", up: true, good: false }} />
       </div>
       <Chart title="Runs" labels={days} series={later ? other : runs} change={{ text: "18% on last month", up: true, good: true }} />
-      <div><Button onClick={() => setLater(!later)}>Swap the numbers</Button></div>
+      <div className="flex flex-wrap gap-2"><Button onClick={() => setLater(!later)}>Swap the numbers</Button><Button onClick={() => setLoading(!loading)}>Load the visits</Button></div>
+      <StatChart title="Visits" labels={days} values={loading ? [] : wave(30, 400, 60, 3, 9)} loading={loading} />
       <Chart kind="bar" title="New and lost customers" labels={months} series={plans} />
       <DonutChart title="Cost by model" parts={cost} format={money} />
     </div>

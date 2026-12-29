@@ -1,6 +1,8 @@
 import customer from "@/blocks/customers-screen/customer.ts?raw"
 import customersProps from "@/blocks/customers-screen/use-customers.ts?raw"
 import thread from "@/blocks/chat-screen/thread.ts?raw"
+import dashboard from "@/blocks/dashboard-screen/dashboard.ts?raw"
+import dashboardProps from "@/blocks/dashboard-screen/dashboard-screen.tsx?raw"
 import image from "@/blocks/image-screen/image.ts?raw"
 import project from "@/blocks/projects-screen/project.ts?raw"
 import projectsProps from "@/blocks/projects-screen/projects-screen.tsx?raw"
@@ -9,6 +11,7 @@ import settingsProps from "@/blocks/settings-screen/use-settings.ts?raw"
 import { brand, origin, register } from "../seo"
 import chatCode from "./screens/chat.tsx?raw"
 import customersCode from "./screens/customers.tsx?raw"
+import dashboardCode from "./screens/dashboard.tsx?raw"
 import settingsCode from "./screens/settings.tsx?raw"
 
 type Screen = { id: string; name: string; does: string; page: string; demo: string; hook: string; live: string; types: [file: string, source: string][]; code?: string; know: string[] }
@@ -73,6 +76,23 @@ export const screens: Screen[] = [
       fills, words,
     ],
   },
+  {
+    id: "dashboard-screen", name: "Dashboard screen", does: "An overview: numbers, a chart by day, a split and a list of who comes first, for a period people pick", page: "DashboardPage", demo: "useDemoDashboard", hook: "use-demo-dashboard.ts", live: "/dashboard",
+    types: [["dashboard.ts", dashboard], ["dashboard-screen.tsx", dashboardProps]], code: dashboardCode,
+    know: [
+      "Leave out `metrics`, `trend`, `split` or `top` and that block is not on the page. Pass it without its `values`, `series`, `parts` or `rows` while it loads.",
+      "The percentages are worked out from `before`. Leave it out when there is nothing fair to compare with, such as for an account younger than two periods.",
+      "Set `running` when the last point is today. The day is then left out of the comparison on both sides.",
+      "Say `more: \"bad\"` for costs, errors and people who leave. Then a rise is red. Leave it out when more is neither good nor bad.",
+      "Use null for a day without a measurement and 0 for a day when nothing happened.",
+      "Use `whole: \"average\"` for rates, speed and people per day. Adding those up gives a number that means nothing.",
+      "Pass `empty` for a new account and say what to do first, in place of a page of zeros.",
+      "Use `kind: \"bar\"` for up to about 14 points. Past that bars get as thin as hairs, and a line reads better.",
+      "If `trend` shows the same single number as the first metric, that number is on the page twice. Split it by something, such as product or source.",
+      "Delete `use-demo-dashboard.ts` and `dashboard-page.tsx` once yours works.",
+      fills, words,
+    ],
+  },
 ]
 
 /** Only the exported types and the lines around them. The code below them is for the installed file. */
@@ -93,7 +113,7 @@ ${register}
 npx shadcn@latest add @saucer/${s.id}
 \`\`\`
 
-The files land in \`components/${s.id}/\`. Render \`<${s.page} />\` first to see it run on sample data. It brings its own \`Toaster\`: if the app already has one, use the inner screen on its own.
+The files land in \`components/${s.id}/\`. Render \`<${s.page} />\` first to see it run on sample data.${s.id === "dashboard-screen" ? "" : " It brings its own \`Toaster\`: if the app already has one, use the inner screen on its own."}
 
 ## Connect your data
 

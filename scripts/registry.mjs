@@ -53,6 +53,11 @@ const BLOCKS = [{
   title: "Settings screen",
   description: "A settings and billing page: plans, usage, people and roles, profile, email choices and invoices, with the next bill always beside them. Every change that costs money shows on the bill before it is confirmed. With loading, unpaid, ending and error states.",
   docs: "Render <SettingsPage /> from components/settings-screen/settings-page to see it running on sample data. Then replace useDemoSettings with your own data and API calls. The screen fills the height of its container and never asks for a card number.",
+}, {
+  name: "dashboard-screen",
+  title: "Dashboard screen",
+  description: "An overview page: up to four numbers with their past, a line or bar chart, a donut and a list of who comes first, for a period people pick. Each block loads, fails and retries on its own. With loading, empty and error states.",
+  docs: "Render <DashboardPage /> from components/dashboard-screen/dashboard-page to see it running on sample numbers. Then replace useDemoDashboard with your own requests. The screen fills the height of its container.",
 }]
 
 export function build({ catalog, pages }) {

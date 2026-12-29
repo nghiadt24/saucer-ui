@@ -21,7 +21,7 @@ const server = createServer((req, res) => {
 let origin = process.argv[2]?.replace(/\/$/, "")
 if (!origin) { await new Promise((done) => server.listen(0, done)); origin = `http://localhost:${server.address().port}` }
 
-const paths = ["/", "/try", "/theming", "/projects", "/customers", "/chat", "/images", "/settings", "/components", ...(await (await fetch(`${origin}/sitemap.xml`)).text()).matchAll(/<loc>https:\/\/[^/]+(\/components\/[^<]+)</g).map((m) => m[1])]
+const paths = ["/", "/try", "/theming", "/projects", "/customers", "/chat", "/images", "/settings", "/dashboard", "/components", ...(await (await fetch(`${origin}/sitemap.xml`)).text()).matchAll(/<loc>https:\/\/[^/]+(\/components\/[^<]+)</g).map((m) => m[1])]
 if (paths.length < 20) wrong.push(`the sitemap has only ${paths.length} pages`)
 const browser = withStars(await chromium.launch())
 const queue = [["light", 1280], ["dark", 390]].flatMap(([look, width]) => paths.map((path) => [path, look, width]))
@@ -75,10 +75,12 @@ for (const width of [1280, 390]) {
   await page.goto(`${origin}/images`)
   await step("settings", async () => { await go("Settings"); await page.waitForURL(/\/settings$/); await page.getByRole("radio", { name: /Studio/ }).click(); if (width < 1000) await page.getByRole("button", { name: "Review" }).click(); await page.getByRole("button", { name: "Confirm change" }).click(); await page.getByText("You are now on Studio").first().waitFor() })
   await fits("settings")
+  await step("dashboard", async () => { await page.goto(`${origin}/dashboard`); const said = page.getByRole("region", { name: "Runs", exact: true }); await said.getByRole("slider").waitFor(); const before = await said.innerText(); await page.getByRole("button", { name: "Period" }).click(); await page.getByRole("button", { name: "Last 7 days" }).click(); await page.waitForFunction((old) => document.querySelector('section[aria-label="Runs"]')?.innerText !== old, before) })
+  await fits("dashboard")
   await page.close()
 }
 // Pages are built once and read for months, so nothing in the HTML may depend on the build date.
-for (const path of ["/projects", "/customers", "/chat", "/images", "/settings"]) {
+for (const path of ["/projects", "/customers", "/chat", "/images", "/settings", "/dashboard"]) {
   const page = await browser.newPage()
   page.on("console", (m) => m.type() === "error" && wrong.push(`${path} read 100 days later: ${m.text().slice(0, 200)}`))
   page.on("pageerror", (e) => wrong.push(`${path} read 100 days later: ${e.message.slice(0, 200)}`))
@@ -99,7 +101,7 @@ for (const [path, text] of [["/", "Components that sit together"], ["/", "What i
   if (!(await plain.getByText(text).filter({ visible: true }).first().isVisible())) wrong.push(`${path}: "${text}" is not visible without JavaScript`)
 }
 for (const path of ["/registry.json", "/src/components/prompt-input/prompt-input.tsx", "/vercel.json"]) if ((await fetch(origin + path)).status !== 404) wrong.push(`${path} is exposed`)
-for (const path of ["/robots.txt", "/skill.md", "/.well-known/agent-skills/index.json", "/llms.txt", "/og.jpg", "/components/button.md", "/license.txt", "/r/registry.json", "/r/theme.json", "/r/button.json", "/r/prompt-input.json", "/r/projects-screen.json", "/components/card-grid.md", "/screens/projects-screen.md", "/screens/customers-screen.md", "/screens/chat-screen.md", "/screens/image-screen.md", "/screens/settings-screen.md"]) if (!(await fetch(origin + path)).ok) wrong.push(`${path} is missing`)
+for (const path of ["/robots.txt", "/skill.md", "/.well-known/agent-skills/index.json", "/llms.txt", "/og.jpg", "/components/button.md", "/license.txt", "/r/registry.json", "/r/theme.json", "/r/button.json", "/r/prompt-input.json", "/r/projects-screen.json", "/components/card-grid.md", "/screens/projects-screen.md", "/screens/customers-screen.md", "/screens/chat-screen.md", "/screens/image-screen.md", "/screens/settings-screen.md", "/screens/dashboard-screen.md"]) if (!(await fetch(origin + path)).ok) wrong.push(`${path} is missing`)
 // Everything a component needs has to download, or the install breaks halfway.
 for (const item of (await (await fetch(`${origin}/r/registry.json`)).json()).items ?? [])
   for (const need of [item.name, ...(item.registryDependencies ?? []).filter((n) => n.startsWith("http")).map((n) => n.match(/\/r\/(.+)\.json/)[1])])

@@ -8,6 +8,7 @@ export const shells: Record<string, string> = {
   chat: "chat.main.tsx",
   images: "images.main.tsx",
   settings: "settings.main.tsx",
+  dashboard: "dashboard.main.tsx",
   components: "docs/main.tsx",
   theming: "theming/main.tsx",
   try: "try/main.tsx",

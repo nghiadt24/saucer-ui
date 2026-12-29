@@ -61,7 +61,7 @@ npx shadcn@latest add @saucer/button
 
 ## Start from a whole page
 
-Five pages that already work on sample data, with their loading, empty and error states. Press one to use it live.
+Six pages that already work on sample data, with their loading, empty and error states. Press one to use it live.
 
 <table>
   <tr>
@@ -85,9 +85,13 @@ Five pages that already work on sample data, with their loading, empty and error
     </td>
   </tr>
   <tr>
-    <td colspan="2" valign="top">
+    <td width="50%" valign="top">
       <a href="https://saucer-ashen.vercel.app/settings"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/settings-dark.webp" /><img src=".github/settings-light.webp" alt="A settings page with the next bill beside it" width="100%" /></picture></a>
       <br /><b><a href="https://saucer-ashen.vercel.app/settings">Settings</a></b><br />Plan, people and the next bill<br /><code>@saucer/settings-screen</code>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://saucer-ashen.vercel.app/dashboard"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/dashboard-dark.webp" /><img src=".github/dashboard-light.webp" alt="A dashboard with four numbers, a chart, a donut and a list" width="100%" /></picture></a>
+      <br /><b><a href="https://saucer-ashen.vercel.app/dashboard">Dashboard</a></b><br />Numbers, charts and who comes first<br /><code>@saucer/dashboard-screen</code>
     </td>
   </tr>
 </table>

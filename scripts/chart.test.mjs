@@ -40,6 +40,11 @@ export async function test(browser, url) {
       await live.getByRole("button", { name: "Swap the numbers" }).click(); await wait(700)
       ok((await big(runs)) === "55,889", "new numbers do not arrive")
 
+      ok(await page.locator("table.sr-only").evaluateAll((all) => all.every((t) => t.closest("section").contains(t.offsetParent))), "the hidden table is not held by its chart, so it can stretch the page")
+      const visits = live.getByRole("region", { name: "Visits" }), still = (await visits.boundingBox()).height
+      await live.getByRole("button", { name: "Load the visits" }).click(); await visits.getByRole("slider").waitFor(); await wait(200)
+      ok(await visits.locator("svg").evaluate((e) => e.getBoundingClientRect().right <= e.closest("section").getBoundingClientRect().right), "a line that arrives after loading is wider than its card")
+      ok(Math.abs((await visits.boundingBox()).height - still) < 2, "the card changes height once loaded")
       const cost = live.getByRole("region", { name: "Cost by model" })
       ok((await cost.getByRole("button").count()) === 5 && (await cost.getByRole("button", { name: "Other" }).count()) === 1, "small parts do not join into Other")
       await cost.getByRole("button", { name: "Sonnet" }).click(); ok((await big(cost)) === "$860", "pressing a part does not follow it")

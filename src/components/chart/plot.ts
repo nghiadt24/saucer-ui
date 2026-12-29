@@ -79,20 +79,19 @@ export function arc(mid: number, inner: number, outer: number, from: number, siz
   return `M${p(outer, from, 1)}A${outer} ${outer} 0 ${big} 1 ${p(outer, to, -1)}L${p(inner, to, -1)}A${inner} ${inner} 0 ${big} 0 ${p(inner, from, 1)}Z`
 }
 
-/** How wide the frame is. The first guess is what a server draws. */
+/** How wide the frame is. The first guess is what a server draws. The frame may arrive later, once loading is over. */
 export function useWidth() {
-  const ref = useRef<HTMLDivElement>(null)
+  const [box, setBox] = useState<HTMLDivElement | null>(null)
   const [width, setWidth] = useState(560)
   useLayoutEffect(() => {
-    const box = ref.current
     if (!box) return
     const look = () => { if (box.clientWidth) setWidth(box.clientWidth) }
     look()
     const watch = new ResizeObserver(look)
     watch.observe(box)
     return () => watch.disconnect()
-  }, [])
-  return [ref, width] as const
+  }, [box])
+  return [setBox, width] as const
 }
 
 /** Slides from the old numbers to the new ones. A different or a very long list changes at once. */

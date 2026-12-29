@@ -3,6 +3,7 @@ import { renderToString } from "react-dom/server"
 import { ChatDemo } from "./chat"
 import { CustomersDemo } from "./customers"
 import { HomePage } from "./home"
+import { DashboardDemo } from "./dashboard"
 import { DocsPage } from "./docs/docs"
 import { ImagesDemo } from "./images"
 import { NotFound } from "./not-found"
@@ -12,7 +13,7 @@ import { SettingsDemo } from "./settings"
 import { ThemingPage } from "./theming/theming"
 import { TryPage } from "./try/try"
 
-const trees = { "404": () => <NotFound />, home: () => <HomePage />, theming: () => <ThemingPage />, try: () => <TryPage />, projects: () => <ProjectsDemo />, customers: () => <CustomersDemo />, chat: () => <ChatDemo />, images: () => <ImagesDemo />, settings: () => <SettingsDemo /> }
+const trees = { "404": () => <NotFound />, home: () => <HomePage />, theming: () => <ThemingPage />, try: () => <TryPage />, projects: () => <ProjectsDemo />, customers: () => <CustomersDemo />, chat: () => <ChatDemo />, images: () => <ImagesDemo />, settings: () => <SettingsDemo />, dashboard: () => <DashboardDemo /> }
 
 /** Next.js stops the build when a page reads the clock or makes a random id while it is prerendered. Stop here too, before anyone installs it. */
 function still<T>(where: string, job: () => T) {

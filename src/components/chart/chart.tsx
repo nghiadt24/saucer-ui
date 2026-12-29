@@ -55,6 +55,8 @@ export type StatChartProps = {
   labels: string[]
   values: (number | null)[]
   format?: ChartFormat
+  /** What the number says while nobody points: the last value, everything added up, or the average. */
+  whole?: "sum" | "average" | "last"
   change?: ChartChange
   loading?: boolean
   className?: string
@@ -68,6 +70,8 @@ const frame = "@container min-w-0 rounded-tray border bg-muted p-1"
 const sheet = "rounded-field bg-card p-5 text-card-foreground shadow-1"
 const glide = "transition-transform duration-150 ease-soft motion-reduce:transition-none"
 const tint = "transition-[color,fill,background-color,opacity,width] duration-300 ease-soft motion-reduce:transition-none"
+
+const overall = (whole: "sum" | "average" | "last", values: Value[]) => (whole === "sum" ? add(values) : whole === "average" ? add(values) / known(values).length : known(values).at(-1))
 
 function useFormat(format: ChartFormat = { maximumFractionDigits: 1 }) {
   const words = useWords()
@@ -223,8 +227,7 @@ function Plot({ title, kind = "line", labels, series, format, whole = "sum", cha
     return bars ? [] : series.map((s, k) => trace(Array.from({ length: n }, (_, i) => (s.values[i] == null ? null : now[2 + k * n + i])), across, down, down(0)))
   }, [bars, series, now, n, left, inner])
 
-  const total = (values: Value[]) => (whole === "sum" ? add(values) : whole === "average" ? add(values) / known(values).length : known(values).at(-1))
-  const value = (s: ChartSeries) => read(at === null ? total(s.values) : s.values[at])
+  const value = (s: ChartSeries) => read(at === null ? overall(whole, s.values) : s.values[at])
   const when = at !== null ? labels[at] : whole === "sum" ? words.inTotal : whole === "average" ? words.onAverage : words.latest
   const say = (i: number) => `${labels[i]}: ${series.map((s) => `${s.name} ${read(s.values[i])}`).join(", ")}`
   const thick = Math.max(1, Math.min(20, (band * 0.72) / series.length - 2))
@@ -234,7 +237,8 @@ function Plot({ title, kind = "line", labels, series, format, whole = "sum", cha
     <section aria-label={title} className={cn(frame, series.length > 1 && "pb-0", className)}>
       <div className={sheet}>
         <Head title={title} value={value(lead)} about={series.length > 1 ? `${lead.name}, ${when}` : when} change={change} hush={at !== null} />
-        <div ref={ref} className="pt-5">
+        {/* `relative` keeps the hidden table inside. Without it the table makes the page around a scrolling screen taller. */}
+        <div ref={ref} className="relative pt-5">
           <div {...bind} aria-label={title} aria-valuetext={say(at ?? n - 1)}>
             <Axes {...{ width, left, ticks, y, x, labels, at, short, room: inner }} />
             <Marks width={width} height={TALL} wipe={!bars}>
@@ -344,7 +348,7 @@ export function DonutChart({ title, parts, format, loading, empty, className }: 
 }
 
 /** One number with the line that led to it. Pointing at the line reads an earlier value. */
-export function StatChart({ title, labels, values, format, change, loading, className }: StatChartProps) {
+export function StatChart({ title, labels, values, format, whole = "last", change, loading, className }: StatChartProps) {
   const { read } = useFormat(format)
   const [ref, width] = useWidth()
   const n = Math.max(1, labels.length)
@@ -363,7 +367,7 @@ export function StatChart({ title, labels, values, format, change, loading, clas
         <><div className="flex h-9 items-center"><span className="h-6 w-24 animate-pulse rounded-lg bg-muted motion-reduce:animate-none" /></div><div className="h-6" /><div className="mt-3 h-12 animate-pulse rounded-lg bg-muted motion-reduce:animate-none" /></>
       ) : (
         <>
-          <p className="flex h-9 items-center text-2xl font-semibold tracking-tight tabular-nums">{read(value)}</p>
+          <p className="flex h-9 items-center text-2xl font-semibold tracking-tight tabular-nums">{read(at === null && end >= 0 ? overall(whole, values) : value)}</p>
           <div className="flex h-6 items-center text-sm text-muted-foreground">{at === null ? change && <Change change={change} /> : labels[at]}</div>
           <div ref={ref} className="h-12 pt-3 box-content">
             {end >= 0 && (

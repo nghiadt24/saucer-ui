@@ -39,7 +39,7 @@ for (const look of ["light", "dark"]) {
   await take("cover", page.locator("[data-hero] > div"))
   await page.setViewportSize({ width: 1440, height: 900 })
   await take("wall", page.locator("[data-part=wall]"))
-  for (const name of ["projects", "customers", "chat", "images", "settings"]) await take(name, page.locator("[data-finished]", { has: page.locator(`a[href="/${name}"]`) }))
+  for (const name of ["projects", "customers", "chat", "images", "settings", "dashboard"]) await take(name, page.locator("[data-finished]", { has: page.locator(`a[href="/${name}"]`) }))
   await page.close()
 }
 await browser.close(); await server.close()

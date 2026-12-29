@@ -9,6 +9,7 @@ const lines: Record<(typeof demos)[number]["file"], { note: string; job: string 
   customers: { note: "A table with details beside it", job: "build our customers page from @saucer/customers-screen. Keep the layout and use our own data." },
   chat: { note: "Past chats, and a page for each", job: "build an AI chat from @saucer/chat-screen. Keep the layout and connect it to our model." },
   settings: { note: "Plan, people and the next bill", job: "build our settings and billing page from @saucer/settings-screen. Keep the layout and connect it to our own plans and accounts." },
+  dashboard: { note: "Numbers, charts and who comes first", job: "build our dashboard from @saucer/dashboard-screen. Keep the layout and connect it to our own numbers." },
   images: { note: "Settings, prompt and a wall of results", job: "build an image maker from @saucer/image-screen. Keep the layout and connect it to our model." },
 }
 
@@ -19,7 +20,7 @@ export function Finished({ heading }: { heading: string }) {
     <div data-part="finished">
       <div className="mx-auto flex max-w-3xl flex-col items-center gap-4 pb-12 text-center">
         <h2 className={heading}>Or start from a whole page</h2>
-        <p className="max-w-xl text-lg text-pretty text-muted-foreground">Five pages that already work, with loading, empty and error states. Open one, then ask your AI for your own.</p>
+        <p className="max-w-xl text-lg text-pretty text-muted-foreground">Six pages that already work, with loading, empty and error states. Open one, then ask your AI for your own.</p>
       </div>
       <ul className="grid gap-4 md:grid-cols-2">
         {/* With an odd number the last card takes the whole row. */}

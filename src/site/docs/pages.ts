@@ -654,7 +654,7 @@ export const pages: Record<string, Page> = {
     lead: "Lines, bars, a donut and a small line beside a number. One series at a time is blue and speaks in the big number, the others stay grey.",
     examples: [
       { file: "line", title: "Over time", note: "Point at the picture and the big number follows. Press a name below to follow another series." },
-      { file: "bars", title: "Bars", note: "Better than a line when each label stands on its own, such as a month's total." },
+      { file: "bars", title: "Bars", note: "Better than a line when each label stands on its own, such as a month's total. Past about 14 points a line reads better." },
       { file: "donut", title: "Parts of a whole", note: "Sorted for you. With six parts or more, the smallest join into Other." },
       { file: "stat", title: "A number with its past" },
     ],
@@ -691,8 +691,9 @@ export const pages: Record<string, Page> = {
       { title: "StatChart", from: ["chart:StatChartProps"], note: "Its line is stretched to fill the height, so compare its shape, not its height, with another one.", list: [
         { name: "title", type: "string", must, about: "What is counted." },
         { name: "labels", type: "string[]", must, about: "The name of each point, in order." },
-        { name: "values", type: "(number | null)[]", must, about: "One value per label. The last one is the big number." },
+        { name: "values", type: "(number | null)[]", must, about: "One value per label." },
         { name: "format", type: "((value: number) => string) | Intl.NumberFormatOptions", about: "Writes a value out. Options such as { style: \"currency\", currency: \"USD\" } also work from a server component, a function does not." },
+        { name: "whole", type: "\"last\" | \"sum\" | \"average\"", start: "\"last\"", about: "What the number says while nobody points." },
         { name: "change", type: "ChartChange", about: "How it moved since last time: { text, up, good }. Good news is green, bad news is red, and without good it stays grey." },
         { name: "loading", type: "boolean", start: "false", about: "Shows a quiet placeholder of the same height." },
         { name: "className", type: "string", about: "Classes for the outer frame." },
