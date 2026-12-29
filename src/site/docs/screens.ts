@@ -4,9 +4,12 @@ import thread from "@/blocks/chat-screen/thread.ts?raw"
 import image from "@/blocks/image-screen/image.ts?raw"
 import project from "@/blocks/projects-screen/project.ts?raw"
 import projectsProps from "@/blocks/projects-screen/projects-screen.tsx?raw"
+import settings from "@/blocks/settings-screen/settings.ts?raw"
+import settingsProps from "@/blocks/settings-screen/use-settings.ts?raw"
 import { brand, origin, register } from "../seo"
 import chatCode from "./screens/chat.tsx?raw"
 import customersCode from "./screens/customers.tsx?raw"
+import settingsCode from "./screens/settings.tsx?raw"
 
 type Screen = { id: string; name: string; does: string; page: string; demo: string; hook: string; live: string; types: [file: string, source: string][]; code?: string; know: string[] }
 
@@ -52,6 +55,23 @@ export const screens: Screen[] = [
     id: "image-screen", name: "Image maker screen", does: "An AI image maker: settings and prompt on the left, a wall of results", page: "ImagePage", demo: "useDemoImages", hook: "use-demo-images.ts", live: "/images",
     types: [["image.ts", image]],
     know: ["`onCreate` resolves once the run is accepted. Then update its `pictures` as each one is done.", "Delete `demo-images.ts`, `use-demo-images.ts` and `image-page.tsx` once yours works.", fills],
+  },
+  {
+    id: "settings-screen", name: "Settings screen", does: "Settings and billing: plan, people, profile and invoices, with the next bill beside them", page: "SettingsPage", demo: "useDemoSettings", hook: "use-demo-settings.ts", live: "/settings",
+    types: [["settings.ts", settings], ["use-settings.ts", settingsProps]], code: settingsCode,
+    know: [
+      "Leave out a function and what it does is not offered. For people who may only look, leave out `onPlan`, `onInvite`, `onRole`, `onRemove`, `onCancel`, `onResume`, `onPay`, `onCard` and `onDelete`. Your server still has to check.",
+      "The screen never asks for a card number. `onCard` sends people to your payment provider's page.",
+      "The bill is worked out from the plan's price, the number of members and `extras`. Tax and credit are not in it, so add them to `extras` if you know them. If your prices work in another way, change `planCost` in `settings.ts`.",
+      "The words say a new plan costs money from the day of the next payment. If you charge right away, change `from` in `text`.",
+      "A plan holds everyone in `members`, invited people too. If invited people are free with you, leave them out of the count in `use-settings.ts`, at `seats`.",
+      "`price.year` is what one month comes to when a year is paid at once. Leave it out on every plan and the yearly switch is gone.",
+      "`onCancel` stops the plan on the day in `next`. Set `ending` once your server says so, and the screen offers to keep the plan.",
+      "An unpaid invoice has the state `failed`. Leave out invoices that are only waiting.",
+      "Delete `use-demo-settings.ts` and `settings-page.tsx` once yours works.",
+      "`money` prints US dollars until you pass your own.",
+      fills, words,
+    ],
   },
 ]
 

@@ -16,6 +16,7 @@ const targets = [
   ...["full/light", "full/dark", "empty/light", "empty/dark", "loading/light", "loading/dark", "offline/light", "offline/dark"].map((key) => ["projects-screen", key]),
   ...["full/light", "full/dark", "empty/light", "loading/light", "offline/dark"].flatMap((key) => [["customers-screen", key], ["chat-screen", key], ["image-screen", key]]),
   ["image-screen", "no-quota/light"],
+  ...["full/light", "full/dark", "late/light", "free/light", "look/light", "loading/light", "offline/dark"].map((key) => ["settings-screen", key]),
 ].filter(([id]) => !only || id === only).filter((_, i) => i % parts === part - 1)
 
 // When running in parts the other part writes to the same folder, so do not clear it.

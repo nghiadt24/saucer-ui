@@ -61,7 +61,7 @@ npx shadcn@latest add @saucer/button
 
 ## Start from a whole page
 
-Four pages that already work on sample data, with their loading, empty and error states. Press one to use it live.
+Five pages that already work on sample data, with their loading, empty and error states. Press one to use it live.
 
 <table>
   <tr>
@@ -82,6 +82,12 @@ Four pages that already work on sample data, with their loading, empty and error
     <td width="50%" valign="top">
       <a href="https://saucer-ashen.vercel.app/images"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/images-dark.webp" /><img src=".github/images-light.webp" alt="An AI image maker with a wall of pictures" width="100%" /></picture></a>
       <br /><b><a href="https://saucer-ashen.vercel.app/images">Image maker</a></b><br />Settings, prompt and a wall of results<br /><code>@saucer/image-screen</code>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <a href="https://saucer-ashen.vercel.app/settings"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/settings-dark.webp" /><img src=".github/settings-light.webp" alt="A settings page with the next bill beside it" width="100%" /></picture></a>
+      <br /><b><a href="https://saucer-ashen.vercel.app/settings">Settings</a></b><br />Plan, people and the next bill<br /><code>@saucer/settings-screen</code>
     </td>
   </tr>
 </table>

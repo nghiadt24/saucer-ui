@@ -1,5 +1,5 @@
 // Take the README pictures again, in light and dark, with see-through corners. Run it after the look of the set changes.
-//   pnpm readme
+//   pnpm readme [name]
 import { execFileSync } from "node:child_process"
 import { rmSync } from "node:fs"
 import { chromium } from "playwright"
@@ -22,12 +22,14 @@ const style = `
   [data-finished] { box-shadow: none !important; padding-bottom: 6px !important }
   [data-finished] > :not([data-page]) { display: none !important }`
 
+const only = process.argv[2]
 for (const look of ["light", "dark"]) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1.5, colorScheme: look, reducedMotion: "reduce", locale: "en-US" })
   await page.goto(`${origin}/home.html`, { waitUntil: "networkidle", timeout: 60000 })
   await page.getByRole("radio", { name: "Ink", exact: true }).click()
   await page.addStyleTag({ content: style })
   const take = async (name, spot) => {
+    if (only && name !== only) return
     await spot.scrollIntoViewIfNeeded(); await page.mouse.move(0, 0); await page.waitForTimeout(900)
     const raw = p(`.shots/readme-${name}-${look}.png`)
     await spot.screenshot({ path: raw, omitBackground: true })
@@ -37,9 +39,9 @@ for (const look of ["light", "dark"]) {
   await take("cover", page.locator("[data-hero] > div"))
   await page.setViewportSize({ width: 1440, height: 900 })
   await take("wall", page.locator("[data-part=wall]"))
-  for (const name of ["projects", "customers", "chat", "images"]) await take(name, page.locator("[data-finished]", { has: page.locator(`a[href="/${name}"]`) }))
+  for (const name of ["projects", "customers", "chat", "images", "settings"]) await take(name, page.locator("[data-finished]", { has: page.locator(`a[href="/${name}"]`) }))
   await page.close()
 }
 await browser.close(); await server.close()
-console.log("✓ 12 pictures in .github.")
+console.log("✓ Pictures saved in .github.")
 process.exit(0)

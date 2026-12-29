@@ -1,5 +1,5 @@
 // Take the home page pictures of the finished screens again, straight from the live demos. Run it after a screen changes.
-//   pnpm covers
+//   pnpm covers [name]
 import { execFileSync } from "node:child_process"
 import { rmSync } from "node:fs"
 import { chromium } from "playwright"
@@ -12,13 +12,15 @@ const poses = {
   customers: [1360, async (page) => { await page.locator("[data-opener]", { hasText: "Noah Bennett" }).click(); await page.getByRole("complementary", { name: "Noah Bennett" }).waitFor() }],
   chat: [1040],
   images: [1200],
+  settings: [1440, async (page) => { await page.getByRole("radio", { name: /Studio/ }).click(); await page.getByRole("button", { name: "Confirm change" }).waitFor() }, 2160],
 }
-const bar = 64, wide = 1440
+const bar = 64
 const server = await createServer({ root: p(), logLevel: "error", server: { port: 0, strictPort: false } })
 await server.listen()
 const origin = `http://localhost:${server.httpServer.address().port}`
 const browser = await chromium.launch()
-for (const [name, [width, pose]] of Object.entries(poses)) for (const [time, look] of [["day", "light"], ["night", "dark"]]) {
+const only = process.argv[2]
+for (const [name, [width, pose, wide = 1440]] of Object.entries(poses).filter(([name]) => !only || name === only)) for (const [time, look] of [["day", "light"], ["night", "dark"]]) {
   const page = await browser.newPage({ viewport: { width, height: width * 0.625 + bar }, deviceScaleFactor: wide / width, colorScheme: look, reducedMotion: "reduce", locale: "en-US" })
   await page.goto(`${origin}/${name}`, { waitUntil: "networkidle", timeout: 60000 })
   await pose?.(page)
@@ -29,5 +31,5 @@ for (const [name, [width, pose]] of Object.entries(poses)) for (const [time, loo
   rmSync(raw); await page.close()
 }
 await browser.close(); await server.close()
-console.log("✓ 8 pictures in src/site/photos.")
+console.log("✓ Pictures saved in src/site/photos.")
 process.exit(0)

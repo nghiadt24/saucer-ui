@@ -48,6 +48,11 @@ const BLOCKS = [{
   title: "Image maker screen",
   description: "An AI image maker: one panel with shape, count and closeness controls and the prompt with a model picker, beside a wall of results, several runs at once with their own stop, retry for a single failed image, a full view with keyboard browsing, and loading, empty, error and out-of-quota states.",
   docs: "Render <ImagePage /> from components/image-screen/image-page to see it running on sample data. Then replace useDemoImages with your own data and model calls. The screen fills the height of its container.",
+}, {
+  name: "settings-screen",
+  title: "Settings screen",
+  description: "A settings and billing page: plans, usage, people and roles, profile, email choices and invoices, with the next bill always beside them. Every change that costs money shows on the bill before it is confirmed. With loading, unpaid, ending and error states.",
+  docs: "Render <SettingsPage /> from components/settings-screen/settings-page to see it running on sample data. Then replace useDemoSettings with your own data and API calls. The screen fills the height of its container and never asks for a card number.",
 }]
 
 export function build({ catalog, pages }) {
