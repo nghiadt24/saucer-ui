@@ -61,7 +61,7 @@ npx shadcn@latest add @saucer/button
 
 ## Start from a whole page
 
-Six pages that already work on sample data, with their loading, empty and error states. Press one to use it live.
+Seven pages that already work on sample data, with their loading, empty and error states. Press one to use it live.
 
 <table>
   <tr>
@@ -94,15 +94,21 @@ Six pages that already work on sample data, with their loading, empty and error 
       <br /><b><a href="https://saucer-ashen.vercel.app/dashboard">Dashboard</a></b><br />Numbers, charts and who comes first<br /><code>@saucer/dashboard-screen</code>
     </td>
   </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <a href="https://saucer-ashen.vercel.app/sign-in"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/sign-in-dark.webp" /><img src=".github/sign-in-light.webp" alt="A sign-in page with the form beside a large picture" width="100%" /></picture></a>
+      <br /><b><a href="https://saucer-ashen.vercel.app/sign-in">Sign in</a></b><br />New accounts, codes and forgotten passwords<br /><code>@saucer/sign-in-screen</code>
+    </td>
+  </tr>
 </table>
 
-## 36 components, drawn as one set
+## 37 components, drawn as one set
 
 <a href="https://saucer-ashen.vercel.app/components"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/wall-dark.webp" /><img src=".github/wall-light.webp" alt="A wall of Saucer components: cards, forms, tabs, a prompt box, messages and an empty state" width="100%" /></picture></a>
 
 **Actions**<br />[Action menu](https://saucer-ashen.vercel.app/components/action-menu), [Button](https://saucer-ashen.vercel.app/components/button), [Icon button](https://saucer-ashen.vercel.app/components/icon-button)
 
-**Forms**<br />[Checkbox](https://saucer-ashen.vercel.app/components/checkbox), [Choice group](https://saucer-ashen.vercel.app/components/choice-group), [Date picker](https://saucer-ashen.vercel.app/components/date-picker), [File upload](https://saucer-ashen.vercel.app/components/file-upload), [Prompt input](https://saucer-ashen.vercel.app/components/prompt-input), [Radio group](https://saucer-ashen.vercel.app/components/radio-group), [Search and filter](https://saucer-ashen.vercel.app/components/search-filter), [Select](https://saucer-ashen.vercel.app/components/select), [Slider](https://saucer-ashen.vercel.app/components/slider), [Switch](https://saucer-ashen.vercel.app/components/switch), [Text field](https://saucer-ashen.vercel.app/components/text-field)
+**Forms**<br />[Checkbox](https://saucer-ashen.vercel.app/components/checkbox), [Choice group](https://saucer-ashen.vercel.app/components/choice-group), [Code field](https://saucer-ashen.vercel.app/components/code-field), [Date picker](https://saucer-ashen.vercel.app/components/date-picker), [File upload](https://saucer-ashen.vercel.app/components/file-upload), [Prompt input](https://saucer-ashen.vercel.app/components/prompt-input), [Radio group](https://saucer-ashen.vercel.app/components/radio-group), [Search and filter](https://saucer-ashen.vercel.app/components/search-filter), [Select](https://saucer-ashen.vercel.app/components/select), [Slider](https://saucer-ashen.vercel.app/components/slider), [Switch](https://saucer-ashen.vercel.app/components/switch), [Text field](https://saucer-ashen.vercel.app/components/text-field)
 
 **Content**<br />[Accordion](https://saucer-ashen.vercel.app/components/accordion), [Avatar](https://saucer-ashen.vercel.app/components/avatar), [Badge](https://saucer-ashen.vercel.app/components/badge), [Card grid](https://saucer-ashen.vercel.app/components/card-grid), [Chart](https://saucer-ashen.vercel.app/components/chart), [Chat](https://saucer-ashen.vercel.app/components/chat), [Data table](https://saucer-ashen.vercel.app/components/data-table), [File chip](https://saucer-ashen.vercel.app/components/file-chip), [Pagination](https://saucer-ashen.vercel.app/components/pagination), [Project card](https://saucer-ashen.vercel.app/components/project-card), [Sidebar](https://saucer-ashen.vercel.app/components/sidebar), [Table](https://saucer-ashen.vercel.app/components/table), [Tabs](https://saucer-ashen.vercel.app/components/tabs)
 

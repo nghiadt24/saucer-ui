@@ -73,7 +73,7 @@ function Home() {
 }
 
 export const questions = [
-  ["What is Saucer UI?", `A set of ${catalog.length} React components for Tailwind CSS 4 and shadcn, plus six finished screens. All of it is free and open source, under the MIT license.`],
+  ["What is Saucer UI?", `A set of ${catalog.length} React components for Tailwind CSS 4 and shadcn, plus seven finished screens. All of it is free and open source, under the MIT license.`],
   ["How is it different from shadcn/ui?", "It installs the same way and reads the same colour names. What changes is the drawing: every card, menu and dialog is a sheet on a tray, so the pieces match without extra work."],
   ["What does it need?", "React 19 and Tailwind CSS 4. Base UI and Lucide are installed with the components that use them."],
   ["Does it work with Next.js?", "Yes, with the App Router too. The files are already marked as client components. Vite works the same way."],

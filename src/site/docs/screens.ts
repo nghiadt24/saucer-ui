@@ -7,12 +7,15 @@ import image from "@/blocks/image-screen/image.ts?raw"
 import project from "@/blocks/projects-screen/project.ts?raw"
 import projectsProps from "@/blocks/projects-screen/projects-screen.tsx?raw"
 import settings from "@/blocks/settings-screen/settings.ts?raw"
+import signIn from "@/blocks/sign-in-screen/sign-in.ts?raw"
+import signInProps from "@/blocks/sign-in-screen/sign-in-screen.tsx?raw"
 import settingsProps from "@/blocks/settings-screen/use-settings.ts?raw"
 import { brand, origin, register } from "../seo"
 import chatCode from "./screens/chat.tsx?raw"
 import customersCode from "./screens/customers.tsx?raw"
 import dashboardCode from "./screens/dashboard.tsx?raw"
 import settingsCode from "./screens/settings.tsx?raw"
+import signInCode from "./screens/sign-in.tsx?raw"
 
 type Screen = { id: string; name: string; does: string; page: string; demo: string; hook: string; live: string; types: [file: string, source: string][]; code?: string; know: string[] }
 
@@ -93,6 +96,22 @@ export const screens: Screen[] = [
       fills, words,
     ],
   },
+  {
+    id: "sign-in-screen", name: "Sign-in screen", does: "Sign in, new accounts, email codes and forgotten passwords, beside a picture of your own", page: "SignInPage", demo: "useDemoSignIn", hook: "use-demo-sign-in.ts", live: "/sign-in",
+    types: [["sign-in.ts", signIn], ["sign-in-screen.tsx", signInProps]], code: signInCode,
+    know: [
+      "It is only the page. Accounts, passwords, codes and emails are the job of your own service, such as Auth.js, Better Auth, Clerk or Supabase.",
+      "Every action answers with nothing when it worked, or with what went wrong. Reject only when the service could not be reached.",
+      "When people are in, go to your app inside the action. The button keeps waiting until this page is gone.",
+      "The emailed link opens a page of yours. Render the screen there with `start=\"reset\"`, or `start=\"expired\"` when the link was used or is too old.",
+      "Never tell a visitor which emails have an account. Send the same answer for an unknown email in `onSendLink`, and answer `{ next: \"code\" }` for a known one in `onSignUp`.",
+      "The words and the boxes are for a code of 6 digits. For another length change `length`, `text.code` and the check in `use-sign-in.ts`.",
+      "Leave out `onSignUp`, `onSendLink`, `onProvider` or `picture` and that part is not on the page.",
+      "`text` replaces `titles` and `buttons` as a whole: pass `{ ...en.titles, signIn: \"…\" }`.",
+      "Delete `use-demo-sign-in.ts` and `sign-in-page.tsx` once yours works.",
+      fills, words,
+    ],
+  },
 ]
 
 /** Only the exported types and the lines around them. The code below them is for the installed file. */
@@ -113,7 +132,7 @@ ${register}
 npx shadcn@latest add @saucer/${s.id}
 \`\`\`
 
-The files land in \`components/${s.id}/\`. Render \`<${s.page} />\` first to see it run on sample data.${s.id === "dashboard-screen" ? "" : " It brings its own \`Toaster\`: if the app already has one, use the inner screen on its own."}
+The files land in \`components/${s.id}/\`. Render \`<${s.page} />\` first to see it run on sample data.${["dashboard-screen", "sign-in-screen"].includes(s.id) ? "" : " It brings its own \`Toaster\`: if the app already has one, use the inner screen on its own."}
 
 ## Connect your data
 

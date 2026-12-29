@@ -16,6 +16,7 @@ const targets = [
   ...["full/light", "full/dark", "empty/light", "empty/dark", "loading/light", "loading/dark", "offline/light", "offline/dark"].map((key) => ["projects-screen", key]),
   ...["full/light", "full/dark", "empty/light", "loading/light", "offline/dark"].flatMap((key) => [["customers-screen", key], ["chat-screen", key], ["image-screen", key]]),
   ["image-screen", "no-quota/light"],
+  ...["signIn/light", "signUp/dark", "code/light", "sent/dark", "expired/light", "plain/dark"].map((key) => ["sign-in-screen", key]),
   ...["ai/light", "saas/dark", "new/light", "loading/light", "some/dark", "down/light", "lean/light"].map((key) => ["dashboard-screen", key]),
   ...["full/light", "full/dark", "late/light", "free/light", "look/light", "loading/light", "offline/dark"].map((key) => ["settings-screen", key]),
 ].filter(([id]) => !only || id === only).filter((_, i) => i % parts === part - 1)
@@ -51,7 +52,9 @@ const shoot = targets.flatMap(([id, key]) =>
     // Things inside a horizontally scrolling row may be wider than the frame, since the row clips them.
     const cut = await page.evaluate(() => {
       const scrolls = (e) => !!e && !e.dataset.state && (/auto|scroll/.test(getComputedStyle(e).overflowX) || scrolls(e.parentElement))
-      return [...document.querySelectorAll("[data-state]")].filter((s) => [...s.querySelectorAll("*")].some((e) => e.getBoundingClientRect().right > s.getBoundingClientRect().right + 1 && !scrolls(e.parentElement))).map((s) => s.dataset.state)
+      // A picture larger than the frame that cuts it is on purpose. Text that is cut is not.
+      const cropped = (e) => !e.textContent.trim() && (function up(f) { return !!f && !f.dataset.state && (/hidden|clip/.test(getComputedStyle(f).overflowX) || up(f.parentElement)) })(e.parentElement)
+      return [...document.querySelectorAll("[data-state]")].filter((s) => [...s.querySelectorAll("*")].some((e) => e.getBoundingClientRect().right > s.getBoundingClientRect().right + 1 && !scrolls(e.parentElement) && !cropped(e))).map((s) => s.dataset.state)
     })
     if (cut.length) problems.push(`${where}: spills out of the frame in ${[...new Set(cut)].join(", ")}`)
     await page.screenshot({ path: p(".shots", `${id}-${key.replace("/", "-")}-${width}.png`), fullPage: true })

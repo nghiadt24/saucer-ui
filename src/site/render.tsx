@@ -10,10 +10,11 @@ import { NotFound } from "./not-found"
 import { ProjectsDemo } from "./projects"
 import type { Place } from "./seo"
 import { SettingsDemo } from "./settings"
+import { SignInDemo } from "./sign-in"
 import { ThemingPage } from "./theming/theming"
 import { TryPage } from "./try/try"
 
-const trees = { "404": () => <NotFound />, home: () => <HomePage />, theming: () => <ThemingPage />, try: () => <TryPage />, projects: () => <ProjectsDemo />, customers: () => <CustomersDemo />, chat: () => <ChatDemo />, images: () => <ImagesDemo />, settings: () => <SettingsDemo />, dashboard: () => <DashboardDemo /> }
+const trees = { "404": () => <NotFound />, home: () => <HomePage />, theming: () => <ThemingPage />, try: () => <TryPage />, projects: () => <ProjectsDemo />, customers: () => <CustomersDemo />, chat: () => <ChatDemo />, images: () => <ImagesDemo />, settings: () => <SettingsDemo />, dashboard: () => <DashboardDemo />, "sign-in": () => <SignInDemo /> }
 
 /** Next.js stops the build when a page reads the clock or makes a random id while it is prerendered. Stop here too, before anyone installs it. */
 function still<T>(where: string, job: () => T) {

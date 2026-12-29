@@ -58,6 +58,11 @@ const BLOCKS = [{
   title: "Dashboard screen",
   description: "An overview page: up to four numbers with their past, a line or bar chart, a donut and a list of who comes first, for a period people pick. Each block loads, fails and retries on its own. With loading, empty and error states.",
   docs: "Render <DashboardPage /> from components/dashboard-screen/dashboard-page to see it running on sample numbers. Then replace useDemoDashboard with your own requests. The screen fills the height of its container.",
+}, {
+  name: "sign-in-screen",
+  title: "Sign-in screen",
+  description: "Sign in, new accounts, email codes, forgotten passwords and other ways in, beside a picture of your own. Only the page: connect it to any service. With waiting, wrong, expired and offline states.",
+  docs: "Render <SignInPage /> from components/sign-in-screen/sign-in-page to see it running. It signs nobody in until you replace useDemoSignIn with requests to your own service. The screen fills the height of its container.",
 }]
 
 export function build({ catalog, pages }) {

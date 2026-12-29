@@ -60,7 +60,7 @@ A long note is \`text-field\` with \`multiline\`.
 
 ### Whole screens
 
-If the user wants one of these, start from it and change it. Each has loading, empty and error states, works on a phone and runs on sample data. Read its guide first: it has every prop and, for customers, chat and settings, a whole page connected to a server. Render the page file, then replace the sample data hook with the project's own data and requests.
+If the user wants one of these, start from it and change it. Each has loading, empty and error states, works on a phone and runs on sample data. Read its guide first: it has every prop and, for customers, chat, settings, dashboard and sign-in, a whole page connected to a server. Render the page file, then replace the sample data hook with the project's own data and requests.
 
 | Screen | What it does | Render first | Replace | Guide | Live |
 | --- | --- | --- | --- | --- | --- |

@@ -7,6 +7,7 @@ export const catalog: Piece[] = [
   { id: "icon-button", name: "Icon button", kind: "action" },
   { id: "checkbox", name: "Checkbox", kind: "form" },
   { id: "choice-group", name: "Choice group", kind: "form" },
+  { id: "code-field", name: "Code field", kind: "form" },
   { id: "date-picker", name: "Date picker", kind: "form" },
   { id: "file-upload", name: "File upload", kind: "form" },
   { id: "prompt-input", name: "Prompt input", kind: "form" },

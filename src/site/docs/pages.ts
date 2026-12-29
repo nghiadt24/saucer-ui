@@ -521,6 +521,30 @@ export const pages: Record<string, Page> = {
       ] },
     ],
   },
+  "code-field": {
+    lead: "A short code from an email, a message or a card. One field that looks like boxes, so pasting and autofill work.",
+    examples: [
+      { file: "basic", title: "Checks by itself", note: "The last digit starts the check. After an error, the next digit starts over." },
+      { file: "pin", title: "Another length" },
+    ],
+    use: ["People copy a code of 4 to 8 digits from somewhere else."],
+    avoid: ["The code has letters, or is longer. Use Text field."],
+    good: ["Say where the code was sent, so people open the right inbox.", "Tell a wrong code and an expired code apart.", "Check it when it is complete. Do not make people press a button too."],
+    props: [{ title: "CodeField", from: ["code-field:CodeFieldProps"], list: [
+      { name: "label", type: "string", must, about: "Always visible above the boxes." },
+      { name: "length", type: "number", start: "6", about: "How many digits." },
+      { name: "value", type: "string", about: "Pass it to keep the code yourself." },
+      { name: "defaultValue", type: "string", about: "Starting code when the field keeps it." },
+      { name: "onValueChange", type: "(value: string) => void", about: "Runs as digits change. Anything that is not a digit is left out." },
+      { name: "onComplete", type: "(value: string) => void", about: "Runs when the last digit is in." },
+      { name: "hint", type: "string", about: "One line below, such as where the code was sent." },
+      { name: "error", type: "string", about: "Any text turns the boxes red, in place of the hint." },
+      { name: "busy", type: "boolean", start: "false", about: "The code is being checked. It stays visible and cannot change." },
+      { name: "disabled", type: "boolean", start: "false", about: "Locks the field." },
+      { name: "name", type: "string", about: "Sends the code along with a form." },
+      { name: "className", type: "string", about: "For its width and place." },
+    ] }],
+  },
   "text-field": {
     lead: "One line or several, with the label, hint and error in fixed places so nothing below moves.",
     examples: [
