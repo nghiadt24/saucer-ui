@@ -545,6 +545,49 @@ export const pages: Record<string, Page> = {
       { name: "className", type: "string", about: "For its width and place." },
     ] }],
   },
+  "plan-picker": {
+    lead: "Plans side by side, each on its own tray. Prices, lists and buttons line up, and nothing moves when people switch to yearly.",
+    examples: [
+      { file: "basic", title: "On a pricing page" },
+      { file: "current", title: "When people already have a plan", note: "Their plan is locked until they pick the other way to pay." },
+    ],
+    use: ["People pick one of up to four plans, on a pricing page, in settings or when they reach a limit."],
+    avoid: ["Choosing should only change a bill beside it. Use the Settings screen.", "The options have no price. Use Radio group."],
+    good: ["Put the plans in order, the lowest first. The buttons then say upgrade or move by themselves.", "Name amounts, not only features: 2,000 images says more than more images.", "Suggest a plan by saying who it suits. Only claim it is popular when it is.", "Say what is really paid under a yearly price, such as $192 once a year.", "Send the plan id to your server and look the price up there."],
+    keys: [["← →", "Switches between monthly and yearly."], TAB],
+    props: [
+      { title: "PlanPicker", from: ["plan-picker:PlanPickerProps"], list: [
+        { name: "label", type: "string", must, about: "Name of the group, for screen readers." },
+        { name: "plans", type: "Plan[]", must, about: "The plans, the lowest first." },
+        { name: "features", type: "PlanFeature[]", must, about: "What the plans differ in, one line each." },
+        { name: "current", type: "string", about: "Id of the plan people have now. Its button is locked." },
+        { name: "currentCycle", type: "\"month\" | \"year\"", about: "How they pay now. The other way to pay then unlocks their own plan." },
+        { name: "suggested", type: "{ id: string; label: string }", about: "The plan you suggest and who it suits. It gets the solid button, unless people already have it or a higher one." },
+        { name: "saving", type: "string", about: "What paying yearly saves, such as Save 20%." },
+        { name: "cycle", type: "\"month\" | \"year\"", about: "The way to pay, when you keep it yourself." },
+        { name: "defaultCycle", type: "\"month\" | \"year\"", start: "\"month\"", about: "The way to pay it starts with. If you pass currentCycle, it starts with that." },
+        { name: "onCycleChange", type: "(cycle) => void", about: "Runs when people switch between monthly and yearly." },
+        { name: "onChoose", type: "(id, cycle) => void | Promise", about: "Runs when a plan is chosen. Return a promise and the button waits, and the card says so if it rejects." },
+        { name: "className", type: "string", about: "For its width and place." },
+      ] },
+      { title: "Plan", from: ["plan-picker:Plan"], list: [
+        { name: "id", type: "string", must, about: "Unique among the plans." },
+        { name: "name", type: "string", must, about: "The name of the plan." },
+        { name: "note", type: "string", about: "Who it is for, in one line." },
+        { name: "price", type: "PlanPrice | { month, year }", must, about: "One price, or one for each way to pay. If no plan has two, the switch is not there." },
+        { name: "action", type: "string", about: "Replaces the words on the button, such as Talk to us." },
+      ] },
+      { title: "PlanPrice", from: ["plan-picker:PlanPrice"], list: [
+        { name: "amount", type: "string", must, about: "Shown as it is written: $16, 390.000 ₫, Free or Let's talk." },
+        { name: "per", type: "string", about: "Beside the amount, such as a month." },
+        { name: "note", type: "string", about: "Under the amount, such as $192 paid once a year." },
+      ] },
+      { title: "PlanFeature", from: ["plan-picker:PlanFeature"], list: [
+        { name: "name", type: "string", must, about: "What it is." },
+        { name: "in", type: "Record<string, string | boolean>", must, about: "For each plan id, an amount or true. Plans without it leave the line out." },
+      ] },
+    ],
+  },
   "text-field": {
     lead: "One line or several, with the label, hint and error in fixed places so nothing below moves.",
     examples: [

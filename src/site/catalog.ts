@@ -26,6 +26,7 @@ export const catalog: Piece[] = [
   { id: "data-table", name: "Data table", kind: "content" },
   { id: "file-chip", name: "File chip", kind: "content" },
   { id: "pagination", name: "Pagination", kind: "content" },
+  { id: "plan-picker", name: "Plan picker", kind: "content" },
   { id: "project-card", name: "Project card", kind: "content" },
   { id: "sidebar", name: "Sidebar", kind: "content" },
   { id: "table", name: "Table", kind: "content" },

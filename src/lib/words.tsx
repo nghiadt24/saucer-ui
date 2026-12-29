@@ -104,6 +104,15 @@ export const en = {
   latest: "latest",
   other: "Other",
   shareOf: (share: string, total: string) => `${share} of ${total}`,
+  payEvery: "How to pay",
+  monthly: "Monthly",
+  yearly: "Yearly",
+  yourPlan: "Your plan",
+  choosePlan: (name: string) => `Choose ${name}`,
+  planUp: (name: string) => `Upgrade to ${name}`,
+  planDown: (name: string) => `Move to ${name}`,
+  payMonthly: "Pay monthly",
+  payYearly: "Pay yearly",
 }
 
 export type Words = typeof en
@@ -209,6 +218,15 @@ export const vi: Words = {
   latest: "mới nhất",
   other: "Khác",
   shareOf: (share, total) => `${share} của ${total}`,
+  payEvery: "Cách trả",
+  monthly: "Theo tháng",
+  yearly: "Theo năm",
+  yourPlan: "Gói của bạn",
+  choosePlan: (name) => `Chọn ${name}`,
+  planUp: (name) => `Lên ${name}`,
+  planDown: (name) => `Chuyển về ${name}`,
+  payMonthly: "Trả theo tháng",
+  payYearly: "Trả theo năm",
 }
 
 const Context = createContext(en)
